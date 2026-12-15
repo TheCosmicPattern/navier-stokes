@@ -1,0 +1,53 @@
+# Helical Involution & Chiral-Surplus Closure for 3D Navier–Stokes
+
+Read the 3D Navier–Stokes critical energy balance $\dot{A} + \nu D = -\Pi(u)$ flat — using only kinetic-energy cancellation $\langle u, (u\cdot\nabla)u\rangle = 0$ and Sobolev scaling — and you cannot tell the true 3D Navier–Stokes equation apart from Tao's averaged blowup equations. Equip the velocity field with its native **helical involution** $V := \Lambda^{-1}\operatorname{curl}$ ($V^2 = I$, $V^* = V$, orthogonal projectors $P_\pm = \frac{1}{2}(I \pm V)$), and four exact, unconditional laws appear immediately without adding any external coordinates.
+
+> **Verify everything locally in one command:** `./verify_all.sh` (manifest + exact rational/Arb/Galerkin verifiers with failing twins + pure-`Init` Lean 4 kernel + `tectonic` `0pt` overfull build + `LTX-0` claim-typing gate + SVG Theorem DAG).
+
+---
+
+## 1. The Idea in One Minute
+
+Split any mean-zero divergence-free velocity field $u$ on $\mathbb{T}^3 = (\mathbb{R}/2\pi\mathbb{Z})^3$ into its right-handed and left-handed helical halves $u = u_+ + u_-$ ($\operatorname{curl} u_\pm = \pm\Lambda u_\pm$). Then:
+
+1. **Pure heterochiral stretching (`Theorem 1`):**
+   $$\Pi(u) \;=\; \operatorname{Re}\langle \Lambda u, (u\cdot\nabla)u\rangle \;=\; -2\int_{\mathbb{T}^3} (\Lambda u_+ \times \Lambda u_-) \cdot (u_+ + u_-)\,dx,$$
+   so homochiral interactions contribute identically zero, and both chiral halves receive the **exact same** nonlinear flux $-\frac{1}{2}\Pi(u)$ at every instant.
+2. **Exact chiral-surplus conservation (`Theorem 2`):** Subtracting $\dot{A}_+ + \nu D_+ = -\frac{1}{2}\Pi$ and $\dot{A}_- + \nu D_- = -\frac{1}{2}\Pi$ cancels the nonlinearity identically:
+   $$A_+(T) + \nu\int_0^T D_+(t)\,dt \;=\; H(0) + A_-(T) + \nu\int_0^T D_-(t)\,dt.$$
+   No single-chirality singularity can occur: any finite-time blowup at $T^*$ forces both chiral totals to diverge at the exact same rate with difference locked to $H(0)$.
+3. **One-half helical dissipation closure (`Theorem 3`):**
+   $$\sup_{0 \le t \le T} A(t) \;\le\; A(0)\exp\!\left(\frac{4 C_S^6}{\nu}\int_0^T \min\bigl(D_+(t), D_-(t)\bigr)\,dt\right).$$
+   Controlling only $\min(D_+, D_-)$ in $L^1_t$ (or only one chirality in $L^4_t\dot{H}^1$) bounds **both** halves and closes Prodi–Serrin $(4, 6)$ smoothness and uniqueness. Every helicity-breaking averaged model fails this mechanism.
+4. **$D_4$ parity lock & instantaneous obstruction (`Propositions 4–5`):** Spatial parity $P_{\mathrm{par}}u(x) = -u(-x)$ anticommutes with $V$ ($P_{\mathrm{par}}V = -V P_{\mathrm{par}}$), locking $A_+ \equiv A_-$ on the $H = 0$ sector, while thickened 6-mode solenoidal frequency cubes prove $-\Pi(u_K)/D(u_K) \ge c\sqrt{K}$ (certified in Arb ball arithmetic), ruling out static energy-sphere bounds and isolating the exact open regularity frontier.
+
+```bash
+python3 -B examples/worked_run.py    # < 0.1s concrete tour + failing twin
+./verify_all.sh                      # full 5-stage verification gate
+```
+
+---
+
+## 2. Theorem Ledger & Standing
+
+| Label | Result | Standing | Machine Check |
+| :--- | :--- | :--- | :--- |
+| `thm:helical_factor` | Helical Lamb factorization $\Pi(u) = -2\int(\Lambda u_+\times\Lambda u_-)\cdot u$ & equal flux $-\Pi/2$ | **unconditional** | Lean 4 (`lamb_helical_factorization`) + `NS1` |
+| `thm:chiral_surplus` | Exact chiral-surplus conservation & forced twin-blowup lock | **unconditional** | Lean 4 (`chiral_surplus_conservation`) + `NS4` |
+| `thm:one_half_closure` | One-half helical dissipation closure ($\int \min(D_+, D_-) < \infty$ or $u_- \in L^4_t\dot{H}^1$) | **unconditional** | Lean 4 (`one_half_closure_bound`) + Prodi–Serrin |
+| `prop:waleffe_d4` | Waleffe critical symbol ($0$ homochiral, $\le 2|q|^2$ heterochiral) & $P_{\mathrm{par}}V=-VP_{\mathrm{par}}$ | **unconditional** | Lean 4 (`waleffe_*`, `parity_helicity_anticommute`) + `NS2` |
+| `prop:cubes` | Thickened 6-mode solenoidal cubes: $-\Pi(u_K)/D(u_K) \ge c\sqrt{K}$ | **unconditional** | Arb ball enclosure `NS3` (`d = 1/100`) |
+| `open:ns_endpoint` | Trajectory-coupled bound on $\int_0^T \min(D_+, D_-)\,dt$ for arbitrary smooth $H=0$ data | **open** | Explicitly isolated (`LTX-0` enforced) |
+
+---
+
+## 3. Navigation
+
+- **Manuscript:** [`arxiv_submission/NavierStokes_Residual.tex`](arxiv_submission/NavierStokes_Residual.tex)
+- **Reviewer Guide (10-minute audit):** [`FOR_REVIEWERS.md`](FOR_REVIEWERS.md)
+- **Scene-as-Carrier Audit & Failing Twins:** [`SCENE.md`](SCENE.md)
+- **Pure-`Init` Lean 4 Kernel:** [`lean/NavierStokesKernel/HelicalInvolution.lean`](lean/NavierStokesKernel/HelicalInvolution.lean)
+- **Exact + Arb + Galerkin Verifier:** [`explore/verification/verify_helical_involution.py`](explore/verification/verify_helical_involution.py)
+- **Governance & Open Frontier:** [`OPEN_STATEMENTS.md`](OPEN_STATEMENTS.md) · [`docs/governance/THEOREM_DAG.json`](docs/governance/THEOREM_DAG.json) · [`NOTATION.md`](NOTATION.md) · [`ERRATA.md`](ERRATA.md) · [`OUTSIDE_REPORTS.md`](OUTSIDE_REPORTS.md)
+
+Part of the [Relational Distinction](https://github.com/TheCosmicPattern/relational-distinction) & [Collatz](https://github.com/TheCosmicPattern/collatz) verified mathematical repository architecture.

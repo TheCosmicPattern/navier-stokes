@@ -1,0 +1,21 @@
+# Scene-as-Carrier Audit — 3D Periodic Navier–Stokes
+
+Following the **Scene-Quantification (Scene-as-Carrier) Principle** ([`collatz/CARRIER_BIAS.md`](https://github.com/TheCosmicPattern/collatz/blob/main/CARRIER_BIAS.md)) and the **Packing-Distance Calculus** ([`relational-distinction`](https://github.com/TheCosmicPattern/relational-distinction), Corollary 2G.1):
+
+- **Native Scene:** Real mean-zero solenoidal velocity fields on $\mathbb{T}^3 = (\mathbb{R}/2\pi\mathbb{Z})^3$ equipped with the Leray projector $P$, fractional Laplacian $\Lambda = (-\Delta)^{1/2}$, unitary helical involution $V = \Lambda^{-1}\operatorname{curl}$ ($V^2 = I$), and spatial parity $P_{\mathrm{par}}u(x) = -u(-x)$ ($P_{\mathrm{par}}V = -VP_{\mathrm{par}}$).
+- **Packing-Distance Functional:** $\mathcal{S}_V(\Lambda^{1/2}u) = \|P_-\Lambda^{1/2}u\|_2^2 = 2A_-$, measuring squared distance from the homochiral packing subspace $\mathrm{Fix}(V)$ where instantaneous critical flux vanishes identically.
+- **Retired Carriers (Explicitly Rejected):**
+  1. Scalar Boolean/XOR mode transfers (torsion obstruction onto $\mathbb{T}^3$, cannot enforce $\operatorname{div} u = 0$);
+  2. Profinite inverse limits (totally disconnected topology $\neq \mathbb{T}^3 / \mathbb{R}^3$);
+  3. Flat energy-only readings ignoring helicity (blind to the difference between true 3D Navier–Stokes and Tao's averaged blowup equations);
+  4. Arbitrary-subinterval $h \downarrow 0$ unit-energy-sphere bounds (refuted unconditionally by `Proposition 5` thickened cubes).
+
+## Scene–Reading–Target–Offset–Failing-Twin Map
+
+| Admissible Scene | Reading / Operator | Target | Preserved Offset / Law | Explicit Failing Twin |
+| :--- | :--- | :--- | :--- | :--- |
+| $\mathcal{H}_{\mathrm{sol}}(\mathbb{T}^3)$ | Helical involution $V = \Lambda^{-1}\operatorname{curl}$ | Critical flux $\Pi(u)$ | $\Pi = -2\int(\Lambda u_+ \times \Lambda u_-)\cdot u$; equal flux $-\Pi/2$ | Wrong sign ($\omega_+ + \omega_-$) collapses LHS to $0 \neq$ RHS (`NS1`) |
+| Solenoidal Fourier triads | Waleffe sign triple $(s_k, s_p, s_q)$ | Triad weight $W_{\mathrm{crit}}$ | Homochiral $= 0$; heterochiral $= \pm 2|q|(|k|-|p|) \le 2|q|^2$ | Unsigned/averaged triad gives $W = 94 \neq 0$ (`NS2`) |
+| Unit kinetic sphere $\|u\|_2=1$ | Static $t=0$ flux ratio $-\Pi/D$ | Uniform tail absorption | Sharp annular scaling $K^{1/2-s}$ (`Prop. 5`) | Thickened 6-mode cubes certified $> 6K^2$ in Arb (`NS3`) |
+| 3D Galerkin trajectories | Twin chiral totals $A_\pm + \nu\int D_\pm$ | One-half regularity closure | Exact surplus lock $A_+ + \nu\int D_+ = H(0) + A_- + \nu\int D_-$ | Energy-preserving helicity-breaking flow breaks lock by $>0.1$ (`NS4`) |
+| Parity-symmetric sector | $D_4$ anticommutator $P_{\mathrm{par}}V = -VP_{\mathrm{par}}$ | Full $H=0$ global regularity | Isolates exact open frontier $\int_0^T \min(D_+, D_-)\,dt < \infty$ | Tracked `open` in `THEOREM_DAG.json` (`LTX-0`) |

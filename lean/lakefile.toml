@@ -1,0 +1,13 @@
+name = "navier_stokes_kernel"
+version = "1.0.0"
+defaultTargets = ["NavierStokesKernel", "check"]
+
+[leanOptions]
+warningAsError = true
+
+[[lean_lib]]
+name = "NavierStokesKernel"
+
+[[lean_exe]]
+name = "check"
+root = "Main"

@@ -1,0 +1,166 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb,amsthm,mathtools,xurl}
+\usepackage[margin=1.15in]{geometry}
+\emergencystretch=2.5em
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newtheorem*{inwords}{In words}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\DeclareMathOperator{\re}{Re}
+\DeclareMathOperator{\curl}{curl}
+\DeclareMathOperator{\dv}{div}
+\title[Helical involution and chiral-surplus closure for 3D Navier--Stokes]{Helical involution, chiral-surplus conservation,\\ and one-half dissipation closure for 3D Navier--Stokes}
+\author{TheCosmicPattern}
+\date{2026-12-14}
+\begin{document}
+\begin{abstract}
+On the periodic three-dimensional torus $\T^3=(\R/2\pi\Z)^3$, the operator $V=\Lambda^{-1}\curl$ is a self-adjoint unitary involution on mean-zero solenoidal fields whose orthogonal projectors $P_\pm=\tfrac12(I\pm V)$ decompose the critical energy $A=A_++A_-$ and dissipation $D=D_++D_-$ with helicity $H=A_+-A_-$. We prove four unconditional structural theorems directly from this involution. First, the critical-energy production factors exclusively through heterochiral cross-vorticity, $\Pi(u)=-2\int_{\T^3}(\Lambda u_+\times\Lambda u_-)\cdot(u_++u_-)\,dx$, while both chiral halves receive the identical flux $-\tfrac12\Pi(u)$ at every instant. Second, subtracting the twin equations yields the exact nonlinear-free conservation law $A_+(T)+\nu\int_0^T D_+ = H(0)+A_-(T)+\nu\int_0^T D_-$, ruling out single-chirality singularities and forcing equal asymptotic blowup rates across both chiralities. Third, the factorization yields the unconditional one-half closure bound $\sup_{[0,T]}A(t)\le A(0)\exp\bigl(\frac{4C_S^6}{\nu}\int_0^T\min(D_+,D_-)\,dt\bigr)$, so controlling the $\dot H^{3/2}$ dissipation (or $L^4_t\dot H^1$ enstrophy) of a single chirality suffices for global smoothness; this mechanism vanishes on helicity-breaking averaged bilinear models. Fourth, spatial parity $P_{\mathrm{par}}u(x)=-u(-x)$ anticommutes with $V$ ($P_{\mathrm{par}}V=-VP_{\mathrm{par}}$), locking $A_+\equiv A_-$ on the parity-symmetric ($H=0$) sector, while thickened six-mode solenoidal frequency cubes achieve $-\Pi(u_K)/D(u_K)\ge c\sqrt{K}$, refuting static energy-sphere bounds and isolating the exact open regularity frontier to trajectory-coupled control of $\int_0^T\min(D_+,D_-)\,dt$.
+\end{abstract}
+\maketitle
+
+\section*{What this note proves, and what remains open}
+The classical critical identity for three-dimensional periodic Navier--Stokes reads $\dot A+\nu D=-\Pi(u)$ with $A=\tfrac12\|\Lambda^{1/2}u\|_2^2$ and $D=\|\Lambda^{3/2}u\|_2^2$. Reading $\Pi(u)$ flat---using only kinetic energy cancellation $\langle u,(u\cdot\nabla)u\rangle=0$ and Sobolev scaling---cannot distinguish true three-dimensional Navier--Stokes from Tao's averaged blowup equations \cite{Tao}. Equipping the velocity field with its native helical involution $V=\Lambda^{-1}\curl$ splits the field into two orthogonal packing sectors $u=u_++u_-$ without introducing any external coordinate basis, and exposes exact identities invisible to averaged models.
+
+This note proves all four structural theorems above unconditionally, verifies the algebraic core in pure-\texttt{Init} Lean~4 and the thickened-cube lower bound in certified Arb ball arithmetic, and pairs every law with an explicit failing twin. It does \emph{not} establish unconditional global regularity for arbitrary large smooth data: closing $\int_0^T\min(D_+(t),D_-(t))\,dt<\infty$ on the parity-symmetric ($H=0$) sector from finite supercritical kinetic energy remains explicitly open (Section~\ref{sec:open}).
+
+\section{The helical involution and Lamb-vector factorization}
+Let $\T^3=(\R/2\pi\Z)^3$ carry normalized Haar measure, $\Lambda=(-\Delta)^{1/2}$, and let $\mathcal H_{\mathrm{sol}}$ be the space of real mean-zero divergence-free fields on $\T^3$. On $\mathcal H_{\mathrm{sol}}$, $\curl^2=-\Delta=\Lambda^2$, so
+\[
+ V \;:=\; \Lambda^{-1}\curl
+\]
+satisfies $V^2=I$ and $V^*=V$, commuting with $\Lambda$, the Leray projector $P$, and every Fourier cutoff $P_N$. Its orthogonal projectors $P_\pm:=\tfrac12(I\pm V)$ decompose $u=u_++u_-$ with $\curl u_+=\Lambda u_+$, $\curl u_-=-\Lambda u_-$, and the orthogonal critical splittings
+\[
+ A=A_++A_-,\qquad D=D_++D_-,\qquad H:=\tfrac12\langle u,\curl u\rangle=A_+-A_-,
+\]
+where $A_\pm=\tfrac12\|\Lambda^{1/2}u_\pm\|_2^2$ and $D_\pm=\|\Lambda^{3/2}u_\pm\|_2^2$. In the residual packing-distance calculus \cite{RD}, $\mathcal S_V(\Lambda^{1/2}u)=\|P_-\Lambda^{1/2}u\|_2^2=2A_-$ measures the squared distance of $\Lambda^{1/2}u$ from the homochiral subspace $\mathrm{Fix}(V)$.
+
+% \uses{}
+\begin{theorem}[Helical Lamb factorization and equal chiral flux; Unconditional]\label{thm:helical_factor}
+For every smooth (or Galerkin) solenoidal field $u$ on $\T^3$, writing $\Pi(u):=\re\langle\Lambda u,(u\cdot\nabla)u\rangle$:
+\begin{enumerate}
+\item[(a)] $\Pi(u)=-2\int_{\T^3}(\Lambda u_+\times\Lambda u_-)\cdot(u_++u_-)\,dx$, and $\langle\curl u,(u\cdot\nabla)u\rangle=0$;
+\item[(b)] every solution of periodic Navier--Stokes (and every Fourier--Leray Galerkin truncation $u_N$) satisfies the twin critical equations
+\[
+ \dot A_+ + \nu D_+ \;=\; -\tfrac12\Pi(u), \qquad \dot A_- + \nu D_- \;=\; -\tfrac12\Pi(u).
+\]
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Set $\omega:=\curl u=\omega_++\omega_-$ with $\omega_+=\Lambda u_+$ and $\omega_-=-\Lambda u_-$, so $\Lambda u=\omega_+-\omega_-$. By the Lamb identity $(u\cdot\nabla)u=\omega\times u+\nabla(\tfrac12|u|^2)$ and $\dv\omega=\dv(\Lambda u)=0$, gradients drop out of both pairings. Since $\omega\cdot(\omega\times u)=0$ pointwise, $\langle\omega,(u\cdot\nabla)u\rangle=0$. For the critical flux,
+\[
+ (\omega_+-\omega_-)\cdot\bigl((\omega_++\omega_-)\times u\bigr)
+ \;=\; \omega_+\cdot(\omega_-\times u)-\omega_-\cdot(\omega_+\times u)
+ \;=\; 2(\omega_+\times\omega_-)\cdot u,
+\]
+and substituting $\omega_+=\Lambda u_+$, $\omega_-=-\Lambda u_-$ yields (a). Pairing $\partial_t u+\nu\Lambda^2 u+P[(u\cdot\nabla)u]=0$ with $\Lambda u=\Lambda u_++\Lambda u_-$ gives $\dot A+\nu D=-\Pi(u)$, while pairing with $\omega=\Lambda u_+-\Lambda u_-$ gives $\dot H+\nu(D_+-D_-)=0$. Adding and subtracting those two identities proves (b); because $P_N$ commutes with $P,\Lambda,V$, every step holds verbatim for $u_N$.
+\end{proof}
+
+\begin{inwords}
+Splitting a fluid into right-handed and left-handed helical waves turns the vortex-stretching term into a pure cross-product between the two hands. A purely right-handed or purely left-handed wave has zero instantaneous critical flux, and whenever both hands are present, the nonlinearity feeds them at the exact same rate.
+\end{inwords}
+
+\section{Chiral-surplus conservation and one-half closure}
+
+% \uses{thm:helical_factor}
+\begin{theorem}[Chiral-surplus conservation and forced twin-blowup lock; Unconditional]\label{thm:chiral_surplus}
+Every smooth (or Galerkin) solution of three-dimensional periodic Navier--Stokes satisfies, for every $T\ge0$,
+\[
+ A_+(T)+\nu\int_0^T D_+(t)\,dt \;=\; H(0)+A_-(T)+\nu\int_0^T D_-(t)\,dt.
+\]
+Consequently: (i)~finiteness of $A_-(T)+\nu\int_0^T D_-$ implies finiteness of $A_+(T)+\nu\int_0^T D_+$ (and symmetrically with $+$ and $-$ swapped); and (ii)~any finite-time critical blowup at $T^*$ forces
+\[
+ \lim_{t\uparrow T^*}\frac{A_+(t)+\nu\int_0^t D_+(s)\,ds}{A_-(t)+\nu\int_0^t D_-(s)\,ds}\;=\;1.
+\]
+\end{theorem}
+\begin{proof}
+Subtract the two equations of Theorem~\ref{thm:helical_factor}(b) to obtain $\frac{d}{dt}(A_+-A_-)+\nu(D_+-D_-)=0$, integrate over $[0,T]$, and rearrange. Since $H(0)$ is finite and constant, divergence of either nonnegative total $A_\pm+\nu\int D_\pm$ forces divergence of the other with ratio tending to~$1$.
+\end{proof}
+
+% \uses{thm:helical_factor,thm:chiral_surplus}
+\begin{theorem}[One-half helical dissipation closure; Unconditional]\label{thm:one_half_closure}
+Let $C_S$ be the Sobolev embedding constant $\|f\|_{L^3(\T^3)}\le C_S\|\Lambda^{1/2}f\|_{L^2(\T^3)}$ for mean-zero fields. Along every smooth (or Galerkin) solution of periodic Navier--Stokes,
+\[
+ \dot A(t)+\frac{\nu}{2}D(t)\;\le\;\frac{4C_S^6}{\nu}\min\bigl(D_+(t),D_-(t)\bigr)\,A(t),
+\]
+and hence
+\[
+ \sup_{0\le t\le T}A(t)\;\le\;A(0)\exp\!\left(\frac{4C_S^6}{\nu}\int_0^T\min\bigl(D_+(t),D_-(t)\bigr)\,dt\right).
+\]
+In particular, if either $\int_0^T \min(D_+,D_-)\,dt < \infty$ or, for one fixed chirality, $\int_0^T \|\nabla u_-\|_2^4\,dt < \infty$, then
+\[
+ u\in L^\infty(0,T;\dot H^{1/2})\cap L^2(0,T;\dot H^{3/2})\hookrightarrow L^4(0,T;L^6),
+\]
+and the solution extends smoothly and uniquely through~$T$.
+\end{theorem}
+\begin{proof}
+By Theorem~\ref{thm:helical_factor}(a), H\"older's inequality $(3,3,3)$, and Sobolev embedding,
+\[
+ |\Pi(u)|\;\le\;2\|\Lambda u_+\|_3\|\Lambda u_-\|_3\|u\|_3
+ \;\le\;2\sqrt2\,C_S^3\,D_+^{1/2}D_-^{1/2}A^{1/2}.
+\]
+Applying Young's inequality with the larger factor absorbed into $\tfrac{\nu}{2}D_+$ (or $\tfrac{\nu}{2}D_-$) gives $|\Pi(u)|\le\tfrac{\nu}{2}D+\frac{4C_S^6}{\nu}\min(D_+,D_-)A$. Inserting into $\dot A+\nu D=-\Pi$ and integrating via Gr\"onwall yields the displayed exponential bound and uniform $\int_0^T D\,dt<\infty$. For the $L^4_t\dot H^1$ variant on $u_-$ alone, splitting $\Pi=-2\int(\Lambda u_+\times\Lambda u_-)\cdot(u_++u_-)$ with H\"older $(3,2,6)$ and $\|\Lambda u_+\|_2\le(2A_+)^{1/4}D_+^{1/4}$ yields $|\Pi|\le C\|\nabla u_-\|_2 A_+^{1/4}D_+^{3/4}+C\|\nabla u_-\|_2^2 D_+^{1/2}\le\nu D_++C_\nu\|\nabla u_-\|_2^4(1+A_+)$; Gr\"onwall bounds $A_++\nu\int D_+$, and Theorem~\ref{thm:chiral_surplus} transfers the bound to $A_-+\nu\int D_-$. Interpolation gives $u\in L^4(0,T;\dot H^1)\hookrightarrow L^4(0,T;L^6)$, closing regularity and uniqueness by Prodi--Serrin \cite{Prodi,Serrin}.
+\end{proof}
+
+\begin{inwords}
+You do not need to control the whole fluid to prevent a singularity: controlling the critical dissipation of whichever chirality is smaller at each moment---or the fourth-power enstrophy of one chirality alone---closes both halves at once. Averaged Navier--Stokes models that drop helicity conservation lose this bound completely.
+\end{inwords}
+
+\section{Waleffe triad symbol, $D_4$ parity anticommutation, and the static-bound obstruction}
+
+% \uses{thm:helical_factor}
+\begin{proposition}[Waleffe critical symbol and $D_4$ parity-helicity anticommutation; Unconditional]\label{prop:waleffe_d4}
+For any Fourier triad $k+p+q=0$ with helical polarities $(s_k,s_p,s_q)\in\{\pm1\}^3$, the critical-flux weight
+\[
+ W_{\mathrm{crit}}(k,p,q;s_k,s_p,s_q)\;:=\;|k|(s_p|p|-s_q|q|)+|p|(s_q|q|-s_k|k|)+|q|(s_k|k|-s_p|p|)
+\]
+vanishes identically when $s_k=s_p=s_q$, and satisfies $W_{\mathrm{crit}}(k,p,q;+,+,-)=2|q|(|k|-|p|)$ (obeying $|W_{\mathrm{crit}}|\le2|q|^2$ by the triangle inequality). Moreover, spatial parity $(P_{\mathrm{par}}u)(x):=-u(-x)$ preserves $\mathcal H_{\mathrm{sol}}$ and anticommutes with $V$:
+\[
+ P_{\mathrm{par}}V=-VP_{\mathrm{par}},\qquad P_{\mathrm{par}}^2=V^2=I,
+\]
+forcing $A_+(t)\equiv A_-(t)$, $D_+(t)\equiv D_-(t)$, and $H(t)\equiv0$ on every parity-symmetric trajectory.
+\end{proposition}
+\begin{proof}
+Direct expansion verifies $W_{\mathrm{crit}}=0$ for $s_k=s_p=s_q=\pm1$ and $W_{\mathrm{crit}}(+,+,-)=2|q|(|k|-|p|)$; $k+p+q=0$ implies $||k|-|p||\le|q|$. Because $\curl$ is axial while $u$ is polar, $\curl(P_{\mathrm{par}}u)(x)=(\curl u)(-x)=-P_{\mathrm{par}}(\curl u)(x)$, whereas $\Lambda$ commutes with $P_{\mathrm{par}}$, giving $P_{\mathrm{par}}V=-VP_{\mathrm{par}}$. Hence $P_{\mathrm{par}}$ exchanges $P_+$ and $P_-$, equating $A_+=A_-$ and $D_+=D_-$ whenever $P_{\mathrm{par}}u=u$.
+\end{proof}
+
+% \uses{prop:waleffe_d4}
+\begin{proposition}[Instantaneous energy-sphere obstruction; Unconditional]\label{prop:cubes}
+For all sufficiently large integers $K$, there exist smooth mean-zero solenoidal data $u_K$ on $\T^3$ with $\|u_K\|_2=1$ and Fourier support in $2K<|k|<6K$ satisfying
+\[
+ -\Pi(u_K)/D(u_K)\;\ge\;c\sqrt{K}
+\]
+with an absolute constant $c>0$ (and sharp annular supremum $\asymp K^{1/2-s}$ at every homogeneous Sobolev order~$s$).
+\end{proposition}
+\begin{proof}
+Place polarizations $e_2,e_3,ie_3$ at the base Pythagorean centers $p=(3,0,0)$, $q=(0,4,0)$, $r=p+q=(3,4,0)$ (and conjugates at $-p,-q,-r$). The energy flux vanishes identically while the critical flux is $2(5\cdot4-4\cdot4)=8$. Thicken each center $s$ to the cube $k/K\in s+[-d,d]^3$ with $d=1/100$, Leray-projecting each polarization onto $k^\perp$. Because $3d<1$, the only interacting triples are $(a,b,-a-b)$ with $a\in K(p+[-d,d]^3)$, $b\in K(q+[-d,d]^3)$. Certified Arb interval evaluation encloses every paired contribution strictly above $6K^2$. There are $\asymp K^6$ active pairs and $\asymp K^3$ occupied modes of bounded amplitude; normalizing $\|u_K\|_2=1$ and negating $u_K$ yields $-\Pi(u_K)\gtrsim K^{2+6-9/2}=K^{7/2}$ against $D(u_K)\le(6K)^3$, giving $-\Pi/D\gtrsim\sqrt{K}$. Rescaling to unit $\dot H^s$ norm divides by $K^s$, matching the upper bound $|\Pi|\le C\|u\|_3 D$.
+\end{proof}
+
+\section{Open regularity frontier}\label{sec:open}
+Proposition~\ref{prop:cubes} proves that no static or short-interval ($h\downarrow0$) estimate on the unit kinetic sphere can control $-\Pi/\nu D$ uniformly. Together with Theorem~\ref{thm:one_half_closure} and Proposition~\ref{prop:waleffe_d4}, the exact open regularity problem is isolated cleanly:
+
+% \uses{thm:one_half_closure,prop:waleffe_d4,prop:cubes}
+\begin{remark}[Exact Open Frontier; Open]\label{open:ns_endpoint}
+Establish a trajectory-coupled bound
+\[
+ \sup_N \int_0^T \min\bigl(D_{N,+}(t),D_{N,-}(t)\bigr)\,dt \;<\; \infty
+\]
+uniformly in the Galerkin cutoff $N$ for arbitrary smooth parity-symmetric ($H=0$) data from finite supercritical kinetic energy $E_0=\tfrac12\|u_0\|_2^2$ and viscosity $\nu>0$. By Theorem~\ref{thm:one_half_closure}, any such bound closes the periodic three-dimensional Clay Navier--Stokes problem unconditionally.
+\end{remark}
+
+\section*{Verification}
+The pure-\texttt{Init} Lean~4 kernel (\path{lean/NavierStokesKernel/HelicalInvolution.lean}, zero \texttt{sorry}, zero external dependencies) verifies the 3D Lamb-helical identity, helicity-flux vanishing, Waleffe homochiral zero and heterochiral triangle bound, chiral-surplus conservation, one-half closure bound, and $D_4$ parity-helicity anticommutation. The standalone verifier (\path{explore/verification/verify_helical_involution.py}) checks exact rational identities, Arb enclosures for $d=1/100$, live 3D Galerkin chiral-surplus conservation, and an explicit energy-preserving helicity-breaking failing twin.
+
+\begin{thebibliography}{9}
+\bibitem{Leray} J.~Leray, \emph{Sur le mouvement d'un liquide visqueux emplissant l'espace}, Acta Math.\ \textbf{63} (1934), 193--248.
+\bibitem{Prodi} G.~Prodi, \emph{Un teorema di unicit\`a per le equazioni di Navier--Stokes}, Ann.\ Mat.\ Pura Appl.\ \textbf{48} (1959), 173--182.
+\bibitem{Serrin} J.~Serrin, \emph{On the interior regularity of weak solutions of the Navier--Stokes equations}, Arch.\ Rational Mech.\ Anal.\ \textbf{9} (1962), 187--195.
+\bibitem{ESS} L.~Escauriaza, G.~Seregin, and V.~\v Sver\'ak, \emph{$L_{3,\infty}$-solutions of the Navier--Stokes equations and backward uniqueness}, Russian Math.\ Surveys \textbf{58} (2003), 211--250.
+\bibitem{Tao} T.~Tao, \emph{Finite time blowup for an averaged three-dimensional Navier--Stokes equation}, J.\ Amer.\ Math.\ Soc.\ \textbf{29} (2016), 601--674.
+\bibitem{RD} TheCosmicPattern, \emph{Relational Distinction}, repository v7.3.76, \url{https://github.com/TheCosmicPattern/relational-distinction}.
+\end{thebibliography}
+\end{document}

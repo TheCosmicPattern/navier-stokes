@@ -1,0 +1,7 @@
+cff-version: 1.2.0
+message: "If you use these theorems, Lean 4 proofs, or verifiers, please cite this repository."
+title: "Helical Involution, Chiral-Surplus Conservation, and One-Half Dissipation Closure for 3D Navier-Stokes"
+authors:
+  - name: "TheCosmicPattern"
+license: Apache-2.0
+date-released: 2026-12-14

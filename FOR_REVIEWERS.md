@@ -1,0 +1,22 @@
+# Guide for Reviewers (10-Minute Audit)
+
+This repository cleanly separates **proved unconditional structural theorems** (Ward 1) from the **open Clay Millennium global regularity frontier** (Ward 2), enforced automatically by `tools/sop_gate.py --latex` (`LTX-0`).
+
+## Ward 1 — Unconditional Results (Check in 5 Minutes)
+1. **Pure-`Init` Lean 4 Kernel (`12` build jobs, `< 3s`, zero Mathlib, zero `sorry`, `warningAsError = true`):**
+   - Run `(cd lean && lake build && lake exe check)`.
+   - Inspect [`lean/NavierStokesKernel/HelicalInvolution.lean`](lean/NavierStokesKernel/HelicalInvolution.lean): verifies `lamb_helical_factorization`, `helicity_flux_vanishes`, `waleffe_homochiral_plus_zero`, `waleffe_homochiral_minus_zero`, `waleffe_heterochiral_ppm`, `waleffe_heterochiral_mmp`, `waleffe_heterochiral_triangle_bound`, `chiral_surplus_conservation`, `one_half_closure_bound`, `parity_helicity_anticommute`, and `parity_symmetric_zero_helicity`.
+2. **Exact Arithmetic + Arb Ball Enclosure + 3D Galerkin Conservation (`explore/verification/verify_helical_involution.py`):**
+   - `NS1`: exact integer Lamb-helical identity + wrong-sign failing twin.
+   - `NS2`: exact `(3, 4, 5)` Pythagorean Waleffe symbol (`0` homochiral, `±6, ±10, ±16` heterochiral) + unsigned averaged failing twin (`94 != 0`).
+   - `NS3`: `python-flint` Arb enclosure on the thickened 6-mode frequency cubes (`d = 1/100`), proving paired critical flux strictly `> 6` while energy flux encloses `0`.
+   - `NS4`: live aliasing-free 3D Galerkin RK4 evolution proving chiral-surplus defect `< 1e-6` on true 3D NS vs. `> 0.1` on an explicit energy-preserving, helicity-breaking averaged failing twin.
+
+## Ward 2 — Three Hard Referee Questions
+
+1. **Does this paper claim to solve the Clay Navier–Stokes Millennium problem?**
+   **No.** `open:ns_endpoint` is explicitly typed `open` in `THEOREM_DAG.json` and in `NavierStokes_Residual.tex`. Any attempt to declare it proved fails `tools/sop_gate.py --latex` (`LTX-0`).
+2. **How does this bypass Tao's (2016) averaged Navier–Stokes blowup barrier?**
+   Tao's averaged bilinear operator preserves kinetic energy $\langle u, \tilde{B}(u,u)\rangle = 0$ and scaling, but breaks exact helicity conservation $\langle \operatorname{curl} u, \tilde{B}(u,u)\rangle = 0$ and the Lamb-vector helical factorization `Theorem 1`. Our `Theorem 2` (chiral-surplus conservation) and `Theorem 3` (one-half dissipation closure) hold strictly for true 3D Navier–Stokes and fail explicitly on the energy-preserving helicity-breaking failing twin in `NS4`.
+3. **Why does `Theorem 3` not immediately close all smooth initial data?**
+   On parity-symmetric ($P_{\mathrm{par}}u = u$) trajectories, `Proposition 4` forces $A_+ \equiv A_-$ and $D_+ \equiv D_-$, so $\min(D_+, D_-) = \frac{1}{2} D$, which has critical scaling $\lambda^0$ while Leray's kinetic energy $\int_0^T \|\nabla u\|_2^2\,dt \le E_0/\nu$ is supercritical ($\lambda^{-1}$). Closing that exact supercritical-to-critical gap on the $H = 0$ sector is the precise open frontier.

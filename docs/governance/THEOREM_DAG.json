@@ -1,0 +1,37 @@
+{
+  "problem": "Navier-Stokes Existence and Smoothness (3D Periodic Torus)",
+  "paper": "arxiv_submission/NavierStokes_Residual.tex",
+  "nodes": {
+    "thm:helical_factor": {
+      "name": "Helical Lamb factorization and equal chiral flux",
+      "standing": "unconditional",
+      "deps": []
+    },
+    "thm:chiral_surplus": {
+      "name": "Chiral-surplus conservation and twin-blowup lock",
+      "standing": "unconditional",
+      "deps": ["thm:helical_factor"]
+    },
+    "thm:one_half_closure": {
+      "name": "One-half helical dissipation closure criterion",
+      "standing": "unconditional",
+      "deps": ["thm:helical_factor", "thm:chiral_surplus"]
+    },
+    "prop:waleffe_d4": {
+      "name": "Waleffe critical symbol and D4 parity anticommutation",
+      "standing": "unconditional",
+      "deps": ["thm:helical_factor"]
+    },
+    "prop:cubes": {
+      "name": "Instantaneous energy-sphere obstruction (thickened cubes)",
+      "standing": "unconditional",
+      "deps": ["prop:waleffe_d4"]
+    }
+  },
+  "open": {
+    "open:ns_endpoint": {
+      "statement": "Uniform trajectory-coupled bound on int_0^T min(D_+(t), D_-(t)) dt for arbitrary smooth H=0 data from finite L^2 energy.",
+      "deps": ["thm:one_half_closure", "prop:waleffe_d4", "prop:cubes"]
+    }
+  }
+}
