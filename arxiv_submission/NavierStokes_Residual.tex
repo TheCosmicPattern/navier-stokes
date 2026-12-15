@@ -171,10 +171,40 @@ so commuting homochiral blocks ($[P_+BP_+,P_+AP_+]=0$) retain nonzero cross-chir
 Varying the smoothness exponent $s$ shows why $\dot H^{1/2}$ is unique: it is the only positive Sobolev scale where homochiral triad curvature dissolves completely to zero, while every heterochiral triad stays strictly sign-locked to enstrophy ($s=1$). At the same time, projecting onto one chirality alone hides genuine cross-chiral excursions through the complementary sector~$P_-$.
 \end{inwords}
 
-\section{Open regularity frontier}\label{sec:open}
-Proposition~\ref{prop:cubes} proves that no static or short-interval ($h\downarrow0$) estimate on the unit kinetic sphere can control $-\Pi/\nu D$ uniformly. Together with Theorems~\ref{thm:one_half_closure} and \ref{thm:ns_vandermonde_excursion} and Proposition~\ref{prop:waleffe_d4}, the exact open regularity problem is isolated cleanly:
+\section{Everted triad determinant and minimal-packing classification}
+Rather than bounding individual Sobolev subparts, we invert the triad equations directly through their conserved omitted-relation kernel: energy conservation $\sum_{j=1}^3\dot E_j=0$ and helicity conservation $\sum_{j=1}^3 s_j k_j\dot E_j=0$ lock the entire transfer vector $(\dot E_1,\dot E_2,\dot E_3)$ into a one-dimensional cofactor line.
 
-% \uses{thm:one_half_closure,prop:waleffe_d4,prop:cubes,thm:ns_vandermonde_excursion}
+% \uses{thm:helical_factor,thm:ns_vandermonde_excursion}
+\begin{theorem}[Everted $3\times3$ triad determinant, equal chiral pump, and minimal packing; Unconditional]\label{thm:ns_ten_interrogative_eversion}
+Let $(k_1,k_2,k_3)$ be a resonant triad with positive wavenumbers and chiralities $(s_1,s_2,s_3)\in\{\pm1\}^3$, and let $(\dot E_1,\dot E_2,\dot E_3)$ satisfy energy and helicity conservation. Then there exists a scalar $\lambda$ such that for every spectral weight $\phi:\R_{>0}\to\R$,
+\[
+ \dot\Phi_{\mathrm{triad}}(\phi)
+ \;:=\;\sum_{j=1}^3 \phi(k_j)\dot E_j
+ \;=\;\lambda\,\det\begin{pmatrix}1&1&1\\ s_1k_1&s_2k_2&s_3k_3\\ \phi(k_1)&\phi(k_2)&\phi(k_3)\end{pmatrix}.
+\]
+In particular:
+\begin{enumerate}
+\item[(a)] \emph{Equal-chiral-pump law:} At $\phi(k)=k$, the positive- and negative-chirality critical fluxes agree identically on every triad, $\dot E_{1/2}^+=\dot E_{1/2}^-=\tfrac12\dot E_{1/2}$, and vanish identically on every homochiral triad ($s_1=s_2=s_3$).
+\item[(b)] \emph{Exact cross-scale dissipation ratio:} On every non-isosceles heterochiral triad ($s_1=s_2=-s_3$, $k_1\ne k_2$), the $\dot H^{3/2}$ dissipation weight ($\phi(k)=k^3$) and critical $\dot H^{1/2}$ weight ($\phi(k)=k$) obey the strictly positive exact ratio
+\[
+ \frac{\dot\Phi_{\mathrm{triad}}(k^3)}{\dot\Phi_{\mathrm{triad}}(k)}
+ \;=\;\frac{k_3(k_1^2+k_1k_2+k_2^2)+k_1k_2(k_1+k_2)+k_3^3}{2k_3} \;>\; 0.
+\]
+\item[(c)] \emph{Ten-interrogative minimal packing:} Across the finite resonant triad scene read by ten structural interrogatives, the nonvanishing of critical flux is determined by the unique two-reader minimal packing $\{\text{chirality class},\,\text{non-isosceles geometry}\}$ without reconstructing the full triad, while dropping helicity conservation breaks homochiral vanishing immediately.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+The homogeneous $2\times3$ linear system $\sum\dot E_j=0$, $\sum s_j k_j\dot E_j=0$ has one-dimensional kernel spanned by the Row-$3$ cofactor vector $(s_3k_3-s_2k_2,\;s_1k_1-s_3k_3,\;s_2k_2-s_1k_1)$, giving the determinant formula for every $\phi$. Part~(a) follows because $\dot E_{1/2}^+-\dot E_{1/2}^-=\dot H=0$ and because rows~$2$ and~$3$ are proportional when $s_1=s_2=s_3$ and $\phi(k)=k$. Part~(b) follows by expanding the $(+,+,-)$ determinant at $\phi(k)=k^3$ and dividing by $2k_3(k_2-k_1)$. Part~(c) follows because $2s_1k_3(k_2-k_1)\ne0$ holds precisely on non-isosceles heterochiral triads.
+\end{proof}
+
+\begin{inwords}
+Energy and helicity conservation together leave only one free scalar per triad, so every spectral flux---critical norm, enstrophy, or $\dot H^{3/2}$ dissipation---is read off by a single $3\times3$ determinant with no bounding inequalities. Two structural questions alone (heterochiral and non-isosceles) decide whether a triad can pump critical norm, and whenever it does, it must pump both chiralities at the exact same rate.
+\end{inwords}
+
+\section{Open regularity frontier}\label{sec:open}
+Proposition~\ref{prop:cubes} proves that no static or short-interval ($h\downarrow0$) estimate on the unit kinetic sphere can control $-\Pi/\nu D$ uniformly. Together with Theorems~\ref{thm:one_half_closure}, \ref{thm:ns_vandermonde_excursion}, and \ref{thm:ns_ten_interrogative_eversion} and Proposition~\ref{prop:waleffe_d4}, the exact open regularity problem is isolated cleanly:
+
+% \uses{thm:one_half_closure,prop:waleffe_d4,prop:cubes,thm:ns_vandermonde_excursion,thm:ns_ten_interrogative_eversion}
 \begin{remark}[Exact Open Frontier; Open]\label{open:ns_endpoint}
 Establish a trajectory-coupled bound
 \[
@@ -184,7 +214,7 @@ uniformly in the Galerkin cutoff $N$ for arbitrary smooth parity-symmetric ($H=0
 \end{remark}
 
 \section*{Verification}
-The pure-\texttt{Init} Lean~4 kernel (\path{lean/NavierStokesKernel/HelicalInvolution.lean}, zero \texttt{sorry}, zero external dependencies) verifies the 3D Lamb-helical identity, helicity-flux vanishing, Waleffe homochiral zero and heterochiral triangle bound, all-exponent Vandermonde/enstrophy sign-lock and isosceles annihilation, chiral-surplus conservation, one-half closure bound, and $D_4$ parity-helicity anticommutation. The standalone verifier (\path{explore/verification/verify_helical_involution.py}) checks `NS1`--`NS5`: exact rational identities, Arb enclosures for $d=1/100$, live 3D Galerkin chiral-surplus conservation, energy-preserving helicity-breaking failing twin, and all-exponent Vandermonde/excursion separation.
+The pure-\texttt{Init} Lean~4 kernel (\path{lean/NavierStokesKernel/HelicalInvolution.lean}, zero \texttt{sorry}, zero external dependencies) verifies the 3D Lamb-helical identity, helicity-flux vanishing, Waleffe homochiral zero and heterochiral triangle bound, all-exponent Vandermonde/enstrophy sign-lock and isosceles annihilation, everted $3\times3$ determinant and $\dot H^{3/2}$ dissipation-ratio identities, chiral-surplus conservation, one-half closure bound, and $D_4$ parity-helicity anticommutation. The standalone verifiers (\path{explore/verification/verify_helical_involution.py} and \path{explore/verification/verify_ten_interrogative_eversion.py}) check `NS1`--`NS6`: exact rational identities, Arb enclosures for $d=1/100$, live 3D Galerkin chiral-surplus conservation, energy-preserving helicity-breaking failing twin, all-exponent Vandermonde/excursion separation, and the $244$-triad ten-interrogative minimal-packing auto-solver.
 
 \begin{thebibliography}{9}
 \bibitem{Leray} J.~Leray, \emph{Sur le mouvement d'un liquide visqueux emplissant l'espace}, Acta Math.\ \textbf{63} (1934), 193--248.

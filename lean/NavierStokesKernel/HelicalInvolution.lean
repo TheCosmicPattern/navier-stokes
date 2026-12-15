@@ -195,4 +195,50 @@ theorem waleffe_heterochiral_isosceles_zero (k q : Int) :
   rw [waleffe_heterochiral_ppm, waleffe_heterochiral_enstrophy_factor]
   grind
 
+/-- Exact 3x3 determinant eversion for any spectral weight `(phi1, phi2, phi3)`
+forced by the two omitted-relation conservation laws (Energy + Helicity). -/
+def triadDet3 (k1 k2 k3 s1 s2 s3 phi1 phi2 phi3 : Int) : Int :=
+  phi1 * (s3 * k3 - s2 * k2) + phi2 * (s1 * k1 - s3 * k3) + phi3 * (s2 * k2 - s1 * k1)
+
+/-- Homochiral critical annihilation from the 3x3 eversion determinant:
+proportional rows force `triadDet3(k1,k2,k3; s,s,s; k1,k2,k3) = 0` for all `s`. -/
+theorem triad_det3_homochiral_critical_zero (k1 k2 k3 s : Int) :
+    triadDet3 k1 k2 k3 s s s k1 k2 k3 = 0 := by
+  unfold triadDet3
+  grind
+
+/-- Equal-chiral-pump identity on every heterochiral `(+, +, -)` triad:
+the positive-chirality critical flux `k1*e1 + k2*e2` equals the negative-chirality
+critical flux `k3*e3 = k3*(k2 - k1)` identically. -/
+theorem triad_det3_equal_chiral_pump (k1 k2 k3 : Int) :
+    let e1 := (-k3) - k2
+    let e2 := k1 - (-k3)
+    let e3 := k2 - k1
+    k1 * e1 + k2 * e2 = k3 * e3 ∧
+    k1 * e1 + k2 * e2 + k3 * e3 = 2 * k3 * (k2 - k1) := by
+  dsimp only
+  grind
+
+/-- Exact heterochiral `H^{3/2}` dissipation-weight determinant factorization (`phi(k) = k^3`):
+every factor besides `(k2 - k1)` is strictly positive for `k1, k2, k3 > 0`. -/
+theorem triad_det3_dissipation_factorization (k1 k2 k3 : Int) :
+    triadDet3 k1 k2 k3 1 1 (-1) (k1 * k1 * k1) (k2 * k2 * k2) (k3 * k3 * k3)
+      = (k2 - k1) * (k3 * (k1 * k1 + k1 * k2 + k2 * k2) + k1 * k2 * (k1 + k2) + k3 * k3 * k3) := by
+  unfold triadDet3
+  grind
+
+/-- Cross-scale denominator-cleared dissipation-to-critical ratio lock on `(+, +, -)` triads. -/
+theorem triad_det3_dissipation_ratio_identity (k1 k2 k3 : Int) :
+    2 * k3 * triadDet3 k1 k2 k3 1 1 (-1) (k1 * k1 * k1) (k2 * k2 * k2) (k3 * k3 * k3)
+      = (k3 * (k1 * k1 + k1 * k2 + k2 * k2) + k1 * k2 * (k1 + k2) + k3 * k3 * k3)
+        * triadDet3 k1 k2 k3 1 1 (-1) k1 k2 k3 := by
+  unfold triadDet3
+  grind
+
+/-- Corollary 2G.1 harmonic packing-distance split `||r||^2 - <r, Vr> = 2 * ||P_- r||^2`
+on a two-sector helical state `(a, b)` under `V(a, b) = (a, -b)`. -/
+theorem chiral_harmonic_packing_split (a b : Int) :
+    (a * a + b * b) - (a * a - b * b) = 2 * (b * b) := by
+  grind
+
 end NavierStokesKernel

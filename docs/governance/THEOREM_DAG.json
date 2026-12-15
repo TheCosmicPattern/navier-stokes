@@ -31,12 +31,17 @@
       "name": "All-exponent Vandermonde uniqueness, heterochiral sign-lock, and chiral excursion",
       "standing": "unconditional",
       "deps": ["thm:helical_factor", "prop:waleffe_d4"]
+    },
+    "thm:ns_ten_interrogative_eversion": {
+      "name": "Everted 3x3 triad determinant, equal chiral pump, dissipation ratio, and minimal packing",
+      "standing": "unconditional",
+      "deps": ["thm:helical_factor", "thm:ns_vandermonde_excursion"]
     }
   },
   "open": {
     "open:ns_endpoint": {
       "statement": "Uniform trajectory-coupled bound on int_0^T min(D_+(t), D_-(t)) dt for arbitrary smooth H=0 data from finite L^2 energy.",
-      "deps": ["thm:one_half_closure", "prop:waleffe_d4", "prop:cubes", "thm:ns_vandermonde_excursion"]
+      "deps": ["thm:one_half_closure", "prop:waleffe_d4", "prop:cubes", "thm:ns_vandermonde_excursion", "thm:ns_ten_interrogative_eversion"]
     }
   }
 }

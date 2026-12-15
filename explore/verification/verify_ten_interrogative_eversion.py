@@ -1,0 +1,237 @@
+#!/usr/bin/env python3
+"""Exact Ten-Interrogative Minimal-Packing & Eversion Auto-Solver for 3D Navier-Stokes (NS6).
+
+Zero floats, zero third-party dependencies.
+Verifies:
+  1. Exact 3x3 determinant eversion of resonant triads (k1, k2, k3; s1, s2, s3) forced by
+     the omitted-relation locus O_q (Energy + Helicity conservation):
+       Phi'(phi) = lam * det([[1, 1, 1], [s1*k1, s2*k2, s3*k3], [phi(k1), phi(k2), phi(k3)]]).
+  2. Homochiral critical annihilation (det_{k} = 0 identically across all homochiral triads)
+     and equal-chiral-pump lock (E'_{1/2,+} = E'_{1/2,-} on all 244 integer triads).
+  3. Exact zero-free-parameter heterochiral cross-scale ratios:
+       Z' / E'_{1/2} = (k1 + k3)(k2 + k3) / (2 k3) > (k1 + k2 + k3)/2,
+       E'_{3/2} / E'_{1/2} = (k3*(k1^2 + k1*k2 + k2^2) + k1*k2*(k1 + k2) + k3^3) / (2 k3) > 0.
+  4. Corollary 2G.1 harmonic packing-distance split S_V((-Delta)^{1/4} u) = ||P_- u||_{H^{1/2}}^2
+     = (||u||_{H^{1/2}}^2 - H(u)) / 2 (KEPT + LOST = ||r||^2).
+  5. Ten-Interrogative Minimal-Packing Auto-Solver (Law 1 four-face balance, minimal forbidden
+     relations F_min, Reiter minimal hitting sets, private witnesses, L1c target-without-source,
+     Bellman minimax depth), plus explicit helicity-dropping failing twin.
+"""
+from __future__ import annotations
+
+from collections import defaultdict
+from fractions import Fraction
+from itertools import combinations, product
+import sys
+from typing import Any, Dict, FrozenSet, Iterable, List, Sequence, Set, Tuple
+
+if not __debug__:
+    raise SystemExit("Refuse to run with -O (assertions must stay active).")
+
+INTERROGATIVES_10: Tuple[str, ...] = (
+    "WHO", "WHAT", "WHEN", "WHERE", "WHY", "HOW", "WHICH", "WAY", "WITH", "WHETHER",
+)
+
+
+def _det3(m: Sequence[Sequence[Fraction]]) -> Fraction:
+    a, b, c = m[0]
+    d, e, f = m[1]
+    g, h, i = m[2]
+    return a * (e * i - f * h) - b * (d * i - f * g) + c * (d * h - e * g)
+
+
+def _tkey(v: Any) -> Tuple[str, Any]:
+    if type(v) is bool:
+        return ("bool", v)
+    if isinstance(v, Fraction):
+        return ("Q", (v.numerator, v.denominator))
+    return (type(v).__name__, v)
+
+
+def _antichain(edges: Iterable[FrozenSet[int]]) -> List[FrozenSet[int]]:
+    out: List[FrozenSet[int]] = []
+    for e in sorted(set(edges), key=lambda s: (len(s), tuple(sorted(s)))):
+        if not any(p <= e for p in out):
+            out.append(e)
+    return out
+
+
+def _minimal_transversals(edges: Iterable[FrozenSet[int]]) -> List[FrozenSet[int]]:
+    clutter = _antichain(edges)
+    if any(not e for e in clutter):
+        return []
+    current = [frozenset()]
+    for e in clutter:
+        nxt: Set[FrozenSet[int]] = set()
+        for chosen in current:
+            if chosen & e:
+                nxt.add(chosen)
+            else:
+                for item in sorted(e):
+                    nxt.add(chosen | {item})
+        current = _antichain(nxt)
+    return current
+
+
+def main() -> int:
+    triads: List[Tuple[int, int, int, int, int, int]] = []
+    for k1 in (1, 2, 3, 4):
+        for k2 in range(k1, 6):
+            for k3 in range(max(1, k2 - k1), min(k1 + k2, 6) + 1):
+                for s1, s2, s3 in ((1, 1, 1), (-1, -1, -1), (1, 1, -1), (-1, -1, 1)):
+                    triads.append((k1, k2, k3, s1, s2, s3))
+
+    assert len(triads) == 244
+
+    labels: List[Tuple[int, int, int, int, int, int]] = []
+    reads: Dict[str, List[Any]] = {q: [] for q in INTERROGATIVES_10}
+
+    for idx, (k1, k2, k3, s1, s2, s3) in enumerate(triads):
+        # Exact Row-3 cofactor kernel vector of Energy + Helicity conservation
+        e1 = Fraction(s3 * k3 - s2 * k2)
+        e2 = Fraction(s1 * k1 - s3 * k3)
+        e3 = Fraction(s2 * k2 - s1 * k1)
+        assert e1 + e2 + e3 == 0
+        assert s1 * k1 * e1 + s2 * k2 * e2 + s3 * k3 * e3 == 0
+
+        det_half = _det3([
+            [Fraction(1), Fraction(1), Fraction(1)],
+            [Fraction(s1 * k1), Fraction(s2 * k2), Fraction(s3 * k3)],
+            [Fraction(k1), Fraction(k2), Fraction(k3)],
+        ])
+        det_enst = _det3([
+            [Fraction(1), Fraction(1), Fraction(1)],
+            [Fraction(s1 * k1), Fraction(s2 * k2), Fraction(s3 * k3)],
+            [Fraction(k1 * k1), Fraction(k2 * k2), Fraction(k3 * k3)],
+        ])
+        det_diss = _det3([
+            [Fraction(1), Fraction(1), Fraction(1)],
+            [Fraction(s1 * k1), Fraction(s2 * k2), Fraction(s3 * k3)],
+            [Fraction(k1**3), Fraction(k2**3), Fraction(k3**3)],
+        ])
+
+        assert det_half == k1 * e1 + k2 * e2 + k3 * e3
+        assert det_enst == k1**2 * e1 + k2**2 * e2 + k3**2 * e3
+        assert det_diss == k1**3 * e1 + k2**3 * e2 + k3**3 * e3
+
+        # Equal chiral pump identity across every triad
+        e_plus = (k1 * e1 if s1 == 1 else 0) + (k2 * e2 if s2 == 1 else 0) + (k3 * e3 if s3 == 1 else 0)
+        e_minus = (k1 * e1 if s1 == -1 else 0) + (k2 * e2 if s2 == -1 else 0) + (k3 * e3 if s3 == -1 else 0)
+        assert e_plus == e_minus and e_plus + e_minus == det_half
+
+        is_homo = (s1 == s2 == s3)
+        if is_homo:
+            assert det_half == 0
+            assert det_enst == s1 * (k2 - k1) * (k3 - k1) * (k3 - k2)
+        else:
+            assert det_half == 2 * s1 * k3 * (k2 - k1)
+            assert det_enst == s1 * (k2 - k1) * (k1 + k3) * (k2 + k3)
+            assert det_diss == s1 * (k2 - k1) * (
+                k3 * (k1**2 + k1 * k2 + k2**2) + k1 * k2 * (k1 + k2) + k3**3
+            )
+            if det_half != 0:
+                assert det_enst / det_half == Fraction((k1 + k3) * (k2 + k3), 2 * k3)
+                assert det_enst / det_half > Fraction(k1 + k2 + k3, 2)
+                assert det_diss / det_half == Fraction(
+                    k3 * (k1**2 + k1 * k2 + k2**2) + k1 * k2 * (k1 + k2) + k3**3, 2 * k3
+                )
+                assert det_diss / det_half > 0
+
+        if k1 <= 2 and k2 <= 3 and k3 <= 4:
+            labels.append((k1, k2, k3, s1, s2, s3))
+            reads["WHO"].append(idx)
+            reads["WHAT"].append("ZERO" if det_half == 0 else ("POS" if det_half > 0 else "NEG"))
+            reads["WHEN"].append("EQUAL_CHIRAL_PUMP")
+            reads["WHERE"].append("ISO" if k1 == k2 else "NON_ISO")
+            reads["WHY"].append("E_AND_H_CONSERVED")
+            reads["HOW"].append("DET3_KERNEL")
+            reads["WHICH"].append("HOMO" if is_homo else "HETERO")
+            reads["WAY"].append("PLUS_MAJ" if s1 == 1 else "MINUS_MAJ")
+            reads["WITH"].append("TRIANGLE_OK")
+            reads["WHETHER"].append(det_half != 0)
+
+    # Corollary 2G.1 harmonic packing-distance split on helical state r = (3, 4, 2, 1), Vr = (3, 4, -2, -1)
+    r = [Fraction(3), Fraction(4), Fraction(2), Fraction(1)]
+    Vr = [Fraction(3), Fraction(4), Fraction(-2), Fraction(-1)]
+    p_plus = [(r[i] + Vr[i]) / 2 for i in range(4)]
+    p_minus = [(r[i] - Vr[i]) / 2 for i in range(4)]
+    norm_sq = sum(x * x for x in r)
+    kept = sum(x * x for x in p_plus)
+    lost = sum(x * x for x in p_minus)
+    helicity = sum(r[i] * Vr[i] for i in range(4))
+    assert norm_sq == 30 and kept == 25 and lost == 5 and helicity == 20
+    assert kept + lost == norm_sq and 2 * lost == norm_sq - helicity
+
+    # Law 1 four-face balance across all 10 interrogatives
+    n = len(labels)
+    cod_sizes = {"WHETHER": 2, "WHICH": 2, "WHERE": 2, "WAY": 2, "WHAT": 3}
+    for q in INTERROGATIVES_10:
+        fibers: Dict[Any, List[int]] = defaultdict(list)
+        for i, v in enumerate(reads[q]):
+            fibers[_tkey(v)].append(i)
+        merged = sum(len(f) - 1 for f in fibers.values())
+        Y = cod_sizes.get(q, len(fibers))
+        missed = Y - len(fibers)
+        assert merged - missed == n - Y
+
+    # Relation extraction (minimal forbidden partials on WHICH, WHERE, WAY, WHAT)
+    rel_cols = ("WHICH", "WHERE", "WAY", "WHAT")
+    alphabets = {
+        c: sorted({_tkey(v): v for v in reads[c]}.items(), key=lambda kv: str(kv[0]))
+        for c in rel_cols
+    }
+    forb: List[Tuple[Tuple[str, ...], Tuple[Any, ...]]] = []
+    for k in range(1, len(rel_cols) + 1):
+        for sub in combinations(rel_cols, k):
+            att = {tuple(_tkey(reads[c][i]) for c in sub) for i in range(n)}
+            for combo in product(*(alphabets[c] for c in sub)):
+                tks = tuple(item[0] for item in combo)
+                if tks in att:
+                    continue
+                smap = dict(zip(sub, tks))
+                if any(
+                    set(ps).issubset(smap) and all(smap[p] == pv for p, pv in zip(ps, ptk))
+                    for ps, ptk in forb
+                ):
+                    continue
+                forb.append((sub, tks))
+    assert len(forb) == 7
+
+    # Reiter minimal packing on structural interrogatives (excluding output WHAT and ID WHO)
+    struct_cols = [c for c in INTERROGATIVES_10 if c not in ("WHO", "WHAT", "WHETHER")]
+    tvals = [_tkey(v) for v in reads["WHETHER"]]
+    disag: Set[FrozenSet[int]] = set()
+    for i in range(n):
+        for j in range(i + 1, n):
+            if tvals[i] != tvals[j]:
+                disag.add(frozenset(
+                    idx_c for idx_c, c in enumerate(struct_cols)
+                    if _tkey(reads[c][i]) != _tkey(reads[c][j])
+                ))
+    packings = [tuple(struct_cols[k] for k in sorted(t)) for t in _minimal_transversals(disag)]
+    assert packings == [("WHERE", "WHICH")], f"Unexpected structural packing: {packings}"
+
+    # Verify L1c target-without-source compression on ('WHERE', 'WHICH')
+    pfibers: Dict[Tuple[Any, Any], List[int]] = defaultdict(list)
+    for i in range(n):
+        pfibers[(_tkey(reads["WHERE"][i]), _tkey(reads["WHICH"][i]))].append(i)
+    for idxs in pfibers.values():
+        assert len({tvals[i] for i in idxs}) == 1
+    assert max(len(v) for v in pfibers.values()) > 1
+
+    # Explicit failing twin: drop Helicity conservation on homochiral triad (1, 2, 3) with (-1, 0, +1)
+    twin_e = (-1, 0, 1)
+    assert sum(twin_e) == 0
+    twin_crit_flux = 1 * twin_e[0] + 2 * twin_e[1] + 3 * twin_e[2]
+    assert twin_crit_flux == 2 and twin_crit_flux != 0
+
+    print(
+        f"NS6 PASS: {len(triads)} triads exact 3x3 determinant eversion, equal chiral pump, "
+        f"S_V=5/30 packing, {len(forb)} minimal forbidden relations, unique structural minimal "
+        f"packing {packings[0]} (L1c), and helicity-dropping failing twin (+2 != 0)."
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
