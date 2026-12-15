@@ -146,4 +146,53 @@ theorem base_triad_exact_flux :
     (4 * 1 + (-4) * 1 : Int) = 0 ∧ (2 * (5 * 4 + 4 * (-4)) : Int) = 8 := by
   decide
 
+/-- Generalized Sobolev-exponent `s` Waleffe triad weight at `2s = 0` (energy),
+`2s = 1` (critical `H^{1/2}`), and `2s = 2` (enstrophy `H^1`). -/
+def waleffeEnergyWeight (k p q sk sp sq : Int) : Int :=
+  (sp * p - sq * q) + (sq * q - sk * k) + (sk * k - sp * p)
+
+def waleffeEnstrophyWeight (k p q sk sp sq : Int) : Int :=
+  k * k * (sp * p - sq * q) + p * p * (sq * q - sk * k) + q * q * (sk * k - sp * p)
+
+/-- Energy conservation (`2s = 0`) holds identically for every chiral sign pattern. -/
+theorem waleffe_energy_zero (k p q sk sp sq : Int) :
+    waleffeEnergyWeight k p q sk sp sq = 0 := by
+  unfold waleffeEnergyWeight
+  grind
+
+/-- Exact Vandermonde factorization of homochiral enstrophy (`2s = 2`):
+`W_1(k, p, q; +, +, +) = -(k - p) * (p - q) * (q - k)`.
+Hence `s = 1/2` is strictly sharper than `s = 1`: homochiral curvature vanishes
+identically at `s = 1/2` yet is nonzero on every non-isosceles triad at `s = 1`. -/
+theorem waleffe_homochiral_enstrophy_vandermonde (k p q : Int) :
+    waleffeEnstrophyWeight k p q 1 1 1 = -((k - p) * (p - q) * (q - k)) := by
+  unfold waleffeEnstrophyWeight
+  grind
+
+/-- Exact heterochiral enstrophy factorization (`2s = 2`, `(+, +, -)`):
+`W_1(k, p, q; +, +, -) = (k - p) * (k + q) * (p + q)`.
+Comparing against `W_{1/2}(+, +, -) = 2 * q * (k - p)` proves exact sign-lock
+between critical `H^{1/2}` and enstrophy `H^1` on every heterochiral triad,
+and simultaneous annihilation on every isosceles pair `k = p`. -/
+theorem waleffe_heterochiral_enstrophy_factor (k p q : Int) :
+    waleffeEnstrophyWeight k p q 1 1 (-1) = (k - p) * (k + q) * (p + q) := by
+  unfold waleffeEnstrophyWeight
+  grind
+
+/-- Exact cross-scale ratio identity on `(+, +, -)` triads:
+`2 * q * W_1(+, +, -) = (k + q) * (p + q) * W_{1/2}(+, +, -)`. -/
+theorem waleffe_heterochiral_sign_lock (k p q : Int) :
+    2 * q * waleffeEnstrophyWeight k p q 1 1 (-1)
+      = (k + q) * (p + q) * waleffeCritWeight k p q 1 1 (-1) := by
+  rw [waleffe_heterochiral_enstrophy_factor, waleffe_heterochiral_ppm]
+  grind
+
+/-- Isosceles same-chirality annihilation: when `k = p`, both critical `H^{1/2}`
+and enstrophy `H^1` weights vanish identically on `(+, +, -)`. -/
+theorem waleffe_heterochiral_isosceles_zero (k q : Int) :
+    waleffeCritWeight k k q 1 1 (-1) = 0 ∧
+    waleffeEnstrophyWeight k k q 1 1 (-1) = 0 := by
+  rw [waleffe_heterochiral_ppm, waleffe_heterochiral_enstrophy_factor]
+  grind
+
 end NavierStokesKernel

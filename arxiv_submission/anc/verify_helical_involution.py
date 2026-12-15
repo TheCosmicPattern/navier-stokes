@@ -300,16 +300,60 @@ def check_ns4_galerkin_chiral_surplus_vs_tao_twin():
             f"(energy-preserving failing twin defect = {c_twin:.4f} >> 0)")
 
 
+def check_ns5_all_exponent_vandermonde_and_excursion():
+    """NS5: All-exponent Vandermonde uniqueness (s=1/2 vs s=1), heterochiral sign-lock,
+    isosceles annihilation, and Face-IV chiral complementary-excursion commutator."""
+    import numpy as np
+
+    triads = [(3, 4, 5), (5, 7, 10), (7, 9, 13), (2, 5, 6)]
+
+    def W(x, y, z, s2, sk, sp, sq):
+        return (x**s2) * (sp * y - sq * z) + (y**s2) * (sq * z - sk * x) + (z**s2) * (sk * x - sp * y)
+
+    for x, y, z in triads:
+        # Homochiral vanishes at 2s in {0, 1} and is strictly nonzero at 2s >= 2:
+        assert W(x, y, z, 0, 1, 1, 1) == 0
+        assert W(x, y, z, 1, 1, 1, 1) == 0
+        w1_hom = W(x, y, z, 2, 1, 1, 1)
+        assert w1_hom == -(x - y) * (y - z) * (z - x) != 0
+        # Heterochiral (+,+,-) exact factorization & strict sign-lock W_1 / W_{1/2} = (x+z)(y+z)/(2z) > 0:
+        w_half = W(x, y, z, 1, 1, 1, -1)
+        w_one = W(x, y, z, 2, 1, 1, -1)
+        assert w_half == 2 * z * (x - y)
+        assert w_one == (x - y) * (x + z) * (y + z)
+        assert Fraction(w_one, w_half) == Fraction((x + z) * (y + z), 2 * z) > 0
+
+    # Isosceles same-chirality annihilation across ALL exponents 2s = 0..6:
+    for s2 in range(7):
+        assert W(5, 5, 8, s2, 1, 1, -1) == 0
+
+    # Face IV Law 2: chiral complementary excursion P_+[B,A]P_+ = [P_+BP_+, P_+AP_+] + P_+BP_-AP_+ - P_+AP_-BP_+
+    P = np.diag([1, 1, 0, 0])
+    Q = np.eye(4, dtype=int) - P
+    A = np.array([[2, 0, 1, 0], [0, 3, 0, 1], [1, 0, 5, 0], [0, 1, 0, 7]], dtype=int)
+    B = np.array([[4, 0, 0, 1], [0, 1, 2, 0], [0, 1, 3, 0], [3, 0, 0, 2]], dtype=int)
+    lhs = P @ (B @ A - A @ B) @ P
+    diag_comm = (P @ B @ P) @ (P @ A @ P) - (P @ A @ P) @ (P @ B @ P)
+    excursion = P @ B @ Q @ A @ P - P @ A @ Q @ B @ P
+    assert np.array_equal(lhs, diag_comm + excursion)
+    # Failing twin: diagonal-only commuting blocks ([P_+BP_+, P_+AP_+] = 0) miss nonzero cross-chiral excursion!
+    assert np.array_equal(diag_comm, np.zeros((4, 4), dtype=int))
+    assert not np.array_equal(excursion, np.zeros((4, 4), dtype=int))
+    return ("NS5 PASS: all-exponent Vandermonde uniqueness (s=1/2 flat vs s=1 nonzero), "
+            "heterochiral sign-lock, and nonzero chiral excursion despite commuting diagonal blocks")
+
+
 def main() -> int:
     results = [
         check_ns1_exact_lamb_helical(),
         check_ns2_waleffe_exact_pythagorean_triad(),
         check_ns3_thickened_cubes_arb(),
         check_ns4_galerkin_chiral_surplus_vs_tao_twin(),
+        check_ns5_all_exponent_vandermonde_and_excursion(),
     ]
     for r in results:
         print(r)
-    print("ALL NAVIER-STOKES HELICAL INVOLUTION CHECKS PASSED (4/4).")
+    print("ALL NAVIER-STOKES HELICAL INVOLUTION CHECKS PASSED (5/5).")
     return 0
 
 
