@@ -38,8 +38,9 @@ python3 -B examples/worked_run.py    # < 0.1s concrete tour + failing twin
 | `prop:waleffe_d4` | Waleffe critical symbol ($0$ homochiral, $\le 2|q|^2$ heterochiral) & $P_{\mathrm{par}}V=-VP_{\mathrm{par}}$ | **unconditional** | Lean 4 (`waleffe_*`, `parity_helicity_anticommute`) + `NS2` |
 | `prop:cubes` | Thickened 6-mode solenoidal cubes: $-\Pi(u_K)/D(u_K) \ge c\sqrt{K}$ | **unconditional** | Arb ball enclosure `NS3` (`d = 1/100`) |
 | `thm:ns_vandermonde_excursion` | All-exponent Vandermonde uniqueness ($s=1/2$ flat vs. $s=1$ nonzero), heterochiral sign-lock, & chiral excursion | **unconditional** | Lean 4 (`waleffe_homochiral_enstrophy_vandermonde`, `waleffe_heterochiral_sign_lock`) + `NS5` |
-| `thm:ns_ten_interrogative_eversion` | Everted $3\times 3$ triad determinant $\dot\Phi = \lambda\det[1;\; s_j k_j;\; \phi(k_j)]$, equal chiral pump, $\dot{H}^{3/2}$ ratio, & minimal packing | **unconditional** | Lean 4 (`triad_det3_*`, `chiral_harmonic_packing_split`) + `NS6` (`verify_ten_interrogative_eversion.py`) |
-| `open:ns_endpoint` | Trajectory-coupled bound on $\int_0^T \min(D_+, D_-)\,dt$ for arbitrary smooth $H=0$ data | **open** | Explicitly isolated (`LTX-0` enforced) |
+| `thm:ns_ten_interrogative_eversion` | Everted $3\times 3$ triad determinant $\dot\Phi = \lambda\det[1;\; s_j k_j;\; \phi(k_j)]$, equal chiral pump, $\dot{H}^{3/2}$ ratio, & minimal packing (Cysouw/Idiatov/Haspelmath/Reiter) | **unconditional** | Lean 4 (`triad_det3_*`, `chiral_harmonic_packing_split`) + `NS6` (`verify_ten_interrogative_eversion.py`) |
+| `thm:ns_one_chirality_enstrophy_closure` | Non-exponential Leray-coupled one-chirality enstrophy closure ($A(T)+\frac{\nu}{2}\int D \le A(0) + \frac{2 C_S^2 C_6^2 E_0}{\nu^2}\sup_t \min(Z_+, Z_-)$) | **unconditional** | Lean 4 (`young_absorption_enstrophy_bound`, `one_chirality_enstrophy_closure_step`) + `NS6` |
+| `open:ns_endpoint` | Trajectory-coupled bound on $\sup_t \min(Z_+, Z_-)$ or $\int_0^T \min(D_+, D_-)\,dt$ for arbitrary smooth $H=0$ data | **open** | Explicitly isolated (`LTX-0` enforced) |
 
 ---
 

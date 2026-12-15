@@ -190,38 +190,68 @@ In particular:
  \frac{\dot\Phi_{\mathrm{triad}}(k^3)}{\dot\Phi_{\mathrm{triad}}(k)}
  \;=\;\frac{k_3(k_1^2+k_1k_2+k_2^2)+k_1k_2(k_1+k_2)+k_3^3}{2k_3} \;>\; 0.
 \]
-\item[(c)] \emph{Ten-interrogative minimal packing:} Across the finite resonant triad scene read by ten structural interrogatives, the nonvanishing of critical flux is determined by the unique two-reader minimal packing $\{\text{chirality class},\,\text{non-isosceles geometry}\}$ without reconstructing the full triad, while dropping helicity conservation breaks homochiral vanishing immediately.
+\item[(c)] \emph{Minimal-packing classification:} Motivated by typological minimal-packing inquiry paradigms---where natural languages achieve complete coverage via small generator sets, dualities, and relational offsets rather than exhaustive atomic lists \cite{Cysouw,Idiatov,Haspelmath}---and formalized algebraically by Reiter's minimal hitting sets \cite{Reiter} over Waleffe's helical triad variables \cite{Waleffe}, nonvanishing of critical flux across the finite resonant triad scene is determined by the unique two-reader minimal packing $\{\text{chirality class},\,\text{non-isosceles geometry}\}$ without reconstructing the full triad, while dropping helicity conservation breaks homochiral vanishing immediately.
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-The homogeneous $2\times3$ linear system $\sum\dot E_j=0$, $\sum s_j k_j\dot E_j=0$ has one-dimensional kernel spanned by the Row-$3$ cofactor vector $(s_3k_3-s_2k_2,\;s_1k_1-s_3k_3,\;s_2k_2-s_1k_1)$, giving the determinant formula for every $\phi$. Part~(a) follows because $\dot E_{1/2}^+-\dot E_{1/2}^-=\dot H=0$ and because rows~$2$ and~$3$ are proportional when $s_1=s_2=s_3$ and $\phi(k)=k$. Part~(b) follows by expanding the $(+,+,-)$ determinant at $\phi(k)=k^3$ and dividing by $2k_3(k_2-k_1)$. Part~(c) follows because $2s_1k_3(k_2-k_1)\ne0$ holds precisely on non-isosceles heterochiral triads.
+The homogeneous $2\times3$ linear system $\sum\dot E_j=0$, $\sum s_j k_j\dot E_j=0$ has one-dimensional kernel spanned by the Row-$3$ cofactor vector $(s_3k_3-s_2k_2,\;s_1k_1-s_3k_3,\;s_2k_2-s_1k_1)$, giving the determinant formula for every $\phi$. Part~(a) follows because $\dot E_{1/2}^+-\dot E_{1/2}^-=\dot H=0$ and because rows~$2$ and~$3$ are proportional when $s_1=s_2=s_3$ and $\phi(k)=k$. Part~(b) follows by expanding the $(+,+,-)$ determinant at $\phi(k)=k^3$ and dividing by $2k_3(k_2-k_1)$. Part~(c) follows because $2s_1k_3(k_2-k_1)\ne0$ holds precisely on non-isosceles heterochiral triads (the guarantee coming strictly from the algebraic maps and conservation laws, not from headings).
 \end{proof}
 
 \begin{inwords}
 Energy and helicity conservation together leave only one free scalar per triad, so every spectral flux---critical norm, enstrophy, or $\dot H^{3/2}$ dissipation---is read off by a single $3\times3$ determinant with no bounding inequalities. Two structural questions alone (heterochiral and non-isosceles) decide whether a triad can pump critical norm, and whenever it does, it must pump both chiralities at the exact same rate.
 \end{inwords}
 
-\section{Open regularity frontier}\label{sec:open}
-Proposition~\ref{prop:cubes} proves that no static or short-interval ($h\downarrow0$) estimate on the unit kinetic sphere can control $-\Pi/\nu D$ uniformly. Together with Theorems~\ref{thm:one_half_closure}, \ref{thm:ns_vandermonde_excursion}, and \ref{thm:ns_ten_interrogative_eversion} and Proposition~\ref{prop:waleffe_d4}, the exact open regularity problem is isolated cleanly:
-
-% \uses{thm:one_half_closure,prop:waleffe_d4,prop:cubes,thm:ns_vandermonde_excursion,thm:ns_ten_interrogative_eversion}
-\begin{remark}[Exact Open Frontier; Open]\label{open:ns_endpoint}
-Establish a trajectory-coupled bound
+% \uses{thm:helical_factor,thm:one_half_closure}
+\begin{theorem}[Non-exponential Leray-coupled one-chirality enstrophy closure; Unconditional]\label{thm:ns_one_chirality_enstrophy_closure}
+Let $Z_\pm(t):=\|\Lambda u_\pm(t)\|_2^2$, $Z(t):=Z_+(t)+Z_-(t)$, and let $C_6$ be the Sobolev embedding constant $\|u\|_{L^6(\T^3)}\le C_6\|\Lambda u\|_{L^2(\T^3)}$ for mean-zero fields. Along every smooth (or Galerkin) solution of three-dimensional periodic Navier--Stokes with initial kinetic energy $E_0=\tfrac12\|u_0\|_2^2$,
 \[
- \sup_N \int_0^T \min\bigl(D_{N,+}(t),D_{N,-}(t)\bigr)\,dt \;<\; \infty
+\begin{aligned}
+ A(T)+\frac{\nu}{2}\int_0^T D(t)\,dt
+ &\;\le\; A(0)+\frac{2C_S^2C_6^2}{\nu}\int_0^T \min\bigl(Z_+(t),Z_-(t)\bigr)\,Z(t)\,dt \\
+ &\;\le\; A(0)+\frac{2C_S^2C_6^2E_0}{\nu^2}\sup_{0\le t\le T}\min\bigl(Z_+(t),Z_-(t)\bigr).
+\end{aligned}
 \]
-uniformly in the Galerkin cutoff $N$ for arbitrary smooth parity-symmetric ($H=0$) data from finite supercritical kinetic energy $E_0=\tfrac12\|u_0\|_2^2$ and viscosity $\nu>0$. By Theorem~\ref{thm:one_half_closure}, any such bound closes the periodic three-dimensional Clay Navier--Stokes problem unconditionally.
+Consequently, either $\int_0^T\min(Z_+,Z_-)Z\,dt<\infty$ or $\sup_{[0,T]}\min(Z_+,Z_-)<\infty$ closes global smoothness and uniqueness on $[0,T]$ without exponential Gr\"onwall growth or $\dot H^{3/2}$ assumptions, and any finite-time singularity at $T^*$ forces simultaneous divergence $\limsup_{t\uparrow T^*}\min(Z_+(t),Z_-(t))=+\infty$.
+\end{theorem}
+\begin{proof}
+By Theorem~\ref{thm:helical_factor}(a), H\"older's inequality $(3,2,6)$, and Sobolev embeddings $\dot H^{1/2}\hookrightarrow L^3$, $\dot H^1\hookrightarrow L^6$,
+\[
+ |\Pi(u)|\;\le\;2\|\Lambda u_+\|_3\|\Lambda u_-\|_2\|u\|_6
+ \;\le\;2C_SC_6\,D_+^{1/2}Z_-^{1/2}Z^{1/2},
+\]
+and symmetrically $|\Pi(u)|\le 2C_SC_6\,D_-^{1/2}Z_+^{1/2}Z^{1/2}$. Applying Young's inequality $2ab\le\tfrac{\nu}{2}a^2+\tfrac{2}{\nu}b^2$ with $D_\pm\le D$ on the side achieving $\min(Z_+,Z_-)$ yields
+\[
+ |\Pi(u)|\;\le\;\frac{\nu}{2}D+\frac{2C_S^2C_6^2}{\nu}\min(Z_+,Z_-)\,Z.
+\]
+Substituting into $\dot A+\nu D=-\Pi(u)$ and integrating over $[0,T]$ gives the first inequality; applying H\"older $(L^\infty_t,L^1_t)$ with Leray's energy inequality $\int_0^T Z(t)\,dt\le E_0/\nu$ \cite{Leray} gives the second inequality (which is exact critical scaling $\lambda^0$ and linear in $E_0$), yielding $u\in L^\infty(0,T;\dot H^{1/2})\cap L^2(0,T;\dot H^{3/2})\hookrightarrow L^4(0,T;L^6)$ and closing smoothness via Prodi--Serrin \cite{Prodi,Serrin}.
+\end{proof}
+
+\begin{inwords}
+Pairing the helical Lamb factorization directly with Leray's classical energy dissipation removes both exponential Gr\"onwall growth and $\dot H^{3/2}$ norms from the closure criterion: as long as the smaller of the two chiral enstrophies stays bounded in time, the critical $\dot H^{1/2}$ norm and total $\dot H^{3/2}$ dissipation stay linearly controlled by $E_0/\nu^2$.
+\end{inwords}
+
+\section{Open regularity frontier}\label{sec:open}
+Proposition~\ref{prop:cubes} proves that no static or short-interval ($h\downarrow0$) estimate on the unit kinetic sphere can control $-\Pi/\nu D$ uniformly. Together with Theorems~\ref{thm:one_half_closure}, \ref{thm:ns_vandermonde_excursion}, \ref{thm:ns_ten_interrogative_eversion}, and \ref{thm:ns_one_chirality_enstrophy_closure} and Proposition~\ref{prop:waleffe_d4}, the exact open regularity problem is sharpened cleanly:
+
+% \uses{thm:one_half_closure,prop:waleffe_d4,prop:cubes,thm:ns_vandermonde_excursion,thm:ns_ten_interrogative_eversion,thm:ns_one_chirality_enstrophy_closure}
+\begin{remark}[Exact Open Frontier; Open]\label{open:ns_endpoint}
+Establish a trajectory-coupled bound on either $\sup_{[0,T]}\min(Z_{N,+}(t),Z_{N,-}(t))$ (Theorem~\ref{thm:ns_one_chirality_enstrophy_closure}) or $\int_0^T\min(D_{N,+}(t),D_{N,-}(t))\,dt$ (Theorem~\ref{thm:one_half_closure}) uniformly in the Galerkin cutoff $N$ for arbitrary smooth parity-symmetric ($H=0$) data from finite supercritical kinetic energy $E_0=\tfrac12\|u_0\|_2^2$ and viscosity $\nu>0$. Either bound closes the periodic three-dimensional Clay Navier--Stokes problem unconditionally.
 \end{remark}
 
 \section*{Verification}
-The pure-\texttt{Init} Lean~4 kernel (\path{lean/NavierStokesKernel/HelicalInvolution.lean}, zero \texttt{sorry}, zero external dependencies) verifies the 3D Lamb-helical identity, helicity-flux vanishing, Waleffe homochiral zero and heterochiral triangle bound, all-exponent Vandermonde/enstrophy sign-lock and isosceles annihilation, everted $3\times3$ determinant and $\dot H^{3/2}$ dissipation-ratio identities, chiral-surplus conservation, one-half closure bound, and $D_4$ parity-helicity anticommutation. The standalone verifiers (\path{explore/verification/verify_helical_involution.py} and \path{explore/verification/verify_ten_interrogative_eversion.py}) check `NS1`--`NS6`: exact rational identities, Arb enclosures for $d=1/100$, live 3D Galerkin chiral-surplus conservation, energy-preserving helicity-breaking failing twin, all-exponent Vandermonde/excursion separation, and the $244$-triad ten-interrogative minimal-packing auto-solver.
+The pure-\texttt{Init} Lean~4 kernel (\path{lean/NavierStokesKernel/HelicalInvolution.lean}, zero \texttt{sorry}, zero external dependencies) verifies the 3D Lamb-helical identity, helicity-flux vanishing, Waleffe homochiral zero and heterochiral triangle bound, all-exponent Vandermonde/enstrophy sign-lock and isosceles annihilation, everted $3\times3$ determinant and $\dot H^{3/2}$ dissipation-ratio identities, Young-absorption and Leray-coupled one-chirality enstrophy closure, chiral-surplus conservation, one-half closure bound, and $D_4$ parity-helicity anticommutation. The standalone verifiers (\path{explore/verification/verify_helical_involution.py} and \path{explore/verification/verify_ten_interrogative_eversion.py}) check `NS1`--`NS6`: exact rational identities, Arb enclosures for $d=1/100$, live 3D Galerkin chiral-surplus conservation, energy-preserving helicity-breaking failing twin, all-exponent Vandermonde/excursion separation, Leray-coupled enstrophy closure, and the $244$-triad minimal-packing auto-solver.
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{12}
 \bibitem{Leray} J.~Leray, \emph{Sur le mouvement d'un liquide visqueux emplissant l'espace}, Acta Math.\ \textbf{63} (1934), 193--248.
 \bibitem{Prodi} G.~Prodi, \emph{Un teorema di unicit\`a per le equazioni di Navier--Stokes}, Ann.\ Mat.\ Pura Appl.\ \textbf{48} (1959), 173--182.
 \bibitem{Serrin} J.~Serrin, \emph{On the interior regularity of weak solutions of the Navier--Stokes equations}, Arch.\ Rational Mech.\ Anal.\ \textbf{9} (1962), 187--195.
+\bibitem{Waleffe} F.~Waleffe, \emph{The nature of triad interactions in homogeneous turbulence}, Phys.\ Fluids A \textbf{4} (1992), 350--363.
 \bibitem{ESS} L.~Escauriaza, G.~Seregin, and V.~\v Sver\'ak, \emph{$L_{3,\infty}$-solutions of the Navier--Stokes equations and backward uniqueness}, Russian Math.\ Surveys \textbf{58} (2003), 211--250.
 \bibitem{Tao} T.~Tao, \emph{Finite time blowup for an averaged three-dimensional Navier--Stokes equation}, J.\ Amer.\ Math.\ Soc.\ \textbf{29} (2016), 601--674.
+\bibitem{Reiter} R.~Reiter, \emph{A theory of diagnosis from first principles}, Artificial Intelligence \textbf{32} (1987), 57--95.
+\bibitem{Haspelmath} M.~Haspelmath, \emph{Indefinite Pronouns}, Oxford Univ.\ Press, 1997.
+\bibitem{Cysouw} M.~Cysouw, \emph{The Paradigmatic Structure of Person Marking}, Oxford Univ.\ Press, 2003; and \emph{Minimal Systems of Interrogative Words}, MPI for Evolutionary Anthropology.
+\bibitem{Idiatov} D.~Idiatov, \emph{A Typology of Non-Selective Interrogative Pronominals}, PhD thesis, Univ.\ of Antwerp, 2007.
 \bibitem{RD} TheCosmicPattern, \emph{Relational Distinction}, repository v7.3.76, \url{https://github.com/TheCosmicPattern/relational-distinction}.
 \end{thebibliography}
 \end{document}

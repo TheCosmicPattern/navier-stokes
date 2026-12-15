@@ -241,4 +241,44 @@ theorem chiral_harmonic_packing_split (a b : Int) :
     (a * a + b * b) - (a * a - b * b) = 2 * (b * b) := by
   grind
 
+/-- Exact Young-absorption step underlying the non-exponential Leray-coupled one-chirality
+enstrophy closure: for `nu > 0` and nonnegative `d, w`,
+`4 * nu * d * w <= (nu * d + w)^2`, and if `d <= D` then `4 * nu * d * w <= (nu * D + w)^2`. -/
+theorem young_absorption_enstrophy_bound (nu d D w : Int)
+    (hnu : 0 ≤ nu) (hd : 0 ≤ d) (hdD : d ≤ D) (hw : 0 ≤ w) :
+    4 * (nu * d) * w ≤ (nu * D + w) * (nu * D + w) := by
+  have hsq : 0 ≤ (nu * d - w) * (nu * d - w) := by
+    by_cases h : 0 ≤ nu * d - w
+    · exact Int.mul_nonneg h h
+    · have hn : 0 ≤ -(nu * d - w) := by omega
+      have heq : (-(nu * d - w)) * (-(nu * d - w)) = (nu * d - w) * (nu * d - w) := by grind
+      rw [← heq]
+      exact Int.mul_nonneg hn hn
+  have hstep : 4 * (nu * d) * w ≤ (nu * d + w) * (nu * d + w) := by
+    have hid : (nu * d + w) * (nu * d + w) - 4 * (nu * d) * w = (nu * d - w) * (nu * d - w) := by grind
+    omega
+  have hmono : nu * d ≤ nu * D := Int.mul_le_mul_of_nonneg_left hdD hnu
+  have hnonneg1 : 0 ≤ nu * d + w := by
+    have : 0 ≤ nu * d := Int.mul_nonneg hnu hd
+    omega
+  have hnonneg2 : 0 ≤ nu * D + w := by omega
+  have hsq_mono : (nu * d + w) * (nu * d + w) ≤ (nu * D + w) * (nu * D + w) :=
+    Int.mul_le_mul (by omega) (by omega) hnonneg1 hnonneg2
+  exact Int.le_trans hstep hsq_mono
+
+/-- Non-exponential Leray-coupled closure integration bound:
+if `AT - A0 + halfNuIntD <= K * intZminZ` and `intZminZ <= M * intZ` with `intZ <= E0_over_nu`,
+then `AT + halfNuIntD <= A0 + K * M * E0_over_nu`. -/
+theorem one_chirality_enstrophy_closure_step
+    (A0 AT halfNuIntD K M intZminZ intZ E0_over_nu : Int)
+    (hK : 0 ≤ K) (hM : 0 ≤ M)
+    (hStep : AT - A0 + halfNuIntD ≤ K * intZminZ)
+    (hHold : intZminZ ≤ M * intZ)
+    (hLeray : intZ ≤ E0_over_nu) :
+    AT + halfNuIntD ≤ A0 + K * (M * E0_over_nu) := by
+  have h1 : M * intZ ≤ M * E0_over_nu := Int.mul_le_mul_of_nonneg_left hLeray hM
+  have h2 : intZminZ ≤ M * E0_over_nu := Int.le_trans hHold h1
+  have h3 : K * intZminZ ≤ K * (M * E0_over_nu) := Int.mul_le_mul_of_nonneg_left h2 hK
+  omega
+
 end NavierStokesKernel
