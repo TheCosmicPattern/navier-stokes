@@ -296,6 +296,97 @@ For $z_0=0$, kinetic energy is $1/2+3\delta^2N/4$ and
 critical energy is $1/2+3\delta^2N^2/4$; these are different data, not different cutoffs.
 \end{proof}
 
+
+\subsection*{Full nonlinear return at arbitrarily many scales}
+Write $X_j(f)=\sum_{k\ne0}|k|^j|f_k|$. The coefficient identity $q\cdot f_p=(p+q)\cdot f_p$ for solenoidal $f$ gives, with $B_L=P_LB$,
+\[
+ X_{-1}(B_L(f,g))\le X_0(f)X_0(g),\qquad
+ X_0(B_L(f,g))\le X_1(f)X_0(g)+X_0(f)X_1(g).
+\]
+Also $X_0(f)^2\le X_{-1}(f)X_1(f)$ by Cauchy--Schwarz.
+For the signed critical flux, skew advection gives the coefficient
+$(|k|-|l|)(l\cdot u_{k-l})/2$. The transverse relation
+$|(l\cdot u_{k-l})|\le\min(|k|,|l|)|u_{k-l}|$ and the triangle
+inequality, after normalization by $\sqrt{|k||l|}$, give
+$|\Pi(u)|\le X_1(u)A(u)$. This directly returns an integrated Fourier norm
+bound to the signed critical and twin chiral balances.
+
+% \uses{thm:helical_factor,thm:ns_trajectory_return}
+\begin{theorem}[Full multi-reference return; Conditional]\label{thm:ns_multi_reference}
+For every Galerkin cutoff $L$, let $v_L$ lie in that cutoff, with
+$r_L=\partial_t v_L+\nu\Lambda^2v_L+B_L(v_L,v_L)$.
+Suppose on a common interval, finite or infinite, the integrals
+of $X_0(v_L)^2$, $X_1(v_L)$, and $X_{-1}(r_L)$ are bounded uniformly in $L$
+by $B_0,B_1,R$, respectively, and the initial error in $X_{-1}$ by $\rho$.
+If $M=e^{4B_0/\nu}(\rho+R)<\nu/4$, then
+\begin{align*}
+ X_{-1}(u_L-v_L)(t)+\frac{\nu}{2}\int_0^t X_1(u_L-v_L)\,ds&\le M,\\
+ A(u_L(t))+\nu\int_0^t D(u_L)\,ds&\le A(u_0)e^{B_1+2M/\nu}.
+\end{align*}
+\end{theorem}
+\begin{proof}
+Subtract the equations, and write $x=X_{-1}(u_L-v_L)$,
+$y=X_1(u_L-v_L)$, $b=X_0(v_L)$. The two Fourier estimates give
+$x'+\nu y\le xy+2b\sqrt{xy}+X_{-1}(r_L)$, using upper derivatives at
+zero coefficients. For $x\le\nu/4$ use Young on the mixed term to obtain
+$x'+\nu y/2\le4b^2x/\nu+X_{-1}(r_L)$.
+Integration and the strict first-exit argument give the error bound.
+Then $\int X_1(u_L)\le B_1+2M/\nu$ and the signed critical estimate above,
+with an integrating factor in the critical identity, give the claimed critical
+bound. The Galerkin limit and Prodi--Serrin continuation apply as before.
+\end{proof}
+
+% \uses{thm:ns_multi_reference}
+\begin{theorem}[Unrestricted number of separated nonlinear packets; Unconditional]\label{thm:ns_many_packets}
+Let $m\ge1$, $Q\ge1+m2^{m+6}$ and $N_*\ge1$ be integers,
+$N_j=N_*Q^{j-1}$, and $W=(\sin z,\sin x,\sin y)$. All smooth real
+mean-free solenoidal data
+\[
+ u_0(x)=\frac{\nu}{24}\sum_{j=1}^m N_j W(N_jx)+z_0(x),
+ \qquad X_{-1}(z_0)\le\nu 2^{-m-5}
+\]
+give global smooth solutions. For every Galerkin cutoff and all time,
+\[
+ A(u_L(t))+\nu\int_0^t D(u_L)\,ds\le A(u_0)e^{m/7+1/8}.
+\]
+In particular the amplification is independent of the dilation and
+frequency separation once the stated inequalities hold.
+\end{theorem}
+\begin{proof}
+For an isolated exact Galerkin solution $h$ with initial $X_{-1}\le a<\nu$,
+the finite Fourier estimate gives $X_{-1}(h)\le a$,
+$\int X_1(h)\le a/(\nu-a)$, $\int X_0(h)^2\le a^2/(\nu-a)$, and
+$\sup X_0(h)\le X_0(h(0))e^{2a/(\nu-a)}$.
+These follow respectively by a first exit, integration,
+Cauchy--Schwarz, and Gronwall applied to the $X_0$ estimate.
+A packet on $N_j\Z^3$ stays on that lattice by convolution and uniqueness,
+so $\int X_0(h)\le a/[N_j(\nu-a)]$.
+Let $v_L=\sum_j h_{j,L}$ be the sum of the exact full nonlinear isolated
+cutoff trajectories, initially projected from the corresponding packets.
+Its residual is exactly $\sum_{i\ne j}B_L(h_{i,L},h_{j,L})$.
+With $a=\nu/8$, the $j$th initial $X_0$ is $\nu N_j/8$;
+$\sup X_0(h_{j,L})\le\nu N_j/4$ since $e^{2/7}<2$.
+Consequently
+\[
+ B_1=m/7,\quad R\le\frac{\nu}{14}\sum_{i<j}\frac{N_i}{N_j}
+ \le\frac{\nu m}{14(Q-1)},\qquad B_0\le\nu m/56+R.
+\]
+Then $4B_0/\nu<m/2$, and $e^{1/2}<2$ implies
+$M/\nu<1/32+1/896<1/16$. Apply
+Theorem~\ref{thm:ns_multi_reference}.
+For $z_0=0$, the initial supports are disjoint, so
+$X_{-1}(u_0)=m\nu/8$, $E_0=(\nu^2/768)\sum_jN_j^2$ and
+$A(0)=(\nu^2/768)\sum_jN_j^3$. The individual and mixed interactions
+are nonzero, as demonstrated in the supplement.
+\end{proof}
+
+The small Fourier-norm method has established precedent in Lei--Lin
+\cite{LeiLin}; large-data constructions and nonlinear superposition
+have precedent in Chemin--Gallagher \cite{CheminGallagher}.
+The result here explicitly returns the entire inter-packet residual
+into the cutoff-uniform signed critical balance, without assuming
+arbitrary data admit a passing separated-packet decomposition.
+
 % \uses{thm:helical_factor}
 \begin{theorem}[Uniform late-time return; Unconditional]\label{thm:ns_late_return}
 For arbitrary smooth data, choose $S\ge0$, $\ell>0$ with
@@ -313,15 +404,17 @@ and pays the integrated dissipation. The time $T_0$ is common to all cutoffs.
 \section{Open regularity frontier}\label{sec:open}
 Proposition~\ref{prop:cubes} proves that no static or short-interval ($h\downarrow0$) estimate on the unit kinetic sphere can control $-\Pi/\nu D$ uniformly. Together with Theorems~\ref{thm:one_half_closure}, \ref{thm:ns_vandermonde_excursion}, \ref{thm:ns_ten_interrogative_eversion}, and \ref{thm:ns_one_chirality_enstrophy_closure} and Proposition~\ref{prop:waleffe_d4}, the exact open regularity problem is sharpened cleanly:
 
-% \uses{thm:ns_trajectory_return,thm:ns_returned_family,thm:ns_late_return,thm:ns_one_chirality_enstrophy_closure,prop:cubes}
+% \uses{thm:ns_trajectory_return,thm:ns_returned_family,thm:ns_multi_reference,thm:ns_many_packets,thm:ns_late_return,thm:ns_one_chirality_enstrophy_closure,prop:cubes}
 \begin{remark}[Exact Open Frontier; Open]\label{open:ns_endpoint}
-Establish a cutoff-uniform trajectory bound on the early interval $[0,T_0]$ of Theorem~\ref{thm:ns_late_return} for arbitrary smooth data, for example by guaranteeing a passing finite certificate in Theorem~\ref{thm:ns_trajectory_return}. Either the earlier one-chirality criteria or the signed high/high primitive bound of the supplement suffices. The stated large-data family passes; a general passage is not proved. Parity-fixed data form only a proper subscene and $H(0)=0$ alone is not dynamically preserved.
+Establish a cutoff-uniform trajectory bound on the early interval $[0,T_0]$ of Theorem~\ref{thm:ns_late_return} for arbitrary smooth data, for example by guaranteeing a passing finite certificate in Theorem~\ref{thm:ns_trajectory_return}. Either the earlier one-chirality criteria or the signed high/high primitive bound of the supplement suffices. Both stated large-data families pass, with arbitrary numbers of separated nonlinear packets in the second; a general passage is not proved. Parity-fixed data form only a proper subscene and $H(0)=0$ alone is not dynamically preserved.
 \end{remark}
 
 \section*{Verification}
 The newer trajectory-return results are analytic proofs with independent arithmetic replay, not Lean PDE proofs. The pure-\texttt{Init} Lean~4 kernel (\path{lean/NavierStokesKernel/HelicalInvolution.lean}, zero \texttt{sorry}, zero external dependencies) verifies the 3D Lamb-helical identity, helicity-flux vanishing, Waleffe homochiral zero and heterochiral triangle bound, all-exponent Vandermonde/enstrophy sign-lock and isosceles annihilation, everted $3\times3$ determinant and $\dot H^{3/2}$ dissipation-ratio identities, Young-absorption and Leray-coupled one-chirality enstrophy closure, chiral-surplus conservation, one-half closure bound, and $D_4$ parity-helicity anticommutation. The standalone verifiers (\path{explore/verification/verify_helical_involution.py} and \path{explore/verification/verify_ten_interrogative_eversion.py}) check `NS1`--`NS6`: exact rational identities, Arb enclosures for $d=1/100$, live 3D Galerkin chiral-surplus conservation, energy-preserving helicity-breaking failing twin, all-exponent Vandermonde/excursion separation, Leray-coupled enstrophy closure, and the $244$-triad minimal-packing auto-solver.
 
-\begin{thebibliography}{12}
+\begin{thebibliography}{14}
+\bibitem{LeiLin} Z.~Lei and F.-H.~Lin, \emph{Global mild solutions of Navier--Stokes equations}, Comm. Pure Appl. Math. \textbf{64} (2011), 1297--1304.
+\bibitem{CheminGallagher} J.-Y.~Chemin and I.~Gallagher, \emph{On the global wellposedness of the 3-D Navier--Stokes equations with large initial data}, Ann. Sci. ENS \textbf{39} (2006), 679--698.
 \bibitem{Leray} J.~Leray, \emph{Sur le mouvement d'un liquide visqueux emplissant l'espace}, Acta Math.\ \textbf{63} (1934), 193--248.
 \bibitem{Prodi} G.~Prodi, \emph{Un teorema di unicit\`a per le equazioni di Navier--Stokes}, Ann.\ Mat.\ Pura Appl.\ \textbf{48} (1959), 173--182.
 \bibitem{Serrin} J.~Serrin, \emph{On the interior regularity of weak solutions of the Navier--Stokes equations}, Arch.\ Rational Mech.\ Anal.\ \textbf{9} (1962), 187--195.

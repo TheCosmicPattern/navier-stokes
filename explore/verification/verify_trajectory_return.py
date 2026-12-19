@@ -147,7 +147,81 @@ def interface():
         check(lv*lv<=min(sum(x*x for x in l),sum(x*x for x in k))*sum(x*x for x in v),"min frequency gain")
     print("exact signed interfacial Schur, incompressible derivative cancellation")
 
+def multi_reference():
+    # Exact third-axis interaction between distinct packets. The self returns
+    # are complete nonlinear evolutions in the proof, not just first iterates.
+    W=plus(trig(0,2),trig(1,0),trig(2,1))
+    for i,j in ((1,2),(2,5),(3,9),(5,100),(9,1001)):
+        low,high=dilate(W,i),dilate(W,j)
+        cross=plus(adv(low,high),adv(high,low))
+        k=(j,0,i)
+        check(cross.get(k)==(ZERO,(F(0),F(-j,4)),ZERO),
+              "nonzero returned cross packet")
+        check(all(dot(k,v)==ZERO for k,v in cross.items()),"transverse cross")
+        # Any convolution on the high native lattice stays there.
+        check(all(all(x%j==0 for x in k) for k in adv(high,high)),
+              "native lattice under nonlinear return")
+    # Signed critical commutator on a genuine closed Pythagorean triad.
+    # Each nonzero mode has a single polarization so its Euclidean magnitude
+    # is exactly the sum of the absolute real and imaginary components.
+    f={(3,0,0):(ZERO,(F(1),F(0)),ZERO),
+       (0,4,0):(ZERO,ZERO,(F(1),F(0))),
+       (3,4,0):(ZERO,ZERO,(F(0),F(1)))}
+    f.update({tuple(-x for x in k):tuple(conj(z) for z in v) for k,v in list(f.items())})
+    from math import isqrt
+    def radius(k):
+        n=n2(k);r=isqrt(n)
+        check(r*r==n,"integer triad radius")
+        return r
+    def inner_real(a,b):return sum(mul(conj(x),y)[0] for x,y in zip(a,b))
+    for scale_ in (1,2,7,100):
+        u=dilate(f,scale_)
+        full=adv(u,u)
+        Pi=sum(radius(k)*inner_real(v,full.get(k,(ZERO,)*3)) for k,v in u.items())
+        ret=F(0); energy_pair=F(0)
+        for p,x in u.items():
+            for l,y in u.items():
+                k=tuple(a+b for a,b in zip(p,l))
+                if k not in u:continue
+                term=inner_real(u[k],tuple(mul(ix(dot(l,x)),z) for z in y))
+                ret+=(radius(k)-radius(l))*term
+                energy_pair+=term
+        A=sum(F(radius(k),2)*sum(n2(z) for z in v) for k,v in u.items())
+        X1=sum(radius(k)*sum(abs(x) for z in v for x in z) for k,v in u.items())
+        check(Pi!=0 and ret==2*Pi and energy_pair==0,"exact skew return")
+        check(abs(Pi)<=X1*A,"direct signed critical comparison")
+    # General m-packet rational budget at arbitrary viscosity (normalized by nu).
+    # e^(1/2)<2 follows by comparison to the geometric series.
+    for m in range(1,101):
+        Q=1+m*2**(m+6)
+        # Exact geometric sum; this loop also handles m=1 (empty return).
+        S=sum((F(m-d,Q**d) for d in range(1,m)),F(0))
+        check(S<=F(m,Q-1),"all cross-packet relations")
+        R=S/14; B0=F(m,56)+R; rho=F(1,2**(m+5))
+        check(4*B0<F(m,2),"integrated coefficient")
+        M=2**m*(rho+R)
+        check(M<=F(29,896)<F(1,16)<F(1,4),"full multi-return closes")
+        check(F(m,7)+2*M<F(m,7)+F(1,8),"cutoff-uniform critical amplification")
+        check(R<=F(1,14*2**(m+6)),"scale-independent interaction budget")
+    # Failure of the sufficient envelope, not a blowup witness.
+    m=8; Q=2
+    S=sum((F(m-d,Q**d) for d in range(1,m)),F(0))
+    check(S/14>F(1,4),"insufficient separation rejected by envelope")
+    # Verify the initial scale-independent Fourier norm and energy formulas.
+    for m in range(1,7):
+        Q=1+m*2**(m+6)
+        for N0 in (1,3,10):
+            Ns=[N0*Q**j for j in range(m)]
+            u=plus(*({k:scalev(v,F(N,24)) for k,v in dilate(W,N).items()} for N in Ns))
+            check(len(u)==6*m,"disjoint initial native supports")
+            Xminus=sum(F(sum(abs(x) for z in v for x in z),radius(k)) for k,v in u.items())
+            A=sum(F(radius(k),2)*sum(n2(z) for z in v) for k,v in u.items())
+            check(Xminus==F(m,8),"arbitrarily large Fourier-critical data")
+            check(l2sq(u)/2==sum(F(N*N,768) for N in Ns),"kinetic energy formula")
+            check(A==sum(F(N**3,768) for N in Ns),"critical energy formula")
+    print("exact multi-reference: signed critical return, all cross interactions, m=1..100 global budgets")
+
 def main():
-    fourier(); scalar(); interface()
+    fourier(); scalar(); interface(); multi_reference()
     print(f"PASS: {checks} exact checks, including the explicit global certificate")
 if __name__=="__main__":main()

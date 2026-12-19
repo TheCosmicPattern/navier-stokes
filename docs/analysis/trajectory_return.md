@@ -2,7 +2,7 @@
 
 **Cutoff-uniform helical residual closure and global large-data constructions** · 2026-12-18
 
-A measurement can be zero because its terms cancel, or because there was nothing to measure. Those are different scenes. The [signed high/high return](high_high_signed_return.md) supplies an exact fluid example: clipping local production creates a divergent diagnostic on smooth trajectories, while its signed primitive becomes small. The following result closes the actual primitive for certified data, including an explicit fully three-dimensional, interacting, unbounded-energy family. It also gives an unconditional late-time bound for every datum.
+A measurement can be zero because its terms cancel, or because there was nothing to measure. Those are different scenes. The [signed high/high return](high_high_signed_return.md) supplies an exact fluid example: clipping local production creates a divergent diagnostic on smooth trajectories, while its signed primitive becomes small. The following result closes the actual primitive for certified data, including two explicit fully three-dimensional, interacting, unbounded-energy constructions, the second with an unrestricted number of nonlinear separated packets and amplitude proportional to frequency. It also gives an unconditional late-time bound for every datum.
 
 **Standing:** all statements below are proved under their stated hypotheses; there is no assertion that every arbitrary initial datum passes the finite-time certificate. A general proof of that assertion would solve the open periodic Navier–Stokes problem.
 
@@ -147,6 +147,119 @@ For the self estimate use ||B(w₀,w₁)+B(w₁,w₀)||₂≤27s e^(−3s) and |
 
 Indeed 2∫m≤8+20δ<9, e<3. This *explicit* uniform certificate holds for every integer N≥2, all future time, all Galerkin resolutions. The constants are intentionally conservative, not optimized. With z₀=0 the initial kinetic energy is 1/2+3δ² N/4 and A(0)=1/2+3δ² N²/4. Both tend to infinity; data are not required to be parity-fixed or homochiral. The finite checker certifies the arithmetic, supports and exact first nonlinear correction; the continuum proof above is what supplies the estimate.
 
+### Full nonlinear return: arbitrarily many separated packets, at amplitude proportional to frequency
+
+The first correction in (4) pays only the first nonlinear interaction. There is a stronger way to retain the scene: evolve every packet with its **entire** nonlinear equation, then route the cross-packet interactions into the error equation. No spectral restriction on the resulting error is imposed. Unlike the first correction, this route allows amplitude proportional to frequency, arbitrarily many packets, and data whose Fourier-critical norm is itself arbitrarily large.
+
+Use the normalized Fourier norms
+
+    X_j(f) = Σ_(k≠0) |k|^j |f_k|,   j = −1, 0, 1, 2.
+
+The finite-cutoff version of the Lei–Lin Fourier estimate is particularly convenient here. All sums below are over the actual Fourier coefficients, with Euclidean magnitudes and zero mean. Write the Galerkin cutoff as L, to distinguish it from the packet frequencies. Let B_L=P_L B.
+
+**Two exact scene relations.** Incompressibility gives p·f_p=0, so for k=p+q, q·f_p=k·f_p. Orthogonal Leray and Fourier projection give
+
+    X_−1(B_L(f,g)) ≤ X_0(f) X_0(g),                    (5)
+    X_0(B_L(f,g)) ≤ X_1(f) X_0(g) + X_0(f) X_1(g).
+
+The factor |k| in (5) cancels the output weight |k|^−1; it is not a derivative assigned to an arbitrary input. Cauchy–Schwarz on the Fourier sum gives X_0(f)^2≤X_−1(f)X_1(f).
+
+For the **signed critical return**, the skewness of solenoidal advection gives
+
+    2 Π(u) = Re Σ_(k=p+l) (|k|−|l|) conj(u_k)·i(l·u_p)u_l.
+
+The identity holds for every cutoff because both u and Λu lie in it. The transverse relation gives |l·u_p|≤min(|k|,|l|)|u_p| and the reverse triangle inequality gives ||k|−|l||≤|p|. Set E_k=√|k| |u_k|. Since min(|k|,|l|)≤√(|k||l|), summing shifted E_k E_l yields
+
+    |Π(u)| ≤ X_1(u) A(u).                               (6)
+
+This estimate of the attained signed flux is valid for either chirality mixture; it does not replace the two chiral completed budgets by unsigned local production. In particular, if a bound K on ∫X_1(u_L) is valid for every cutoff, the critical identity gives
+
+    A(u_L(t)) + ν∫₀ᵗ D(u_L) ≤ A(u₀) exp(K).             (7)
+
+This follows from the integrating factor exp(−∫X_1), with the dissipation weight retained until after integration. Thus the original signed high/high primitive is also bounded, by (7) and (3), and the exact chiral-surplus lock continues to hold. This is a direct critical trajectory bound, not a passage through an enstrophy estimate.
+
+**Full multi-reference return theorem.** For each Galerkin cutoff L, let v_L be any smooth mean-free solenoidal reference in that cutoff. Its restricted equation residual is r_L=∂t v_L+νΛ²v_L+B_L(v_L,v_L). Assume cutoff-independent nonnegative bounds
+
+    ∫₀^∞ X_0(v_L)^2 ≤ B_0,
+    ∫₀^∞ X_1(v_L) ≤ B_1,
+    ∫₀^∞ X_−1(r_L) ≤ R,
+    X_−1(u_L(0)−v_L(0)) ≤ ρ.
+
+Unlike a fixed finite reference in section 2, v_L is allowed to retain more of the exact scene as L grows; the hypotheses must be checked for every L. If
+
+    M = exp(4B_0/ν) (ρ+R) < ν/4,                       (8)
+
+then for all cutoffs and times
+
+    X_−1(u_L−v_L)(t) + (ν/2)∫₀ᵗ X_1(u_L−v_L) ≤ M,
+    A(u_L(t)) + ν∫₀ᵗ D(u_L) ≤ A(u₀) exp(B_1+2M/ν).    (9)
+
+Proof: subtract the exact cutoff equations, writing w=u_L−v_L, x=X_−1(w), y=X_1(w), b=X_0(v_L). Differentiating finite Fourier magnitudes gives the upper derivative inequality (at a zero coefficient use the upper right derivative)
+
+    x' + νy ≤ xy + 2b√(xy) + X_−1(r_L).
+
+Up to x=ν/4 the self term costs at most νy/4. Young pays the mixed term by νy/4+4b²x/ν. Integration gives the first inequality (9), excluding the first exit by (8). Then ∫X_1(u_L)≤B_1+2M/ν and (6) proves the second. The usual Galerkin limit and critical continuation give global smoothness for smooth data. The same argument on [0,T] uses only the corresponding restricted integrals; taking T=T₀ from section 4 is sufficient for global closure. This is a sufficient criterion, not a universal estimate of B_0,B_1,R.
+
+**Exact nonlinear fast packets.** If h_L is an exact Galerkin solution with X_−1(h_L(0))≤a<ν, (5) gives
+
+    X_−1(h_L(t)) + (ν−a)∫₀ᵗ X_1(h_L) ≤ a,
+    ∫₀^∞ X_0(h_L)^2 ≤ a²/(ν−a),
+    sup_t X_0(h_L(t)) ≤ X_0(h_L(0)) exp(2a/(ν−a)).
+
+The first bound follows from the differential inequality x'+(ν−x)y≤0; use a strict intermediate threshold a'<ν and then x(t)≤a by monotonicity on the interval. The third bound follows from the second inequality in (5), the nonnegative X_2 dissipation and Gronwall. If the initial support lies in Nℤ³, the same is true at all times, by convolution closure and uniqueness of the finite-dimensional ODE. Hence
+
+    ∫₀^∞ X_0(h_L) ≤ a/[N(ν−a)].
+
+This last relation is a true time-integrated gain from the actual scene. The isolated packet can produce all its nonlinear harmonics, even outside its initial shell.
+
+Take an arbitrary finite number m of such packets, with radii N_1<...<N_m, and let v_L=Σ_j h_{j,L}. They may share lattice sites once evolved; orthogonality is not assumed. Define a_j<ν as their initial X_−1 bounds and b_j=X_0(h_j(0)) exp(2a_j/(ν−a_j)). The full residual of their sum is precisely the sum of ALL ordered cross interactions, not the sum of their self terms:
+
+    r_L = Σ_(i≠j) B_L(h_{i,L},h_{j,L}).
+
+Thus the following cutoff-independent values suffice in (8):
+
+    R = 2 Σ_(i<j) b_i a_j/[N_j(ν−a_j)],
+    B_0 = Σ_j a_j²/(ν−a_j) + R,
+    B_1 = Σ_j a_j/(ν−a_j).                              (10)
+
+No restriction on the number of participating packets occurs. The initial residual z₀ is unrestricted in Fourier shape and chirality, subject only to X_−1(z₀)≤ρ.
+
+**Explicit globally closed family at every viscosity.** Let m≥1, choose an integer Q≥1+m 2^(m+6), N_j=Q^(j−1) N_* with any integer N_*≥1, and take any smooth mean-free solenoidal z₀ with X_−1(z₀)≤ν 2^(−m−5). Then
+
+    u₀(x) = (ν/24) Σ_(j=1)^m N_j W(N_j x) + z₀,
+    W=(sin z,sin x,sin y),
+
+has a global smooth solution, and for every spectral cutoff L and time t,
+
+    A(u_L(t)) + ν∫₀ᵗ D(u_L)
+      ≤ A(u₀) exp(m/7+1/8).                             (11)
+
+Here both m and the base dilation N_* are unrestricted; the bound depends on the datum, but not on its Galerkin resolution or on time. In particular the multiplicative amplification is independent of N_* and Q.
+
+To verify the strict budget, each packet has a_j=ν/8 and initial X_0=νN_j/8. Since exp(2/7)<2, b_j≤νN_j/4, B_1=m/7, and
+
+    R ≤ (ν/14) Σ_(i<j) N_i/N_j ≤ ν m/[14(Q−1)],
+    B_0 ≤ ν m/56 + R.
+
+The geometric sum gives R/ν≤1/[14·2^(m+6)], so 4B_0/ν≤m/14+4R/ν<m/2. Since exp(1/2)<2, (8) yields
+
+    M/ν < 2^m (2^(−m−5)+1/[14·2^(m+6)])
+         = 1/32+1/896 = 29/896 < 1/16 < 1/4.
+
+Equation (9) is therefore stronger than (11). The inequalities exp(2/7)<2 and exp(1/2)<2 follow by comparison of their exponential series with the geometric series. The finite arithmetic replay tests these bounds with exact fractions.
+
+With z₀=0 the initial Fourier support of distinct packets is disjoint, so
+
+    X_−1(u₀)=mν/8,
+    E₀=(ν²/768)Σ_j N_j²,
+    A(0)=(ν²/768)Σ_j N_j³.
+
+In particular this is not merely the globally small Fourier-critical data of a single packet dilated repeatedly: X_−1(u₀) exceeds any prescribed value when m increases, while the full self and cross nonlinear equations are retained. Each W has the same nonzero fully 3D interaction C exhibited above, and distinct packets also have nonzero mixed interactions (for example, the pair of modes at (0,0,N_i) and (N_j,0,0) sends a nonzero transverse e_y component to their sum). No one-chirality, shear, parity restriction on z₀, or finite-triad evolution assumption is required.
+
+**An arbitrary-size fixed exact background.** A further packet can be a finite Beltrami eigenfield V₀, with curl V₀=±μV₀, not restricted by X_−1 smallness. Its exact cutoff solution is either zero or exp(−νμ²t)V₀ on every cutoff, since all its frequencies have radius μ and B(V,V)=0. Put b=X_0(V₀). In (10) add b²/(2νμ²) to B_0, b/(νμ) to B_1, and add the cross budget 2b Σ_j a_j/[N_j(ν−a_j)] to both R and B_0. For any fixed b, μ, and m, first choose Q large, then choose N_* large: both cross budgets tend to zero, while B_0 remains bounded independently of N_*. Choose a positive ρ small enough that (8) closes. This is a fixed critical Fourier-norm neighborhood, independent of N_*, around fully nonlinear packets plus a background of arbitrary fixed magnitude. The background is retained as its exact scene, not treated as a small perturbation.
+
+**What this adds to the earlier closure.** Amplitude now grows as N rather than √N, and the reference retains arbitrary numbers of simultaneously interacting packets. The cross-return is paid by scale separation, not by denying the higher relations. The Fourier bound (5) is the torus counterpart of Lei–Lin's established small-data method ([CPAM 64 (2011), 1297–1304](https://doi.org/10.1002/cpa.20361)); large-data superposition and nonlinear smallness also have substantial precedent in Chemin–Gallagher ([2006](https://arxiv.org/abs/math/0508374), [2009](https://www.sciencedirect.com/science/article/pii/S0294144908000140)). The contribution here is the explicit multi-cutoff return (8)–(11) into the signed helical balance, including the prefactor independent of the dilation, not a claim of priority for these methods. For arbitrary data, a partition into such sufficiently separated and individually controlled packets has not been shown to exist. Merging all packets into a single block with uncontrolled X_−1 would merely reintroduce the original arbitrary-data problem.
+
 ## 4. Unconditional late-time closure, for every initial datum
 
 Let E₀>0 and pick a time S≥0 and length ℓ>0 with
@@ -169,7 +282,7 @@ More generally choose c_j=1/∏_(i≠j)(m_j²−m_i²), a_j=√(2|c_j|/m_j), s_j
 
 ## 5. What is closed, and what cannot honestly be inferred
 
-- The signed primitive is **uniformly bounded** on all passing finite trajectories, and globally on the explicitly constructed large-data class. The actual finite-space residual, cross interactions, time derivative, and initial tail enter independently of the resolution being certified.
+- The signed primitive is **uniformly bounded** on all passing finite trajectories, and globally on both explicitly constructed large-data classes; the full multi-reference return also controls arbitrarily many separated full nonlinear packets with critical amplification independent of dilation. The actual finite-space residual, cross interactions, time derivative, and initial tail enter independently of the resolution being certified.
 - The high/high clipped-reading counterexample does not disprove these findings, as the proof never requires energy-only control of clipping.
 - A time-uniform critical bound for arbitrary data on the entire early interval [0,T₀] has not been proved. In particular the existence of a passing finite certificate for every smooth datum is not inferred from the helical identities. The general Clay problem remains open. No parity reduction from arbitrary data is known here.
 - The finite tests are not a numerical Navier–Stokes solver or a Lean proof of the continuum. No claim of priority over the existing a-posteriori regularity and large-data literature is made. The specific contribution is the signed helical residual settlement, convergent finite-interface form enclosure, and explicit returned-interaction construction in this corpus.
@@ -180,4 +293,4 @@ Canonical earlier source: [Navier–Stokes manuscript](../../arxiv_submission/Na
 
 Related established methods: Chernyshenko, Constantin, Robinson & Titi, *A posteriori regularity of the three-dimensional Navier–Stokes equations from numerical computations*, J. Math. Phys. 48 (2007), [arXiv:math/0607181](https://arxiv.org/abs/math/0607181); Chemin & Gallagher, *On the global wellposedness of the 3-D Navier–Stokes equations with large initial data*, Ann. Sci. ENS 39 (2006), [arXiv:math/0508374](https://arxiv.org/abs/math/0508374); Chemin, Gallagher & Paicu, [Annals 173 (2011), 983–1012](https://annals.math.princeton.edu/2011/173-2/p09). Compare Fefferman's [official problem statement](https://www.claymath.org/wp-content/uploads/2022/06/navierstokes.pdf). This work does not claim to originate a-posteriori regularity, oscillatory large-data constructions, or eventual regularity.
 
-Run `python3 -OB explore/verification/verify_trajectory_return.py`. The verifier uses exact rational/integer arithmetic for the Fourier interaction, interface Schur test, forcing moments, signed-balance arithmetic, and explicit global certificate. The continuum estimates and standard embedding/continuation are supplied by the proofs above, not by finite checks.
+Run `python3 -OB explore/verification/verify_trajectory_return.py`. The verifier uses exact rational/integer arithmetic for the Fourier interaction, interface Schur test, forcing moments, signed-balance arithmetic, and both global certificates (32,702 exact checks, including all m=1..100 multi-packet budgets and an insufficient-separation failing twin). The continuum estimates and standard embedding/continuation are supplied by the proofs above, not by finite checks.

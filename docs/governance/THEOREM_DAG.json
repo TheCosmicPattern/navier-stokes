@@ -80,17 +80,34 @@
       "deps": [
         "thm:helical_factor"
       ]
+    },
+    "thm:ns_multi_reference": {
+      "name": "Full nonlinear multi-reference Fourier residual return to the signed critical balance",
+      "standing": "conditional",
+      "deps": [
+        "thm:helical_factor",
+        "thm:ns_trajectory_return"
+      ]
+    },
+    "thm:ns_many_packets": {
+      "name": "Global uniform amplification for arbitrarily many separated nonlinear packets",
+      "standing": "unconditional",
+      "deps": [
+        "thm:ns_multi_reference"
+      ]
     }
   },
   "open": {
     "open:ns_endpoint": {
-      "statement": "Uniform early-interval trajectory bound for arbitrary smooth initial data: guarantee a passing full-residual certificate through T0, or bound the signed primitive. No general passage is proved.",
+      "statement": "Uniform early-interval trajectory bound for arbitrary smooth initial data: guarantee a passing full-residual certificate through T0, or bound the signed primitive. Separated multiscale nonlinear packets now pass globally; arbitrary-data passage is not proved.",
       "deps": [
         "thm:ns_trajectory_return",
         "thm:ns_returned_family",
         "thm:ns_late_return",
         "thm:ns_one_chirality_enstrophy_closure",
-        "prop:cubes"
+        "prop:cubes",
+        "thm:ns_multi_reference",
+        "thm:ns_many_packets"
       ]
     }
   }
