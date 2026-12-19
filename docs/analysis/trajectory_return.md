@@ -436,6 +436,32 @@ These estimate the actual trajectory over all thresholds at once. In particular 
 **The weight is substantive.** Equations (14)–(16) are uniform original-data trajectory bounds, not the unweighted critical regularity estimate (9). The weight can approach zero at large Z. As an arithmetic test of the inference alone, on intervals of length n⁻² put Z=n², Y=n⁶, D=√(ZY)=n⁴. The bounds ∫Z=1 and ∫Y/(1+Z)²≤1 and ∫D/(1+Z)≤1 do not bound ∫D=n². These scalar traces are not claimed to satisfy the unforced PDE or its full energy identity. They show why one cannot remove the denominators by those integral budgets alone. Nothing here proves blowup; the unweighted early-interval trajectory bound on arbitrary untransported data has not been established.
 
 
+### Unweighted signed-flux distribution and the cost of a high-enstrophy excursion
+
+There is more information in the attained weighted estimates than the weighted primitive alone. Put K_Π=C_S³(2E₀)^(1/4). For the **original unweighted** critical production Π, (14) follows from |Π|≤K_Π Z^(3/4)√Y. Taking the 4/9 power and retaining the weighted Y factor gives
+
+    ∫ |Π|^(4/9)
+      ≤ K_Π^(4/9) B_*^(2/9)
+          [ L₀ + a^(4/7) (2L₀)^(3/7) (4/(3ν))^(4/7) ]^(7/9).    (17)
+
+Indeed |Π|^(4/9)≤K_Π^(4/9) (Y/(a+Z)²)^(2/9) Z^(1/3)(a+Z)^(4/9). Hölder with exponents 9/2 and 9/7 reduces the second integral to ∫Z^(3/7)(a+Z)^(4/7)≤L₀+a^(4/7)∫Z^(3/7). The exponentially weighted kinetic budget gives ∫Z^(3/7)≤(2L₀)^(3/7)(4/(3ν))^(4/7), again by Hölder. No cutoff-dependent norm was used. In particular the duration of |Π|>P is at most the right side of (17) times P^(−4/9) for every P>0. The low-mode complement has the same fractional-integrability consequence from its pointwise bound by 8C_K E₀√Z and the weighted kinetic budget. By subadditivity of s↦s^(4/9), this bounds the distribution of the signed spatial high/high production as well. This is not a bound on its full time integral.
+
+The scalar spike from section 6 shows why that exponent is a real distinction of the attained estimates: on length n^(-2), Z=n²,Y=n⁶ and the upper scale Z^(3/4)√Y=n^(9/2) shake out an integral growing for every exponent above 4/9. These scalar traces are not PDE solutions. Equation (17) is a new unweighted bound, not a license to identify its sharpness among actual fluid solutions.
+
+**The native energy cost of a return.** On any interval on which Z>0, divide Z'≤c Z³ by Z², and use E'=-νZ:
+
+    1/Z(t) ≥ 1/Z(s) − (c/ν)(E(s)−E(t)),   s≤t.              (18)
+
+As long as the right side is positive this gives an explicit enstrophy upper bound in terms of the *actual energy already dissipated* since s. It yields a local certificate with no integration of an estimated higher norm and can be restarted at any known finite Z(s). If the flow reaches Z=0 it is the zero solution thereafter.
+
+For any R>0 and any cutoff, consider the components of {t≥0: Z(t)>R/2} that reach Z≥R. Apart from at most one initial component, each contains an actual rising passage R/2→R. Equation (18) charges each such passage at least ν/(cR) of energy, equivalently ∫Z≥1/(cR). The passages are disjoint. Hence at most
+
+    1 + c R E₀/ν
+
+such components occur, and their total duration is at most 2 E₀/(ν R). The high set {Z≥R} is covered by these intervals (include endpoints). Dividing them into intervals of length at most R^(−2) yields a uniform cover using at most 1+c R E₀/ν+2 R E₀/ν intervals, with integer rounding upward. The duration, count, and coverage bounds hold simultaneously for every cutoff; the locations may depend on the cutoff. No claim that a single union over all cutoffs has this number of intervals is made.
+
+This is a differentiated time-domain return: kinetic energy pays for repeated large excursions; a single excursion of unbounded height above its entry threshold is not excluded by the payment. The missing arbitrary-data ingredient is control of the concentrated signed return on those actual high episodes, not on the entire time axis indiscriminately. The bounds (17) and (18) supply a quantitative instrument for examining that concentration without replacing the original flow or clipping the sign.
+
 ## 7. What is closed, and what cannot honestly be inferred
 
 - The signed primitive is **uniformly bounded** on all passing finite trajectories, and globally on both explicitly constructed large-data classes; the full multi-reference return also controls arbitrarily many separated full nonlinear packets with critical amplification independent of dilation. The actual finite-space residual, cross interactions, time derivative, and initial tail enter independently of the resolution being certified.
