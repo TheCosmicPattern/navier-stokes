@@ -1,11 +1,13 @@
 # Open Statements
 
-This repository keeps a strict, machine-checked boundary (`tools/sop_gate.py --latex`, `LTX-0`) between proved results and open problems.
+The repository separates proved theorems, conditional criteria, and the open Millennium problem using the theorem DAG and claim-typing gate.
 
-## Open Target (`open:ns_endpoint`)
+## Open target: arbitrary-data early trajectory
 
-- **Statement:** For every viscosity $\nu > 0$, finite horizon $T > 0$, and smooth mean-zero divergence-free parity-symmetric ($H = 0$) datum $u_0$ on $\mathbb{T}^3$, prove a cutoff-uniform bound
-  $$\sup_N \int_0^T \min\!\bigl(\|\Lambda^{3/2} u_{N,+}(t)\|_2^2,\; \|\Lambda^{3/2} u_{N,-}(t)\|_2^2\bigr)\,dt \;<\; \infty$$
-  depending only on $(u_0, \nu, T)$.
-- **Consequence if closed:** By `Theorem 3` (`thm:one_half_closure`), this immediately yields uniform $L^\infty(0,T;\dot{H}^{1/2}) \cap L^2(0,T;\dot{H}^{3/2}) \hookrightarrow L^4(0,T;L^6)$ control and closes the periodic three-dimensional Clay Navier–Stokes global existence and smoothness problem unconditionally.
-- **Current standing:** **Open.** `Proposition 5` (`prop:cubes`) rules out proving it from static energy-sphere bounds alone; closing it requires genuinely trajectory-coupled heterochiral phase depletion on the $H = 0$ sector.
+For arbitrary smooth mean-free divergence-free data on the periodic three-torus and every viscosity, establish a cutoff-uniform critical trajectory bound on the finite early interval ending at the deterministic time `T₀` in [Uniform late-time closure](docs/analysis/trajectory_return.md#4-unconditional-late-time-closure-for-every-initial-datum). A passing [full residual certificate](docs/analysis/trajectory_return.md#2-the-cutoff-uniform-trajectory-theorem), or a uniform one-sided bound on the signed high/high primitive, suffices; the earlier one-chirality criteria are also valid routes.
+
+**Closed:** after T₀ the critical bound and integrated dissipation are uniform in every cutoff for all data. The explicit corrected heat family (including its critical perturbation ball) passes for all time. The critical bound follows for any particular finite trajectory whose full residual certificate passes. A certificate exists for any regular finite solution branch, but guaranteed success for arbitrary initial data on the early interval is not established.
+
+**Not closed:** universal passage through that early interval. Parity-fixed flow is a proper subscene, not equivalent to instantaneous zero helicity; proving the subscene alone does not prove the entire periodic problem. The [fixed-energy clipping obstruction](docs/analysis/high_high_signed_return.md) rules out substituting a clipped, unsigned production bound for the signed return. It does not disprove the signed criterion.
+
+The [Clay problem statement](https://www.claymath.org/wp-content/uploads/2022/06/navierstokes.pdf) requires arbitrary smooth data for its periodic existence alternative.

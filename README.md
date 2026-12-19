@@ -6,6 +6,10 @@ Read the 3D Navier–Stokes critical energy balance $\dot{A} + \nu D = -\Pi(u)$ 
 
 ---
 
+## New: a trajectory can certify the next trajectory
+
+A smooth reference is useful only if its full equation residual and the interactions it omits are retained. The [cutoff-uniform trajectory return](docs/analysis/trajectory_return.md) gives a rigorous bound on every larger Galerkin system, including the signed high/high primitive. Carry the first nonlinear residual back into a new reference and an explicit fully three-dimensional family becomes globally regular with kinetic energy growing like $N$ and critical energy like $N^2$ across its data. The certificate also admits a fixed critical-norm perturbation ball. The explicit rational error budget is less than 12% of the threshold; 31,182 exact arithmetic checks replay the algebra (not the continuum proof). A deterministic late-time bound holds for all data, but coverage of every arbitrary early trajectory is still open. See the [signed production obstruction](docs/analysis/high_high_signed_return.md) for why clipping cannot be substituted for the native signed return.
+
 ## 1. The Idea in One Minute
 
 Split any mean-zero divergence-free velocity field $u$ on $\mathbb{T}^3 = (\mathbb{R}/2\pi\mathbb{Z})^3$ into its right-handed and left-handed helical halves $u = u_+ + u_-$ ($\operatorname{curl} u_\pm = \pm\Lambda u_\pm$). Then:
@@ -19,7 +23,7 @@ Split any mean-zero divergence-free velocity field $u$ on $\mathbb{T}^3 = (\math
 3. **One-half helical dissipation closure (`Theorem 3`):**
    $$\sup_{0 \le t \le T} A(t) \;\le\; A(0)\exp\!\left(\frac{4 C_S^6}{\nu}\int_0^T \min\bigl(D_+(t), D_-(t)\bigr)\,dt\right).$$
    Controlling only $\min(D_+, D_-)$ in $L^1_t$ (or only one chirality in $L^4_t\dot{H}^1$) bounds **both** halves and closes Prodi–Serrin $(4, 6)$ smoothness and uniqueness. Every helicity-breaking averaged model fails this mechanism.
-4. **$D_4$ parity lock & instantaneous obstruction (`Propositions 4–5`):** Spatial parity $P_{\mathrm{par}}u(x) = -u(-x)$ anticommutes with $V$ ($P_{\mathrm{par}}V = -V P_{\mathrm{par}}$), locking $A_+ \equiv A_-$ on the $H = 0$ sector, while thickened 6-mode solenoidal frequency cubes prove $-\Pi(u_K)/D(u_K) \ge c\sqrt{K}$ (certified in Arb ball arithmetic), ruling out static energy-sphere bounds and isolating the exact open regularity frontier.
+4. **$D_4$ parity lock & instantaneous obstruction (`Propositions 4–5`):** Spatial parity $P_{\mathrm{par}}u(x) = -u(-x)$ anticommutes with $V$ ($P_{\mathrm{par}}V = -V P_{\mathrm{par}}$), locking $A_+ \equiv A_-$ on the parity-fixed sector (strictly stronger than instantaneous $H=0$), while thickened 6-mode solenoidal frequency cubes prove $-\Pi(u_K)/D(u_K) \ge c\sqrt{K}$ (certified in Arb ball arithmetic), ruling out static energy-sphere bounds and isolating the exact open regularity frontier.
 
 ```bash
 python3 -B examples/worked_run.py    # < 0.1s concrete tour + failing twin
@@ -40,7 +44,10 @@ python3 -B examples/worked_run.py    # < 0.1s concrete tour + failing twin
 | `thm:ns_vandermonde_excursion` | All-exponent Vandermonde uniqueness ($s=1/2$ flat vs. $s=1$ nonzero), heterochiral sign-lock, & chiral excursion | **unconditional** | Lean 4 (`waleffe_homochiral_enstrophy_vandermonde`, `waleffe_heterochiral_sign_lock`) + `NS5` |
 | `thm:ns_ten_interrogative_eversion` | Everted $3\times 3$ triad determinant $\dot\Phi = \lambda\det[1;\; s_j k_j;\; \phi(k_j)]$, equal chiral pump, $\dot{H}^{3/2}$ ratio, & minimal packing (Cysouw/Idiatov/Haspelmath/Reiter) | **unconditional** | Lean 4 (`triad_det3_*`, `chiral_harmonic_packing_split`) + `NS6` (`verify_ten_interrogative_eversion.py`) |
 | `thm:ns_one_chirality_enstrophy_closure` | Non-exponential Leray-coupled one-chirality enstrophy closure ($A(T)+\frac{\nu}{2}\int D \le A(0) + \frac{2 C_S^2 C_6^2 E_0}{\nu^2}\sup_t \min(Z_+, Z_-)$) | **unconditional** | Lean 4 (`young_absorption_enstrophy_bound`, `one_chirality_enstrophy_closure_step`) + `NS6` |
-| `open:ns_endpoint` | Trajectory-coupled bound on $\sup_t \min(Z_+, Z_-)$ or $\int_0^T \min(D_+, D_-)\,dt$ for arbitrary smooth $H=0$ data | **open** | Explicitly isolated (`LTX-0` enforced) |
+| `thm:ns_trajectory_return` | Full residual plus signed mixed form controls every larger Galerkin cutoff | **conditional criterion** | [Proof and exact replay](docs/analysis/trajectory_return.md) |
+| `thm:ns_returned_family` | Global regularity for an explicit unbounded-energy fully 3D family, with a perturbation ball | **unconditional stated family** | [Proof and rational certificate](docs/analysis/trajectory_return.md#3-carry-the-residual-into-a-new-trajectory) |
+| `thm:ns_late_return` | Common deterministic late-time critical and integrated dissipation bounds for all cutoffs | **unconditional** | [Proof](docs/analysis/trajectory_return.md#4-unconditional-late-time-closure-for-every-initial-datum) |
+| `open:ns_endpoint` | Trajectory-coupled bound on $\sup_t \min(Z_+, Z_-)$ or $\int_0^T \min(D_+, D_-)\,dt$ for arbitrary smooth data on the early interval | **open** | Explicitly isolated (`LTX-0` enforced) |
 
 ---
 

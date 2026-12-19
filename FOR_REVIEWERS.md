@@ -19,4 +19,15 @@ This repository cleanly separates **proved unconditional structural theorems** (
 2. **How does this bypass Tao's (2016) averaged Navier–Stokes blowup barrier?**
    Tao's averaged bilinear operator preserves kinetic energy $\langle u, \tilde{B}(u,u)\rangle = 0$ and scaling, but breaks exact helicity conservation $\langle \operatorname{curl} u, \tilde{B}(u,u)\rangle = 0$ and the Lamb-vector helical factorization `Theorem 1`. Our `Theorem 2` (chiral-surplus conservation) and `Theorem 3` (one-half dissipation closure) hold strictly for true 3D Navier–Stokes and fail explicitly on the energy-preserving helicity-breaking failing twin in `NS4`.
 3. **Why does `Theorem 3` not immediately close all smooth initial data?**
-   On parity-symmetric ($P_{\mathrm{par}}u = u$) trajectories, `Proposition 4` forces $A_+ \equiv A_-$ and $D_+ \equiv D_-$, so $\min(D_+, D_-) = \frac{1}{2} D$, which has critical scaling $\lambda^0$ while Leray's kinetic energy $\int_0^T \|\nabla u\|_2^2\,dt \le E_0/\nu$ is supercritical ($\lambda^{-1}$). Closing that exact supercritical-to-critical gap on the $H = 0$ sector is the precise open frontier.
+   On parity-symmetric ($P_{\mathrm{par}}u = u$) trajectories, `Proposition 4` forces $A_+ \equiv A_-$ and $D_+ \equiv D_-$, so $\min(D_+, D_-) = \frac{1}{2} D$, which has critical scaling $\lambda^0$ while Leray's kinetic energy $\int_0^T \|\nabla u\|_2^2\,dt \le E_0/\nu$ is supercritical ($\lambda^{-1}$). Parity-fixed flow implies zero helicity, not conversely. The early interval for arbitrary data remains open.
+
+## New: review the actual trajectory settlement
+
+Read [the finite certificate](docs/analysis/trajectory_return.md), then run:
+
+```sh
+python3 -OB explore/verification/verify_trajectory_return.py
+python3 -OB explore/verification/verify_high_high_signed_return.py
+```
+
+Check the full residual beyond the reference cutoff, the skew-commutator estimate, the interface Schur enclosure, and the first nonlinear heat return. The explicit three-dimensional interacting family has a strict rational global error margin; the general certificate is complete on the regular branch, not guaranteed on every datum. These are analytic proofs with finite arithmetic replay, not new Lean analytic theorems. A failed certificate is not a blowup finding.

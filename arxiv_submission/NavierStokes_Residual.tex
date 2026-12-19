@@ -19,14 +19,14 @@
 \date{2026-12-14}
 \begin{document}
 \begin{abstract}
-On the periodic three-dimensional torus $\T^3=(\R/2\pi\Z)^3$, the operator $V=\Lambda^{-1}\curl$ is a self-adjoint unitary involution on mean-zero solenoidal fields whose orthogonal projectors $P_\pm=\tfrac12(I\pm V)$ decompose the critical energy $A=A_++A_-$ and dissipation $D=D_++D_-$ with helicity $H=A_+-A_-$. We prove four unconditional structural theorems directly from this involution. First, the critical-energy production factors exclusively through heterochiral cross-vorticity, $\Pi(u)=-2\int_{\T^3}(\Lambda u_+\times\Lambda u_-)\cdot(u_++u_-)\,dx$, while both chiral halves receive the identical flux $-\tfrac12\Pi(u)$ at every instant. Second, subtracting the twin equations yields the exact nonlinear-free conservation law $A_+(T)+\nu\int_0^T D_+ = H(0)+A_-(T)+\nu\int_0^T D_-$, ruling out single-chirality singularities and forcing equal asymptotic blowup rates across both chiralities. Third, the factorization yields the unconditional one-half closure bound $\sup_{[0,T]}A(t)\le A(0)\exp\bigl(\frac{4C_S^6}{\nu}\int_0^T\min(D_+,D_-)\,dt\bigr)$, so controlling the $\dot H^{3/2}$ dissipation (or $L^4_t\dot H^1$ enstrophy) of a single chirality suffices for global smoothness; this mechanism vanishes on helicity-breaking averaged bilinear models. Fourth, spatial parity $P_{\mathrm{par}}u(x)=-u(-x)$ anticommutes with $V$ ($P_{\mathrm{par}}V=-VP_{\mathrm{par}}$), locking $A_+\equiv A_-$ on the parity-symmetric ($H=0$) sector, while thickened six-mode solenoidal frequency cubes achieve $-\Pi(u_K)/D(u_K)\ge c\sqrt{K}$, refuting static energy-sphere bounds and isolating the exact open regularity frontier to trajectory-coupled control of $\int_0^T\min(D_+,D_-)\,dt$.
+On the periodic three-dimensional torus $\T^3=(\R/2\pi\Z)^3$, the operator $V=\Lambda^{-1}\curl$ is a self-adjoint unitary involution on mean-zero solenoidal fields whose orthogonal projectors $P_\pm=\tfrac12(I\pm V)$ decompose the critical energy $A=A_++A_-$ and dissipation $D=D_++D_-$ with helicity $H=A_+-A_-$. We prove four unconditional structural theorems directly from this involution. First, the critical-energy production factors exclusively through heterochiral cross-vorticity, $\Pi(u)=-2\int_{\T^3}(\Lambda u_+\times\Lambda u_-)\cdot(u_++u_-)\,dx$, while both chiral halves receive the identical flux $-\tfrac12\Pi(u)$ at every instant. Second, subtracting the twin equations yields the exact nonlinear-free conservation law $A_+(T)+\nu\int_0^T D_+ = H(0)+A_-(T)+\nu\int_0^T D_-$, ruling out single-chirality singularities and forcing equal asymptotic blowup rates across both chiralities. Third, the factorization yields the unconditional one-half closure bound $\sup_{[0,T]}A(t)\le A(0)\exp\bigl(\frac{4C_S^6}{\nu}\int_0^T\min(D_+,D_-)\,dt\bigr)$, so controlling the $\dot H^{3/2}$ dissipation (or $L^4_t\dot H^1$ enstrophy) of a single chirality suffices for global smoothness; this mechanism vanishes on helicity-breaking averaged bilinear models. Fourth, spatial parity $P_{\mathrm{par}}u(x)=-u(-x)$ anticommutes with $V$ ($P_{\mathrm{par}}V=-VP_{\mathrm{par}}$), locking $A_+\equiv A_-$ on the parity-fixed sector (which implies, but is not implied by, $H=0$), while thickened six-mode solenoidal frequency cubes achieve $-\Pi(u_K)/D(u_K)\ge c\sqrt{K}$, refuting static energy-sphere bounds and isolating the exact open regularity frontier to trajectory-coupled control of $\int_0^T\min(D_+,D_-)\,dt$.
 \end{abstract}
 \maketitle
 
 \section*{What this note proves, and what remains open}
 The classical critical identity for three-dimensional periodic Navier--Stokes reads $\dot A+\nu D=-\Pi(u)$ with $A=\tfrac12\|\Lambda^{1/2}u\|_2^2$ and $D=\|\Lambda^{3/2}u\|_2^2$. Reading $\Pi(u)$ flat---using only kinetic energy cancellation $\langle u,(u\cdot\nabla)u\rangle=0$ and Sobolev scaling---cannot distinguish true three-dimensional Navier--Stokes from Tao's averaged blowup equations \cite{Tao}. Equipping the velocity field with its native helical involution $V=\Lambda^{-1}\curl$ splits the field into two orthogonal packing sectors $u=u_++u_-$ without introducing any external coordinate basis, and exposes exact identities invisible to averaged models.
 
-This note proves all four structural theorems above unconditionally, verifies the algebraic core in pure-\texttt{Init} Lean~4 and the thickened-cube lower bound in certified Arb ball arithmetic, and pairs every law with an explicit failing twin. It does \emph{not} establish unconditional global regularity for arbitrary large smooth data: closing $\int_0^T\min(D_+(t),D_-(t))\,dt<\infty$ on the parity-symmetric ($H=0$) sector from finite supercritical kinetic energy remains explicitly open (Section~\ref{sec:open}).
+This note proves all four structural theorems above unconditionally, verifies the algebraic core in pure-\texttt{Init} Lean~4 and the thickened-cube lower bound in certified Arb ball arithmetic, and pairs every law with an explicit failing twin. It does \emph{not} establish unconditional global regularity for arbitrary large smooth data: closing $\int_0^T\min(D_+(t),D_-(t))\,dt<\infty$ for arbitrary smooth data from finite supercritical kinetic energy remains explicitly open (Section~\ref{sec:open}).
 
 \section{The helical involution and Lamb-vector factorization}
 Let $\T^3=(\R/2\pi\Z)^3$ carry normalized Haar measure, $\Lambda=(-\Delta)^{1/2}$, and let $\mathcal H_{\mathrm{sol}}$ be the space of real mean-zero divergence-free fields on $\T^3$. On $\mathcal H_{\mathrm{sol}}$, $\curl^2=-\Delta=\Lambda^2$, so
@@ -176,7 +176,7 @@ Rather than bounding individual Sobolev subparts, we invert the triad equations 
 
 % \uses{thm:helical_factor,thm:ns_vandermonde_excursion}
 \begin{theorem}[Everted $3\times3$ triad determinant, equal chiral pump, and minimal packing; Unconditional]\label{thm:ns_ten_interrogative_eversion}
-Let $(k_1,k_2,k_3)$ be a resonant triad with positive wavenumbers and chiralities $(s_1,s_2,s_3)\in\{\pm1\}^3$, and let $(\dot E_1,\dot E_2,\dot E_3)$ satisfy energy and helicity conservation. Then there exists a scalar $\lambda$ such that for every spectral weight $\phi:\R_{>0}\to\R$,
+Let $(k_1,k_2,k_3)$ be a resonant triad with positive wavenumbers and chiralities $(s_1,s_2,s_3)\in\{\pm1\}^3$, and let $(\dot E_1,\dot E_2,\dot E_3)$ satisfy energy and helicity conservation. Assume the signed wavenumbers $s_jk_j$ are not all equal. Then there exists a scalar $\lambda$ such that for every spectral weight $\phi:\R_{>0}\to\R$,
 \[
  \dot\Phi_{\mathrm{triad}}(\phi)
  \;:=\;\sum_{j=1}^3 \phi(k_j)\dot E_j
@@ -190,15 +190,15 @@ In particular:
  \frac{\dot\Phi_{\mathrm{triad}}(k^3)}{\dot\Phi_{\mathrm{triad}}(k)}
  \;=\;\frac{k_3(k_1^2+k_1k_2+k_2^2)+k_1k_2(k_1+k_2)+k_3^3}{2k_3} \;>\; 0.
 \]
-\item[(c)] \emph{Minimal-packing classification:} Motivated by typological minimal-packing inquiry paradigms---where natural languages achieve complete coverage via small generator sets, dualities, and relational offsets rather than exhaustive atomic lists \cite{Cysouw,Idiatov,Haspelmath}---and formalized algebraically by Reiter's minimal hitting sets \cite{Reiter} over Waleffe's helical triad variables \cite{Waleffe}, nonvanishing of critical flux across the finite resonant triad scene is determined by the unique two-reader minimal packing $\{\text{chirality class},\,\text{non-isosceles geometry}\}$ without reconstructing the full triad, while dropping helicity conservation breaks homochiral vanishing immediately.
+\item[(c)] \emph{Minimal-packing classification:} Motivated by typological minimal-packing inquiry paradigms---where natural languages achieve complete coverage via small generator sets, dualities, and relational offsets rather than exhaustive atomic lists \cite{Cysouw,Idiatov,Haspelmath}---and formalized algebraically by Reiter's minimal hitting sets \cite{Reiter} over Waleffe's helical triad variables \cite{Waleffe}, nonvanishing of the critical cofactor symbol across the finite triangle-length scene is determined by the unique two-reader minimal packing $\{\text{chirality class},\,\text{non-isosceles geometry}\}$ without reconstructing the full triad. Realized flux additionally requires nonzero interaction amplitude; dropping helicity conservation breaks homochiral vanishing immediately.
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-The homogeneous $2\times3$ linear system $\sum\dot E_j=0$, $\sum s_j k_j\dot E_j=0$ has one-dimensional kernel spanned by the Row-$3$ cofactor vector $(s_3k_3-s_2k_2,\;s_1k_1-s_3k_3,\;s_2k_2-s_1k_1)$, giving the determinant formula for every $\phi$. Part~(a) follows because $\dot E_{1/2}^+-\dot E_{1/2}^-=\dot H=0$ and because rows~$2$ and~$3$ are proportional when $s_1=s_2=s_3$ and $\phi(k)=k$. Part~(b) follows by expanding the $(+,+,-)$ determinant at $\phi(k)=k^3$ and dividing by $2k_3(k_2-k_1)$. Part~(c) follows because $2s_1k_3(k_2-k_1)\ne0$ holds precisely on non-isosceles heterochiral triads (the guarantee coming strictly from the algebraic maps and conservation laws, not from headings).
+The homogeneous $2\times3$ linear system $\sum\dot E_j=0$, $\sum s_j k_j\dot E_j=0$ has rank two under the signed-wavenumber hypothesis and a one-dimensional kernel spanned by the Row-$3$ cofactor vector $(s_3k_3-s_2k_2,\;s_1k_1-s_3k_3,\;s_2k_2-s_1k_1)$, giving the determinant formula for every $\phi$. In the excluded rank-one case, all signed wavenumbers coincide, the cofactor vanishes, and the two conservation rows do not determine a single transfer line. The scalar radial spectral flux nevertheless vanishes by energy conservation. Part~(a) follows because $\dot E_{1/2}^+-\dot E_{1/2}^-=\dot H=0$ and because rows~$2$ and~$3$ are proportional when $s_1=s_2=s_3$ and $\phi(k)=k$. Part~(b) follows by expanding the $(+,+,-)$ determinant at $\phi(k)=k^3$ and dividing by $2k_3(k_2-k_1)$. Part~(c) follows because $2s_1k_3(k_2-k_1)\ne0$ holds precisely on non-isosceles heterochiral triads (the guarantee coming strictly from the algebraic maps and conservation laws, not from headings).
 \end{proof}
 
 \begin{inwords}
-Energy and helicity conservation together leave only one free scalar per triad, so every spectral flux---critical norm, enstrophy, or $\dot H^{3/2}$ dissipation---is read off by a single $3\times3$ determinant with no bounding inequalities. Two structural questions alone (heterochiral and non-isosceles) decide whether a triad can pump critical norm, and whenever it does, it must pump both chiralities at the exact same rate.
+Energy and helicity conservation together leave only one free scalar per triad, so every spectral flux---critical norm, enstrophy, or $\dot H^{3/2}$ dissipation---is read off by a single $3\times3$ determinant with no bounding inequalities. Two structural questions decide whether the critical cofactor symbol can be nonzero. The actual amplitude and phase still determine whether transfer occurs; every realized critical transfer pumps both chiralities equally.
 \end{inwords}
 
 % \uses{thm:helical_factor,thm:one_half_closure}
@@ -230,16 +230,96 @@ Substituting into $\dot A+\nu D=-\Pi(u)$ and integrating over $[0,T]$ gives the 
 Pairing the helical Lamb factorization directly with Leray's classical energy dissipation removes both exponential Gr\"onwall growth and $\dot H^{3/2}$ norms from the closure criterion: as long as the smaller of the two chiral enstrophies stays bounded in time, the critical $\dot H^{1/2}$ norm and total $\dot H^{3/2}$ dissipation stay linearly controlled by $E_0/\nu^2$.
 \end{inwords}
 
+\section{Cutoff-uniform trajectory return}
+The detailed proof, explicit Fourier construction, and independent replay are in
+\path{docs/analysis/trajectory_return.md} and
+\path{explore/verification/verify_trajectory_return.py}. These are analytic results with finite arithmetic witnesses, not additional Lean PDE proofs.
+
+% \uses{thm:helical_factor}
+\begin{theorem}[Finite trajectory certificate; Conditional]\label{thm:ns_trajectory_return}
+Let $v$ be a mean-free solenoidal finite Fourier reference on $[0,T]$,
+$r=\partial_t v+\nu\Lambda^2v+P(v\cdot\nabla v)$ its full equation residual,
+$F=\|\Lambda^{-1/2}r\|_2^2$, and
+\[
+ m(v)=\sum_{p\ne 0}|p|(1/2+\sqrt{1+|p|})|v_p|,\qquad
+ G(t)=2\int_0^t m(v)\,ds.
+\]
+If $e_0$ bounds the squared critical initial error and
+\[
+ U(T)=e^{G(T)}\left(e_0+\frac{2}{\nu}\int_0^T e^{-G(s)}F(s)\,ds\right)
+ < \frac{\nu^2}{16C_S^6},
+\]
+then every Galerkin cutoff containing the reference satisfies
+$\|\Lambda^{1/2}(u_N-v)(t)\|_2^2+
+\nu\int_0^t\|\Lambda^{3/2}(u_N-v)\|_2^2\,ds\le U(t)$.
+The reference residual must retain all omitted modes.
+\end{theorem}
+\begin{proof}
+For the error $w=u_N-v$, the self term is bounded by
+$C_S^3\|\Lambda^{1/2}w\|_2\|\Lambda^{3/2}w\|_2^2$
+by Theorem~\ref{thm:helical_factor}. The signed mixed quadratic form is bounded above by
+$m(v)\|\Lambda^{1/2}w\|_2^2$:
+the skew advection commutator has coefficient
+$(|k|-|l|)(l\cdot v_{k-l})/2$, and divergence-free $v$ bounds its normalized value by $|k-l||v_{k-l}|/2$.
+The other mixed term is bounded by $|k-l||v_{k-l}|\sqrt{1+|k-l|}$.
+Sum shifted coefficients by Cauchy--Schwarz.
+Young's inequality pays the full residual with $\nu D(w)/4+F/\nu$.
+The self term uses at most $\nu D(w)/4$ up to the first critical error exit.
+An integrating factor yields the claimed bound and excludes that exit.
+The supplement also proves the convergent signed interface refinement and the resulting high/high primitive bound.
+\end{proof}
+
+% \uses{thm:ns_trajectory_return}
+\begin{theorem}[Returned nonlinear interaction family; Unconditional]\label{thm:ns_returned_family}
+For $\nu=1$, $\delta=10^{-7}$ and every integer $N\ge2$, all smooth
+mean-free solenoidal data
+\[
+ u_0=(\cos z,-\sin z,0)+\delta\sqrt N(\sin Nz,\sin Nx,\sin Ny)+z_0,
+ \qquad \|\Lambda^{1/2}z_0\|_2\le\delta
+\]
+generate global smooth solutions, uniformly in Galerkin resolution for each fixed datum.
+\end{theorem}
+\begin{proof}
+Set $W=(\sin z,\sin x,\sin y)$, $C=P(W\cdot\nabla W)$, $s=N^2t$.
+Use the finite reference
+$e^{-t}(\cos z,-\sin z,0)+\delta\sqrt N(e^{-s}W(Nx)-\delta N^{-1/2}s e^{-2s}C(Nx))$,
+where $Nx$ denotes all three dilated coordinates.
+The three modes of $W$ have squared frequency one; $C$ is nonzero, solenoidal,
+and has squared frequency two. The returned $C$ term cancels the first nonlinear residual.
+The Fourier bounds and exact exponential moments in the supplement yield
+$\int_0^\infty m(v)\le4+10\delta$ and
+$\|r\|_{L^2_t\dot H^{-1/2}}\le20\delta+4\delta^3$.
+With the elementary bound $C_S\le6$ proved there,
+$3^9[\delta^2+2(20\delta+4\delta^3)^2]<1/864^2$.
+Theorem~\ref{thm:ns_trajectory_return} closes all time.
+For $z_0=0$, kinetic energy is $1/2+3\delta^2N/4$ and
+critical energy is $1/2+3\delta^2N^2/4$; these are different data, not different cutoffs.
+\end{proof}
+
+% \uses{thm:helical_factor}
+\begin{theorem}[Uniform late-time return; Unconditional]\label{thm:ns_late_return}
+For arbitrary smooth data, choose $S\ge0$, $\ell>0$ with
+$q=E_0e^{-2\nu S}/(\nu\ell)<\nu^2/C_S^6$.
+For all cutoffs $N$, after $T_0=S+\ell$,
+$2A_N(t)\le q$ and
+$\int_{T_0}^\infty D_N\le q/[2(\nu-C_S^3\sqrt q)]$.
+\end{theorem}
+\begin{proof}
+Kinetic energy decays by Poincar\'e. Its identity gives a time in $[S,S+\ell]$
+with $2A_N\le Z_N\le q$. The helical self estimate then preserves this ball
+and pays the integrated dissipation. The time $T_0$ is common to all cutoffs.
+\end{proof}
+
 \section{Open regularity frontier}\label{sec:open}
 Proposition~\ref{prop:cubes} proves that no static or short-interval ($h\downarrow0$) estimate on the unit kinetic sphere can control $-\Pi/\nu D$ uniformly. Together with Theorems~\ref{thm:one_half_closure}, \ref{thm:ns_vandermonde_excursion}, \ref{thm:ns_ten_interrogative_eversion}, and \ref{thm:ns_one_chirality_enstrophy_closure} and Proposition~\ref{prop:waleffe_d4}, the exact open regularity problem is sharpened cleanly:
 
-% \uses{thm:one_half_closure,prop:waleffe_d4,prop:cubes,thm:ns_vandermonde_excursion,thm:ns_ten_interrogative_eversion,thm:ns_one_chirality_enstrophy_closure}
+% \uses{thm:ns_trajectory_return,thm:ns_returned_family,thm:ns_late_return,thm:ns_one_chirality_enstrophy_closure,prop:cubes}
 \begin{remark}[Exact Open Frontier; Open]\label{open:ns_endpoint}
-Establish a trajectory-coupled bound on either $\sup_{[0,T]}\min(Z_{N,+}(t),Z_{N,-}(t))$ (Theorem~\ref{thm:ns_one_chirality_enstrophy_closure}) or $\int_0^T\min(D_{N,+}(t),D_{N,-}(t))\,dt$ (Theorem~\ref{thm:one_half_closure}) uniformly in the Galerkin cutoff $N$ for arbitrary smooth parity-symmetric ($H=0$) data from finite supercritical kinetic energy $E_0=\tfrac12\|u_0\|_2^2$ and viscosity $\nu>0$. Either bound closes the periodic three-dimensional Clay Navier--Stokes problem unconditionally.
+Establish a cutoff-uniform trajectory bound on the early interval $[0,T_0]$ of Theorem~\ref{thm:ns_late_return} for arbitrary smooth data, for example by guaranteeing a passing finite certificate in Theorem~\ref{thm:ns_trajectory_return}. Either the earlier one-chirality criteria or the signed high/high primitive bound of the supplement suffices. The stated large-data family passes; a general passage is not proved. Parity-fixed data form only a proper subscene and $H(0)=0$ alone is not dynamically preserved.
 \end{remark}
 
 \section*{Verification}
-The pure-\texttt{Init} Lean~4 kernel (\path{lean/NavierStokesKernel/HelicalInvolution.lean}, zero \texttt{sorry}, zero external dependencies) verifies the 3D Lamb-helical identity, helicity-flux vanishing, Waleffe homochiral zero and heterochiral triangle bound, all-exponent Vandermonde/enstrophy sign-lock and isosceles annihilation, everted $3\times3$ determinant and $\dot H^{3/2}$ dissipation-ratio identities, Young-absorption and Leray-coupled one-chirality enstrophy closure, chiral-surplus conservation, one-half closure bound, and $D_4$ parity-helicity anticommutation. The standalone verifiers (\path{explore/verification/verify_helical_involution.py} and \path{explore/verification/verify_ten_interrogative_eversion.py}) check `NS1`--`NS6`: exact rational identities, Arb enclosures for $d=1/100$, live 3D Galerkin chiral-surplus conservation, energy-preserving helicity-breaking failing twin, all-exponent Vandermonde/excursion separation, Leray-coupled enstrophy closure, and the $244$-triad minimal-packing auto-solver.
+The newer trajectory-return results are analytic proofs with independent arithmetic replay, not Lean PDE proofs. The pure-\texttt{Init} Lean~4 kernel (\path{lean/NavierStokesKernel/HelicalInvolution.lean}, zero \texttt{sorry}, zero external dependencies) verifies the 3D Lamb-helical identity, helicity-flux vanishing, Waleffe homochiral zero and heterochiral triangle bound, all-exponent Vandermonde/enstrophy sign-lock and isosceles annihilation, everted $3\times3$ determinant and $\dot H^{3/2}$ dissipation-ratio identities, Young-absorption and Leray-coupled one-chirality enstrophy closure, chiral-surplus conservation, one-half closure bound, and $D_4$ parity-helicity anticommutation. The standalone verifiers (\path{explore/verification/verify_helical_involution.py} and \path{explore/verification/verify_ten_interrogative_eversion.py}) check `NS1`--`NS6`: exact rational identities, Arb enclosures for $d=1/100$, live 3D Galerkin chiral-surplus conservation, energy-preserving helicity-breaking failing twin, all-exponent Vandermonde/excursion separation, Leray-coupled enstrophy closure, and the $244$-triad minimal-packing auto-solver.
 
 \begin{thebibliography}{12}
 \bibitem{Leray} J.~Leray, \emph{Sur le mouvement d'un liquide visqueux emplissant l'espace}, Acta Math.\ \textbf{63} (1934), 193--248.

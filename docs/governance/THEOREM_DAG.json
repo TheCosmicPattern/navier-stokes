@@ -10,43 +10,88 @@
     "thm:chiral_surplus": {
       "name": "Chiral-surplus conservation and twin-blowup lock",
       "standing": "unconditional",
-      "deps": ["thm:helical_factor"]
+      "deps": [
+        "thm:helical_factor"
+      ]
     },
     "thm:one_half_closure": {
       "name": "One-half helical dissipation closure criterion",
       "standing": "unconditional",
-      "deps": ["thm:helical_factor", "thm:chiral_surplus"]
+      "deps": [
+        "thm:helical_factor",
+        "thm:chiral_surplus"
+      ]
     },
     "prop:waleffe_d4": {
       "name": "Waleffe critical symbol and D4 parity anticommutation",
       "standing": "unconditional",
-      "deps": ["thm:helical_factor"]
+      "deps": [
+        "thm:helical_factor"
+      ]
     },
     "prop:cubes": {
       "name": "Instantaneous energy-sphere obstruction (thickened cubes)",
       "standing": "unconditional",
-      "deps": ["prop:waleffe_d4"]
+      "deps": [
+        "prop:waleffe_d4"
+      ]
     },
     "thm:ns_vandermonde_excursion": {
       "name": "All-exponent Vandermonde uniqueness, heterochiral sign-lock, and chiral excursion",
       "standing": "unconditional",
-      "deps": ["thm:helical_factor", "prop:waleffe_d4"]
+      "deps": [
+        "thm:helical_factor",
+        "prop:waleffe_d4"
+      ]
     },
     "thm:ns_ten_interrogative_eversion": {
       "name": "Everted 3x3 triad determinant, equal chiral pump, dissipation ratio, and minimal packing",
       "standing": "unconditional",
-      "deps": ["thm:helical_factor", "thm:ns_vandermonde_excursion"]
+      "deps": [
+        "thm:helical_factor",
+        "thm:ns_vandermonde_excursion"
+      ]
     },
     "thm:ns_one_chirality_enstrophy_closure": {
       "name": "Non-exponential Leray-coupled one-chirality enstrophy closure (sup_t min(Z_+, Z_-) < inf)",
       "standing": "unconditional",
-      "deps": ["thm:helical_factor", "thm:one_half_closure"]
+      "deps": [
+        "thm:helical_factor",
+        "thm:one_half_closure"
+      ]
+    },
+    "thm:ns_trajectory_return": {
+      "name": "Full residual cutoff-uniform trajectory certificate",
+      "standing": "conditional",
+      "deps": [
+        "thm:helical_factor"
+      ]
+    },
+    "thm:ns_returned_family": {
+      "name": "Explicit returned nonlinear interaction global 3D unbounded-energy family",
+      "standing": "unconditional",
+      "deps": [
+        "thm:ns_trajectory_return"
+      ]
+    },
+    "thm:ns_late_return": {
+      "name": "Common deterministic late-time cutoff-uniform critical bound",
+      "standing": "unconditional",
+      "deps": [
+        "thm:helical_factor"
+      ]
     }
   },
   "open": {
     "open:ns_endpoint": {
-      "statement": "Uniform trajectory-coupled bound on sup_t min(Z_+, Z_-) or int_0^T min(D_+, D_-) dt for arbitrary smooth H=0 data from finite L^2 energy.",
-      "deps": ["thm:one_half_closure", "prop:waleffe_d4", "prop:cubes", "thm:ns_vandermonde_excursion", "thm:ns_ten_interrogative_eversion", "thm:ns_one_chirality_enstrophy_closure"]
+      "statement": "Uniform early-interval trajectory bound for arbitrary smooth initial data: guarantee a passing full-residual certificate through T0, or bound the signed primitive. No general passage is proved.",
+      "deps": [
+        "thm:ns_trajectory_return",
+        "thm:ns_returned_family",
+        "thm:ns_late_return",
+        "thm:ns_one_chirality_enstrophy_closure",
+        "prop:cubes"
+      ]
     }
   }
 }
