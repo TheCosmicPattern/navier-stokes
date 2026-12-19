@@ -1,10 +1,12 @@
-# Helical Involution & Chiral-Surplus Closure for 3D Navier–Stokes
+# Navier–Stokes — chiral balance and nonlinear trajectory bounds
 
-Read the 3D Navier–Stokes critical energy balance $\dot{A} + \nu D = -\Pi(u)$ flat — using only kinetic-energy cancellation $\langle u, (u\cdot\nabla)u\rangle = 0$ and Sobolev scaling — and you cannot tell the true 3D Navier–Stokes equation apart from Tao's averaged blowup equations. Equip the velocity field with its native **helical involution** $V := \Lambda^{-1}\operatorname{curl}$ ($V^2 = I$, $V^* = V$, orthogonal projectors $P_\pm = \frac{1}{2}(I \pm V)$), and four exact, unconditional laws appear immediately without adding any external coordinates.
+**The two helical halves of a 3D incompressible flow receive exactly the same nonlinear critical-energy transfer, even when their magnitudes differ.** The signed energy-plus-dissipation difference is conserved. This makes the native interactions—not merely a scalar energy balance—available for further inference.
 
-> **Verify everything locally in one command:** `./verify_all.sh` (manifest + exact rational/Arb/Galerkin verifiers with failing twins + pure-`Init` Lean 4 kernel + `tectonic` `0pt` overfull build + `LTX-0` claim-typing gate + SVG Theorem DAG).
+For an arbitrary finite number of separated nonlinear wave packets, the research now derives a global critical-amplification bound independent of frequency dilation and numerical cutoff. The initial critical norm may grow with packet count. Arbitrary smooth initial data remain outside the proved family; the general regularity problem is open.
 
----
+[Full nonlinear trajectory theorem](docs/analysis/trajectory_return.md) · [Work a small example](examples/worked_run.py) · [Review and verification](FOR_REVIEWERS.md) · [Open statements](OPEN_STATEMENTS.md)
+
+Verify: `./verify_all.sh` (Lean 4 algebra, exact arithmetic and Galerkin checks, manifest, PDF and theorem ledger).
 
 ## New: keep the entire nonlinear evolution of every packet
 
@@ -65,3 +67,5 @@ python3 -B examples/worked_run.py    # < 0.1s concrete tour + failing twin
 - **Governance & Open Frontier:** [`OPEN_STATEMENTS.md`](OPEN_STATEMENTS.md) · [`docs/governance/THEOREM_DAG.json`](docs/governance/THEOREM_DAG.json) · [`NOTATION.md`](NOTATION.md) · [`ERRATA.md`](ERRATA.md) · [`OUTSIDE_REPORTS.md`](OUTSIDE_REPORTS.md)
 
 Part of the [Relational Distinction](https://github.com/TheCosmicPattern/relational-distinction) & [Collatz](https://github.com/TheCosmicPattern/collatz) verified mathematical repository architecture.
+
+[Explore connected scenes](https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/ATLAS.md#when-the-missing-relation-becomes-the-next-calculation) · [Workshop map](https://github.com/TheCosmicPattern/TheCosmicPattern).
