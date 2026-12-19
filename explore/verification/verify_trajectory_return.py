@@ -221,7 +221,102 @@ def multi_reference():
             check(A==sum(F(N**3,768) for N in Ns),"critical energy formula")
     print("exact multi-reference: signed critical return, all cross interactions, m=1..100 global budgets")
 
+def returned_scenes():
+    # Three independent planar nonlinearities and full cross return.
+    planes = (
+        plus(trig(0,1),dilate(trig(1,0),2)),
+        plus(trig(1,2),dilate(trig(2,1),2)),
+        plus(dilate(trig(0,2),2),trig(2,0)),
+    )
+    for W,axis in zip(planes,(2,0,1)):
+        C=adv(W,W)
+        check(bool(C),"arbitrary amplitude planar self interaction")
+        check(all(k[axis]==0 and dot(k,v)==ZERO for k,v in C.items()),
+              "plane retained by full projected return")
+        for N in (2,17,100):
+            s={k:scalev(v,N) for k,v in dilate(W,N).items()}
+            check(adv(s,s)=={k:scalev(v,N**3) for k,v in dilate(C,N).items()},
+                  "exact nonlinear parabolic scaling")
+    h=[dilate(W,N) for W,N in zip(planes,(2,11,101))]
+    check(all(plus(adv(h[i],h[j]),adv(h[j],h[i])) for i,j in ((0,1),(0,2),(1,2))),
+          "distinct planes interact")
+    # Retain exact Fourier-critical norm, including occupied destinations.
+    from math import isqrt
+    def rad(k):
+        r=isqrt(n2(k))
+        check(r*r==n2(k),"axis pair integer radius")
+        return r
+    def crit(f):
+        # This fixture has exactly one purely imaginary scalar per mode.
+        return sum(F(sum(abs(x) for z in v for x in z),rad(k)) for k,v in f.items())
+    def amp(f,N):return {k:scalev(v,N) for k,v in f.items()}
+    def swap(f,pairs):
+        g=dict(f)
+        for k,N in pairs:
+            for sign in (-1,1):
+                p=tuple(sign*x for x in k); q=tuple(N*x for x in p)
+                a=f.get(p,(ZERO,)*3); b=f.get(q,(ZERO,)*3)
+                g[p]=scalev(b,F(1,N));g[q]=scalev(a,N)
+        return cleanup(g)
+    def lap(f):return {k:scalev(v,n2(k)) for k,v in f.items()}
+    W=plus(amp(trig(1,0),7),amp(trig(2,1),11),amp(trig(0,2),13))
+    pairs=(((1,0,0),3),((0,1,0),13),((0,0,1),101))
+    tail=plus(dilate(amp(trig(1,0),F(1,7)),3),
+              dilate(amp(trig(0,2),F(1,9)),101),
+              dilate(amp(trig(2,0),F(1,11)),5))
+    data=plus(W,tail); carrier=swap(data,pairs)
+    check(swap(carrier,pairs)==data,"involutive swap with occupied destination")
+    check(crit(carrier)==crit(data),"critical norm preserved without deletion")
+    check(crit(swap(tail,pairs))==crit(tail),"critical tail transported")
+    check(swap(lap(data),pairs)!=lap(carrier),"heat generator does not commute")
+    check(bool(adv(swap(W,pairs),swap(W,pairs))),"transported pairs interact")
+    for k,v in carrier.items():
+        check(dot(k,v)==ZERO and carrier[tuple(-x for x in k)]==tuple(conj(z) for z in v),
+              "transport retains reality and transversality")
+    # Rational strict margin using e^t <= 3^ceil(t) for t >= 0.
+    for nu in (F(1,2),F(1),F(7,3)):
+        for m in range(1,13):
+            aa=[nu*F(j,3*m) for j in range(1,m+1)]
+            X=sum(aa,F(0)); beta=X*X/(2*nu)
+            t=4*(beta+nu)/nu; c=(t.numerator+t.denominator-1)//t.denominator
+            r=nu/(16*3**c); Q=2+int(X*X/(nu*r))
+            rr=[Q**j for j in range(m)]
+            R=sum((2*aa[i]*aa[j]*rr[i]*rr[j]/(nu*(rr[i]**2+rr[j]**2))
+                   for i in range(m) for j in range(i+1,m)),F(0))
+            check(R<=X*X/(nu*Q)<r,"all exact pair return moments")
+            check(sum((a*a/(2*nu) for a in aa),F(0))+R<=beta+nu,
+                  "transport reference budget")
+            check(3**c*(r+R)<=nu/8<nu/4,"strict full transport return")
+            # Arbitrary-size planar reference constants; b may exceed nu.
+            bb=[nu*j for j in range(1,m+1)]
+            beta=2*sum(b*b for b in bb)/nu
+            t=4*(beta+nu)/nu;c=(t.numerator+t.denominator-1)//t.denominator
+            r=nu/(16*3**c);Q=2+int(4*sum(bb)**2/(nu*r))
+            R=8/nu*sum((bb[i]*bb[j]*F(1,Q**(j-i)) for i in range(m)
+                       for j in range(i+1,m)),F(0))
+            check(R<=r and 3**c*(r+R)<=nu/8,"arbitrary-amplitude planar packet envelope")
+    # Exact weighted integration algebra: z(t)=s(t)^2-1 with s>0;
+    # w=s^-3, w'=-3s' s^-4.  The extra term must remain.
+    for s in range(2,20):
+        Z=F(s*s-1); a=F(1); w=F(1,s**3); wp=-F(3,s**4)
+        Ap,Am,Dp,Dm,Pi=F(3,2),F(1,2),F(7,3),F(2,3),F(-5,7)
+        nu=F(2,3); App=-nu*Dp-Pi/2; Amp=-nu*Dm-Pi/2
+        Cp=wp*Ap+w*App+nu*w*Dp; Cm=wp*Am+w*Amp+nu*w*Dm
+        check(Cp-Cm==wp*(Ap-Am)!=0,"moving coordinate surplus return")
+        check(Cp==wp*Ap-w*Pi/2 and Cm==wp*Am-w*Pi/2,"weighted equal pump")
+        check(w<=a/(a+Z) and w**4*(a+Z)**5<=a**5,"weighted dissipation and flux domination")
+        # Young with optimized constant: x=Y^(1/4), Z=1, K=nu=1.
+        x=F(s,8)
+        check(x**3-x**4/2<=F(27,32)<1,"enstrophy Young constant")
+    for n in (2,3,10,100,1000):
+        Z=F(n*n); Y=F(n**6); D=F(n**4); dt=1/Z
+        check(D*D==Z*Y and Z*dt==1 and Y*dt/(1+Z)**2<=1 and D*dt/(1+Z)<=1,
+              "scalar weighted-budget comparison")
+        check(D*dt==n*n,"unweighted comparison fails without PDE return")
+    print("exact scene return: nonlinear planes, reversible occupied-site swaps, all cross budgets, weight-derivative and nonconjugacy twins")
+
 def main():
-    fourier(); scalar(); interface(); multi_reference()
+    fourier(); scalar(); interface(); multi_reference(); returned_scenes()
     print(f"PASS: {checks} exact checks, including the explicit global certificate")
 if __name__=="__main__":main()
+

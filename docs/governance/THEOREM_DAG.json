@@ -95,11 +95,33 @@
       "deps": [
         "thm:ns_multi_reference"
       ]
+    },
+    "thm:ns_planar_packets": {
+      "name": "Arbitrary-amplitude separated nonlinear planar profiles; global critical bound",
+      "standing": "unconditional",
+      "deps": [
+        "thm:ns_multi_reference"
+      ]
+    },
+    "thm:ns_regular_carrier": {
+      "name": "Every smooth datum has a reversible critical-norm-preserving regular carrier",
+      "standing": "unconditional",
+      "deps": [
+        "thm:ns_multi_reference"
+      ]
+    },
+    "thm:ns_weighted_return": {
+      "name": "All original data: weighted chiral total variation and exact moving-coordinate surplus",
+      "standing": "unconditional",
+      "deps": [
+        "thm:helical_factor",
+        "thm:chiral_surplus"
+      ]
     }
   },
   "open": {
     "open:ns_endpoint": {
-      "statement": "Uniform early-interval trajectory bound for arbitrary smooth initial data: guarantee a passing full-residual certificate through T0, or bound the signed primitive. Separated multiscale nonlinear packets now pass globally; arbitrary-data passage is not proved.",
+      "statement": "Unweighted critical trajectory bound for arbitrary original smooth unforced periodic data on [0,T0]. Weighted signed budgets, reversible regular carriers and arbitrary-amplitude separated nonlinear planes are closed under their stated scenes; removing the weight or transporting dynamics back has not been justified.",
       "deps": [
         "thm:ns_trajectory_return",
         "thm:ns_returned_family",

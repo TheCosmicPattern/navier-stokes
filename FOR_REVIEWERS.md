@@ -1,6 +1,6 @@
 # Guide for Reviewers (10-Minute Audit)
 
-This repository cleanly separates **proved unconditional structural theorems** (Ward 1) from the **open Clay Millennium global regularity frontier** (Ward 2), enforced automatically by `tools/sop_gate.py --latex` (`LTX-0`).
+This repository cleanly separates **proved unconditional structural theorems** (Ward 1) from the **unweighted unforced periodic regularity frontier** (Ward 2), enforced automatically by `tools/sop_gate.py --latex` (`LTX-0`).
 
 ## Ward 1 — Unconditional Results (Check in 5 Minutes)
 1. **Pure-`Init` Lean 4 Kernel (`12` build jobs, `< 3s`, zero Mathlib, zero `sorry`, `warningAsError = true`):**
@@ -32,4 +32,12 @@ python3 -OB explore/verification/verify_high_high_signed_return.py
 
 Check the full residual beyond the reference cutoff, the skew-commutator estimate, the interface Schur enclosure, and the first nonlinear heat return. The explicit three-dimensional interacting family has a strict rational global error margin; the general certificate is complete on the regular branch, not guaranteed on every datum. These are analytic proofs with finite arithmetic replay, not new Lean analytic theorems. A failed certificate is not a blowup finding.
 
-The same verifier now also replays the exact signed commutator on nonzero triad flux, nonzero cross-packet forcing, and all 100 sample packet-count budgets (32,702 total exact checks). In the [full nonlinear return](docs/analysis/trajectory_return.md#full-nonlinear-return-arbitrarily-many-separated-packets-at-amplitude-proportional-to-frequency), isolate each exact Galerkin packet, check the sum of *all* cross interactions, and derive the uniform critical estimate directly. The continuum proof works for arbitrary finite packet counts, not just the enumerated counts; insufficient separation fails only the sufficient test.
+The same verifier now also replays the exact signed commutator on nonzero triad flux, nonzero cross-packet forcing, and all 100 sample packet-count budgets (32,997 total exact checks). In the [full nonlinear return](docs/analysis/trajectory_return.md#full-nonlinear-return-arbitrarily-many-separated-packets-at-amplitude-proportional-to-frequency), isolate each exact Galerkin packet, check the sum of *all* cross interactions, and derive the uniform critical estimate directly. The continuum proof works for arbitrary finite packet counts, not just the enumerated counts; insufficient separation fails only the sufficient test.
+
+## Three new independent proof checks
+
+- [Arbitrary-amplitude planar scenes](docs/analysis/trajectory_return.md#arbitrary-amplitude-nonlinear-scenes-in-different-planes): test rank-two Fourier embeddings, planar vorticity cancellation, parabolic scaling and all ordered cross-return budgets.
+- [Every datum's regular carrier](docs/analysis/trajectory_return.md#every-datum-has-a-lossless-regular-carrier): check the swap on occupied as well as empty destinations, conjugacy failure already for the heat generator, and the exact cross heat integrals.
+- [Original-data changing coordinate](docs/analysis/trajectory_return.md#6-an-all-data-signed-trajectory-bound-on-the-original-scene): test the weighted enstrophy derivative, the chiral product rule and total-variation estimate, and the scalar failing twin for stripping denominators. The failing twin is not a Navier–Stokes solution.
+
+The finite verifier replays exact algebra and sufficient margins, not a continuum theorem. Read [the scope of the unforced question](OPEN_STATEMENTS.md) for the distinction from the 2026 forced-breakdown announcement.

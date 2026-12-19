@@ -2,17 +2,27 @@
 
 **The two helical halves of a 3D incompressible flow receive exactly the same nonlinear critical-energy transfer, even when their magnitudes differ.** The signed energy-plus-dissipation difference is conserved. This makes the native interactions—not merely a scalar energy balance—available for further inference.
 
-For an arbitrary finite number of separated nonlinear wave packets, the research now derives a global critical-amplification bound independent of frequency dilation and numerical cutoff. The initial critical norm may grow with packet count. Arbitrary smooth initial data remain outside the proved family; the general regularity problem is open.
+Keep every nonlinear interaction, not merely the individual wave packets. Arbitrary-amplitude profiles in different planes admit a global critical bound; every smooth datum has a reversible, norm-preserving regular carrier; even the original arbitrary-data flow admits an all-time weighted chiral budget. Universal unweighted regularity of the original unforced periodic flow remains unproved here.
 
 [Full nonlinear trajectory theorem](docs/analysis/trajectory_return.md) · [Work a small example](examples/worked_run.py) · [Review and verification](FOR_REVIEWERS.md) · [Open statements](OPEN_STATEMENTS.md)
 
 Verify: `./verify_all.sh` (Lean 4 algebra, exact arithmetic and Galerkin checks, manifest, PDF and theorem ledger).
 
-## New: keep the entire nonlinear evolution of every packet
+## Start here: three ways to return the trajectory
+
+| What changes? | What closes? |
+| --- | --- |
+| [Independent planar scenes](docs/analysis/trajectory_return.md#arbitrary-amplitude-nonlinear-scenes-in-different-planes) | Arbitrary individual amplitudes, all nonlinear cross interactions, a global unweighted bound independent of dilation. |
+| [Reversible Fourier-pair swaps](docs/analysis/trajectory_return.md#every-datum-has-a-lossless-regular-carrier) | Every smooth datum has a regular carrier preserving its exact critical Fourier norm; the swaps do not intertwine the equation. |
+| [No change of datum](docs/analysis/trajectory_return.md#6-an-all-data-signed-trajectory-bound-on-the-original-scene) | Uniform total variation of both weighted completed chiral budgets, with the moving-coordinate return explicitly retained. |
+
+The unweighted original-data target is not inferred from the weighted result or the carrier.
+
+## Keep the entire nonlinear evolution of every packet
 
 The [full nonlinear multi-reference theorem](docs/analysis/trajectory_return.md#full-nonlinear-return-arbitrarily-many-separated-packets-at-amplitude-proportional-to-frequency) evolves every fast packet with its own exact Galerkin dynamics and returns ALL cross interactions to a cutoff-uniform signed critical bound. For arbitrarily many separated packets, amplitude grows like frequency rather than its square root. The initial Fourier-critical norm can grow without limit, yet the critical amplification is bounded by $\exp(m/7+1/8)$, with $m$ the number of packets and no dependence on their dilation or the Galerkin cutoff. A fixed positive Fourier-critical perturbation neighborhood is admitted for each $m$. The previous first-correction theorem and its distinct Sobolev neighborhood remain valid.
 
-A smooth reference is useful only if its full equation residual and the interactions it omits are retained. The [cutoff-uniform trajectory return](docs/analysis/trajectory_return.md) gives a rigorous bound on every larger Galerkin system, including the signed high/high primitive. Carry the first nonlinear residual back into a new reference and an explicit fully three-dimensional family becomes globally regular with kinetic energy growing like $N$ and critical energy like $N^2$ across its data. The certificate also admits a fixed critical-norm perturbation ball. The explicit rational error budget is less than 12% of the threshold; 32,702 exact arithmetic checks replay both constructions and their algebra (not the continuum proof). A deterministic late-time bound holds for all data, but coverage of every arbitrary early trajectory is still open. See the [signed production obstruction](docs/analysis/high_high_signed_return.md) for why clipping cannot be substituted for the native signed return.
+A smooth reference is useful only if its full equation residual and the interactions it omits are retained. The [cutoff-uniform trajectory return](docs/analysis/trajectory_return.md) gives a rigorous bound on every larger Galerkin system, including the signed high/high primitive. Carry the first nonlinear residual back into a new reference and an explicit fully three-dimensional family becomes globally regular with kinetic energy growing like $N$ and critical energy like $N^2$ across its data. The certificate also admits a fixed critical-norm perturbation ball. The explicit rational error budget is less than 12% of the threshold; 32,997 exact arithmetic checks replay the constructions, coordinate returns and failing twins (not the continuum proof). A deterministic late-time bound holds for all data, but coverage of every arbitrary early trajectory is still open. See the [signed production obstruction](docs/analysis/high_high_signed_return.md) for why clipping cannot be substituted for the native signed return.
 
 ## 1. The Idea in One Minute
 
@@ -53,6 +63,9 @@ python3 -B examples/worked_run.py    # < 0.1s concrete tour + failing twin
 | `thm:ns_multi_reference` | Full nonlinear residuals of many exact references; uniform signed critical bound | **conditional criterion** | [Analytic proof and exact replay](docs/analysis/trajectory_return.md#full-nonlinear-return-arbitrarily-many-separated-packets-at-amplitude-proportional-to-frequency) |
 | `thm:ns_many_packets` | Arbitrarily many separated nonlinear packets, amplitude proportional to frequency; scale-independent critical amplification | **unconditional stated family** | [Explicit proof and exact budget](docs/analysis/trajectory_return.md#full-nonlinear-return-arbitrarily-many-separated-packets-at-amplitude-proportional-to-frequency) |
 | `thm:ns_late_return` | Common deterministic late-time critical and integrated dissipation bounds for all cutoffs | **unconditional** | [Proof](docs/analysis/trajectory_return.md#4-unconditional-late-time-closure-for-every-initial-datum) |
+| `thm:ns_planar_packets` | Globally interacting nonlinear planes of arbitrary individual amplitude | **unconditional stated family** | [Proof and exact replay](docs/analysis/trajectory_return.md#arbitrary-amplitude-nonlinear-scenes-in-different-planes) |
+| `thm:ns_regular_carrier` | Every smooth datum has a norm-preserving involutive regular carrier | **unconditional carrier theorem** | [Proof and heat-generator failing twin](docs/analysis/trajectory_return.md#every-datum-has-a-lossless-regular-carrier) |
+| `thm:ns_weighted_return` | Original-data weighted chiral total variation, uniform in time and cutoff | **unconditional** | [Proof and exact moving-coordinate identity](docs/analysis/trajectory_return.md#6-an-all-data-signed-trajectory-bound-on-the-original-scene) |
 | `open:ns_endpoint` | Trajectory-coupled bound on $\sup_t \min(Z_+, Z_-)$ or $\int_0^T \min(D_+, D_-)\,dt$ for arbitrary smooth data on the early interval | **open** | Explicitly isolated (`LTX-0` enforced) |
 
 ---

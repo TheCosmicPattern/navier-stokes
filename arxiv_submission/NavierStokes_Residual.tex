@@ -401,18 +401,140 @@ with $2A_N\le Z_N\le q$. The helical self estimate then preserves this ball
 and pays the integrated dissipation. The time $T_0$ is common to all cutoffs.
 \end{proof}
 
-\section{Open regularity frontier}\label{sec:open}
+\subsection*{Multiplicity of scenes and changing coordinates}
+The detailed proofs and explicit constants for the following three returns
+are given in Sections 5--6 of the trajectory supplement
+(\path{docs/analysis/trajectory_return.md}). They distinguish regularity of
+a transported datum from the evolution of the original datum.
+
+% \uses{thm:ns_multi_reference}
+\begin{theorem}[Arbitrary-amplitude planar packets; Unconditional]\label{thm:ns_planar_packets}
+Let $W_j$ be finitely many smooth mean-free solenoidal three-component
+profiles, each supported on the rank-two lattice $\Gamma_j$ perpendicular
+to a nonzero integer normal. Set
+\[
+ S_j=\sum_{k\in\Gamma_j\setminus\{0\}}|k|^{-4},\quad
+ b_j=\sqrt{S_j}\|\Lambda^2W_j\|_2
+ e^{S_j\|\Lambda W_{j,\parallel}\|_2^2/\nu^2}.
+\]
+With $\beta=2\sum_j b_j^2/\nu$, take
+$r_*=(\nu/16)e^{-4(\beta+\nu)/\nu}$ and
+$Q>\max(1,4(\sum_j b_j)^2/(\nu r_*))$.
+For positive integer dilations $N_{j+1}\ge QN_j$ and
+$X_{-1}(z_0)\le r_*$, solutions from
+$u_0=\sum_j N_jW_j(N_jx)+z_0$ satisfy globally, at every cutoff,
+\[
+ A(u_L(t))+\nu\int_0^tD(u_L)\,ds
+ \le A(u_0)\exp\bigl(2\sum_j b_j/\nu+1/4\bigr).
+\]
+No individual amplitude restriction or common symmetry plane is required.
+\end{theorem}
+\begin{proof}
+On each native plane write $w=h+\theta\hat n$ with tangent $h$.
+Vorticity transport yields $\int\|\Lambda^2h\|_2^2\le
+\|\Lambda h(0)\|_2^2/(2\nu)$ at every cutoff.
+Fourier Cauchy--Schwarz and discrete Young on the rank-two lattice give
+$\|h\|_\infty\le\sqrt S\|\Lambda^2h\|_2$ and
+$\|g\|_4\le S^{1/4}\|\Lambda g\|_2$ for mean-free $g$.
+Hence, with $Y_i=\|\Lambda^i w\|_2^2$,
+$Y_2'+\nu Y_3\le(4S/\nu)\|\Lambda^2h\|_2^2Y_2$.
+Since $Y_3\ge Y_2$, use the integrating factor with decay rate $\nu/2$.
+This bounds $e^{\nu t/2}Y_2$ and $(\nu/2)\int e^{\nu t/2}Y_3$ together
+by $b^2/S$. Thus $\sup X_0\le b$, $\int X_0\le4b/\nu$,
+$\int X_0^2\le2b^2/\nu$, $\int X_1\le2b/\nu$.
+Parabolic dilation gives
+$R\le(8/\nu)\sum_{i<j}b_ib_jN_i/N_j<r_*$
+(with zero residual allowed), $B_0\le\beta+R$ and
+$B_1\le2\sum_j b_j/\nu$. All ordered cross interactions enter.
+Apply Theorem~\ref{thm:ns_multi_reference} with $M\le\nu/8$.
+\end{proof}
+
+% \uses{thm:ns_multi_reference}
+\begin{theorem}[Lossless regular carrier of every datum; Unconditional]\label{thm:ns_regular_carrier}
+For every smooth real mean-free solenoidal datum $u_0$, there is a
+finite involutive swap $T$ of normalized conjugate Fourier coefficient
+pairs, preserving $X=X_{-1}(u_0)$ exactly, such that the solution $v_L$
+from $P_LTu_0$ satisfies, for every cutoff and all time,
+\[
+ A(v_L(t))+\nu\int_0^t D(v_L)\,ds
+ \le A(Tu_0)\exp(X/\nu+1/4).
+\]
+\end{theorem}
+\begin{proof}
+Set $\beta=X^2/(2\nu)$ and $r_*=(\nu/16)e^{-4(\beta+\nu)/\nu}$.
+Select a finite head of conjugate pairs with tail $X_{-1}\le r_*$.
+At each head pair $\pm k_j$ exchange the normalized coefficients
+with those at $\pm N_j k_j$, for distinct destinations outside the head.
+Each swap preserves reality, transversality and the full $X_{-1}$ sum,
+including the old destination coefficient. Each transported head pair
+is an exact heat solution with
+$X_0=a_j r_j e^{-\nu r_j^2t}$, where $r_j=N_j|k_j|$
+and $\sum_j a_j\le X$.
+Choose the integers $N_j$ so $r_{j+1}\ge Q r_j$ with
+$Q>\max(1,X^2/(\nu r_*))$.
+The exact mixed heat integral is
+$a_i a_j r_i r_j/[\nu(r_i^2+r_j^2)]$.
+Thus $R\le X^2/(\nu Q)<r_*$, $B_0\le\beta+R$, $B_1\le X/\nu$,
+and the transformed tail remains at most $r_*$. Theorem
+\ref{thm:ns_multi_reference} gives $M\le\nu/8$ and the result.
+The swap is not a conjugacy: the heat rates at $k_j$ and $N_jk_j$
+differ, and independently moved frequencies change convolution routes.
+The result is about the carrier, not the original untransported solution.
+\end{proof}
+
+% \uses{thm:helical_factor,thm:chiral_surplus}
+\begin{theorem}[Original-data weighted chiral return; Unconditional]\label{thm:ns_weighted_return}
+For arbitrary original smooth data, write $Z=\|\Lambda u_L\|_2^2$,
+$Y=\|\Lambda^2u_L\|_2^2$, $L_0=E_0/\nu$,
+$c=2(C_6 C_S)^4/\nu^3$, where $C_6$ is an $\dot H^1\to L^6$ constant.
+For any $a>0$ let $B_*=(cL_0+1/a)/\nu$, $V_*=2cL_0+1/a$,
+$P_*=C_S^3(2E_0)^{1/4}\sqrt{L_0B_*}$.
+With $w=(a/(a+Z))^{3/2}$ and $C_\pm^w=w A_\pm+\nu\int_0^t wD_\pm$,
+the completed budgets obey
+\[
+ (C_\pm^w)'=w'A_\pm-w\Pi/2,
+\]
+and on $[0,\infty)$ their total variation is bounded uniformly in cutoff by
+$(3/4)a^{3/2}\sqrt{2E_0}V_*+(1/2)a^{5/4}P_*$.
+The weighted surplus is exactly conserved after subtracting
+$\int_0^t w'(A_+-A_-)$ from $C_+^w-C_-^w$.
+\end{theorem}
+\begin{proof}
+The energy identity gives $\int Z\le L_0$.
+Sobolev, interpolation and Young yield
+$Z'/2+\nu Y\le C_6 C_S Z^{3/4}Y^{3/4}$ and
+$Z'+\nu Y\le cZ^3$.
+Divide by $(a+Z)^2$ and integrate its derivative term as
+$(-1/(a+Z))'$. The positive part of that derivative is at most $cZ$.
+Consequently $\int Y/(a+Z)^2\le B_*$ and
+$\int |Z'|/(a+Z)^2\le V_*$.
+From $D\le\sqrt{ZY}$, $A\le\sqrt{2E_0Z}/2$, and the helical flux
+bound, Cauchy--Schwarz gives $\int D/(a+Z)\le\sqrt{L_0B_*}$ and
+$\int |\Pi|/(a+Z)^{5/4}\le P_*$.
+Use the product rule in the exact chiral balance,
+$|w'|A_\pm\le(3/4)a^{3/2}\sqrt{2E_0}|Z'|/(a+Z)^2$
+and $w\le a^{5/4}/(a+Z)^{5/4}$. Integrate and subtract.
+This retains the changing-coordinate term; the weight may tend to zero
+at large enstrophy and cannot be discarded.
+\end{proof}
+The underlying derivative-weight estimates are classical (cf. Foias,
+Guillop\'e and Temam \cite{FGT}); their return to the exact moving
+chiral budgets is the assertion above, not an unweighted regularity claim.
+
+
+\section{Open unforced periodic regularity frontier}\label{sec:open}
 Proposition~\ref{prop:cubes} proves that no static or short-interval ($h\downarrow0$) estimate on the unit kinetic sphere can control $-\Pi/\nu D$ uniformly. Together with Theorems~\ref{thm:one_half_closure}, \ref{thm:ns_vandermonde_excursion}, \ref{thm:ns_ten_interrogative_eversion}, and \ref{thm:ns_one_chirality_enstrophy_closure} and Proposition~\ref{prop:waleffe_d4}, the exact open regularity problem is sharpened cleanly:
 
 % \uses{thm:ns_trajectory_return,thm:ns_returned_family,thm:ns_multi_reference,thm:ns_many_packets,thm:ns_late_return,thm:ns_one_chirality_enstrophy_closure,prop:cubes}
 \begin{remark}[Exact Open Frontier; Open]\label{open:ns_endpoint}
-Establish a cutoff-uniform trajectory bound on the early interval $[0,T_0]$ of Theorem~\ref{thm:ns_late_return} for arbitrary smooth data, for example by guaranteeing a passing finite certificate in Theorem~\ref{thm:ns_trajectory_return}. Either the earlier one-chirality criteria or the signed high/high primitive bound of the supplement suffices. Both stated large-data families pass, with arbitrary numbers of separated nonlinear packets in the second; a general passage is not proved. Parity-fixed data form only a proper subscene and $H(0)=0$ alone is not dynamically preserved.
+Establish a cutoff-uniform trajectory bound on the early interval $[0,T_0]$ of Theorem~\ref{thm:ns_late_return} for arbitrary smooth data, for example by guaranteeing a passing finite certificate in Theorem~\ref{thm:ns_trajectory_return}. Either the earlier one-chirality criteria or the signed high/high primitive bound of the supplement suffices. The separated nonlinear families pass. The reversible regular carrier and the weighted chiral bound for every original datum do not establish the unweighted original-data estimate. A general passage is not proved. Parity-fixed data form only a proper subscene and $H(0)=0$ alone is not dynamically preserved.
 \end{remark}
 
 \section*{Verification}
 The newer trajectory-return results are analytic proofs with independent arithmetic replay, not Lean PDE proofs. The pure-\texttt{Init} Lean~4 kernel (\path{lean/NavierStokesKernel/HelicalInvolution.lean}, zero \texttt{sorry}, zero external dependencies) verifies the 3D Lamb-helical identity, helicity-flux vanishing, Waleffe homochiral zero and heterochiral triangle bound, all-exponent Vandermonde/enstrophy sign-lock and isosceles annihilation, everted $3\times3$ determinant and $\dot H^{3/2}$ dissipation-ratio identities, Young-absorption and Leray-coupled one-chirality enstrophy closure, chiral-surplus conservation, one-half closure bound, and $D_4$ parity-helicity anticommutation. The standalone verifiers (\path{explore/verification/verify_helical_involution.py} and \path{explore/verification/verify_ten_interrogative_eversion.py}) check `NS1`--`NS6`: exact rational identities, Arb enclosures for $d=1/100$, live 3D Galerkin chiral-surplus conservation, energy-preserving helicity-breaking failing twin, all-exponent Vandermonde/excursion separation, Leray-coupled enstrophy closure, and the $244$-triad minimal-packing auto-solver.
 
-\begin{thebibliography}{14}
+\begin{thebibliography}{15}
+\bibitem{FGT} C.~Foias, C.~Guillop\'e and R.~Temam, \emph{New a priori estimates for Navier--Stokes equations in dimension 3}, Comm. Partial Differential Equations \textbf{6} (1981), 329--359.
 \bibitem{LeiLin} Z.~Lei and F.-H.~Lin, \emph{Global mild solutions of Navier--Stokes equations}, Comm. Pure Appl. Math. \textbf{64} (2011), 1297--1304.
 \bibitem{CheminGallagher} J.-Y.~Chemin and I.~Gallagher, \emph{On the global wellposedness of the 3-D Navier--Stokes equations with large initial data}, Ann. Sci. ENS \textbf{39} (2006), 679--698.
 \bibitem{Leray} J.~Leray, \emph{Sur le mouvement d'un liquide visqueux emplissant l'espace}, Acta Math.\ \textbf{63} (1934), 193--248.

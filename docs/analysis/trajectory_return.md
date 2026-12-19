@@ -1,10 +1,10 @@
 # Return the trajectory, not just the reading
 
-**Cutoff-uniform helical residual closure and global large-data constructions** · 2026-12-18
+**Cutoff-uniform helical residual closure across interacting and changing scenes** · 2026-12-19
 
-A measurement can be zero because its terms cancel, or because there was nothing to measure. Those are different scenes. The [signed high/high return](high_high_signed_return.md) supplies an exact fluid example: clipping local production creates a divergent diagnostic on smooth trajectories, while its signed primitive becomes small. The following result closes the actual primitive for certified data, including two explicit fully three-dimensional, interacting, unbounded-energy constructions, the second with an unrestricted number of nonlinear separated packets and amplitude proportional to frequency. It also gives an unconditional late-time bound for every datum.
+A measurement can be zero because its terms cancel, or because there was nothing to measure. Those are different scenes. The [signed high/high return](high_high_signed_return.md) supplies an exact fluid example: clipping local production creates a divergent diagnostic on smooth trajectories, while its signed primitive becomes small. The following result closes the actual primitive for certified data, including two explicit fully three-dimensional, interacting, unbounded-energy constructions, the second with an unrestricted number of nonlinear separated packets and amplitude proportional to frequency. It also gives an unconditional late-time bound for every datum, global regular carriers for every smooth datum, unrestricted-amplitude planar nonlinear packets, and total-variation bounds for the original chiral budgets in an evolving enstrophy coordinate.
 
-**Standing:** all statements below are proved under their stated hypotheses; there is no assertion that every arbitrary initial datum passes the finite-time certificate. A general proof of that assertion would solve the open periodic Navier–Stokes problem.
+**Standing:** all statements below are proved under their stated hypotheses; there is no assertion that every arbitrary initial datum passes the finite-time certificate. A general proof of that assertion would establish the unforced periodic existence alternative (B).
 
 ## 1. A directly payable residual
 
@@ -280,11 +280,168 @@ b_j=(cos(m_j z),−s_j sin(m_j z),0) are curl eigenvectors s_j m_j b_j. Their ar
 
 More generally choose c_j=1/∏_(i≠j)(m_j²−m_i²), a_j=√(2|c_j|/m_j), s_j=sign(c_j). Lagrange interpolation of x^r shows Σ c_j m_j^(2r)=0 for 0≤r<n−1 and equals 1 for r=n−1. Thus arbitrarily many initial derivatives of H vanish, although H^(n−1)(0)=(−2ν)^(n−1) is nonzero. The full heat jet of length n determines the n signed coefficients by Vandermonde inversion on the declared n-shell scene, not on arbitrary nonlinear trajectories. This is an exact unrestricted-source H-packing manifestation; it does not promote instantaneous zero helicity to parity symmetry.
 
-## 5. What is closed, and what cannot honestly be inferred
+## 5. Multiplicity of scenes: return without a small-amplitude assumption
+
+The same relations (5)–(9) lead to three distinct closures. In the first, each participating scene is allowed arbitrary amplitude and its own nonlinear dynamics. In the second, *every* smooth datum has a lossless regular carrier. In the third, nothing about the original datum is changed: the evolving enstrophy determines the weight under which the signed return has finite total variation. The three statements have different domains; their distinction is part of the result.
+
+### Arbitrary-amplitude nonlinear scenes in different planes
+
+For finitely many nonzero integer vectors n_j, let Γ_j={k∈ℤ³:k·n_j=0}. In each plane choose any smooth real mean-free solenoidal profile W_j supported on Γ_j. No individual smallness condition is required. The profiles may have three velocity components and different planes.
+
+Here is the isolated reference estimate, including its cutoff-uniform constants. Write n̂=n/|n|, W=h+θ n̂, with h tangent to the plane. The Galerkin evolution w_M retains Γ by convolution, Leray projection and uniqueness. On Γ, n̂·∇=0, so its advection is by h; the tangent vorticity ζ=n̂·curl h satisfies the projected scalar advection-diffusion equation. The cutoff commutes with the scalar curl, and testing with ζ cancels advection. Thus, writing Z_h=||Λh||₂² and Y_h=||Λ²h||₂²,
+
+    Z_h' + 2νY_h = 0,    ∫Y_h ≤ Z_h(0)/(2ν).
+
+Set S=Σ_(k∈Γ\{0})|k|⁻⁴<∞ (a rank-two lattice). Fourier Cauchy–Schwarz gives ||h||∞≤√S ||Λ²h||₂. For any mean-free vector or tensor g on Γ, Parseval and discrete Young give ||g||₄≤||ĝ||_(ℓ^(4/3))≤S^(1/4)||Λg||₂ (apply the convolution inequality to |g|², using Euclidean coefficient magnitudes). Consequently
+
+    ||Λ(h·∇w_M)||₂
+        ≤ ||h||∞ ||Λ²w_M||₂ + ||∇h||₄ ||∇w_M||₄
+        ≤ 2√S √Y_h √Y_w,
+
+where Y_w=||Λ²w_M||₂². Test the equation with Λ⁴w_M; put Y₃=||Λ³w_M||₂² and use Young:
+
+    Y_w' + νY₃ ≤ (4S/ν)Y_h Y_w,   Y₃≥Y_w.
+
+The integrating factor exp(νs/2−(4S/ν)∫₀ˢY_h) therefore yields, for every M and s,
+
+    e^(νs/2) Y_w(s) + (ν/2)∫₀ˢ e^(νr/2)Y₃(r)dr ≤ H,
+    H = ||Λ²W||₂² exp(2S ||Λh(0)||₂²/ν²).
+
+The factor exp(−(4S/ν)∫Y_h) retained on the left after integration is bounded below by its value at s; projected initial norms are no larger than full ones. Write b=√(S H). Cauchy–Schwarz on Fourier coefficients and then in time gives
+
+    X₀(w_M(s)) ≤ b e^(−νs/4),
+    ∫X₀ ≤ 4b/ν,    ∫X₀² ≤ 2b²/ν,    ∫X₁ ≤ 2b/ν.
+
+For the last estimate use X₁≤√S√Y₃ and the integrable reciprocal time weight. This is a full nonlinear estimate, including the normal passive component.
+
+Now let h_(j,L)=N_j w_(j,L/N_j)(N_j²t,N_j x), with distinct positive integer dilations N_j in increasing order. Here a real cutoff radius means include exactly the lattice points in its ball. Each profile is an exact projected trajectory at cutoff L: its native Fourier lattice is invariant, and both the equation and cutoff scale exactly. Keep all ordered cross interactions in the residual of their sum. Equation (5) and the preceding estimates give
+
+    R ≤ (8/ν)Σ_(i<j) b_i b_j N_i/N_j,
+    B₀ ≤ β+R,    β=(2/ν)Σ_j b_j²,
+    B₁ ≤ (2/ν)Σ_j b_j.
+
+The bounds use the supremum for the slower reference and the time integral for the faster one, not orthogonality. Choose
+
+    r_*=(ν/16) exp(−4(β+ν)/ν),
+    Q>max(1, 4(Σ_j b_j)²/(ν r_*)),
+    N_(j+1)≥Q N_j,    X_−1(z₀)≤r_*.
+
+Then R<r_* (or R=0 for zero cross budget), B₀≤β+ν and M≤ν/8 in (8). For the actual coupled solution from
+
+    u₀(x)=Σ_j N_j W_j(N_j x)+z₀(x)
+
+we obtain for every Galerkin cutoff L and time t
+
+    A(u_L(t))+ν∫₀ᵗD(u_L) ≤ A(u₀) exp(2Σ_j b_j/ν+1/4).      (12)
+
+The same continuation as (9) gives global regularity for smooth z₀. The multiplier is independent of all dilations and the cutoff. The datum need not possess *any* common plane of symmetry: e.g. take W₁=(sin y,sin 2x,0), W₂=(0,sin z,sin 2y), W₃=(sin 2z,0,sin x) with independent nonzero amplitudes. Each planar self interaction has nonzero projected vorticity transport and the aggregate has Fourier directions spanning ℤ³. Cross interactions are nonzero and are not suppressed in (12). The theorem also includes nonzero normal components. Prior large-data results use two-dimensional profiles and separated scales; the specific return here is (12) with explicit plane-dependent constants and every cross-cutoff interaction accounted for.
+
+### Every datum has a lossless regular carrier
+
+A different scene recruits every Fourier direction of arbitrary smooth real mean-free solenoidal u₀, rather than starting with separately small packets. Let X=X_−1(u₀). If X=0 the datum vanishes. Otherwise put
+
+    β=X²/(2ν),    r_*=(ν/16)exp(−4(β+ν)/ν).
+
+Select a finite head of complete conjugate pairs {±k_j} such that the X_−1 norm of the tail is at most r_*. Set a_j=2|û₀(k_j)|/|k_j|, so Σ a_j≤X. Every individual pair is an exact heat solution of the projected nonlinear equation: its velocities are transverse to k_j, so each ordered interaction within that pair is zero.
+
+Choose integer N_j≥2, all destination pairs {±N_j k_j} distinct and outside the selected head. Require r_(j+1)≥Q r_j for r_j=|N_j k_j|, where Q>max(1,X²/(ν r_*)). There are arbitrarily large integers available at every choice. Define the finite **swap of normalized coefficient pairs** T:
+
+    (Tu₀)̂(N_j k_j) = N_j û₀(k_j),
+    (Tu₀)̂(k_j)    = û₀(N_j k_j)/N_j,
+
+and the conjugates at the negative frequencies. Leave every other pair unchanged. T is an involution for the chosen swaps; it retains reality, transversality, smoothness and exactly X_-1(u₀). Even a nonzero coefficient formerly at a destination is retained. In particular this is not a projection, truncation or deletion of data.
+
+At the destination, the transported head decomposes into exact heat pairs H_j. The transported tail z₀ has X_−1(z₀)≤r_*; there are no hidden assumptions about its other modes. At cutoff L each pair is either present in full or absent. For the present pairs,
+
+    X₀(H_j(t)) = a_j r_j e^(−νr_j²t),
+    ∫X₀(H_j)² = a_j²/(2ν),    ∫X₁(H_j) = a_j/ν,
+    ∫X₀(H_i)X₀(H_j) = a_i a_j r_i r_j/[ν(r_i²+r_j²)]
+                     ≤ a_i a_j/(νQ)       (i<j).
+
+Their sum is the reference, not assumed to solve the full equation. The entire ordered cross residual is bounded by R≤X²/(νQ)<r_*, B₀≤β+R, B₁≤X/ν. Equation (8) now gives M≤ν/8, hence
+
+    A((Tu₀)_L(t))+ν∫₀ᵗ D((Tu₀)_L) ≤ A(Tu₀) exp(X/ν+1/4)     (13)
+
+for every cutoff and time; (Tu₀)_L denotes the *solution* with initial P_LTu₀. This supplies a regular carrier of every smooth datum with a multiplicative bound depending only on its original critical Fourier norm and viscosity, not on the number of swaps or destination radii. Arbitrarily different directions and arbitrarily large individual amplitudes are allowed.
+
+**Transport has its own return relation.** The swap preserves the normalized initial coefficient list, but not kinetic/critical Sobolev energies or the evolution law. Already for a single nonzero coefficient k moved to Nk, T exp(−νtΛ²) and exp(−νtΛ²) T differ (rates ν|k|² and νN²|k|²). Independent clocks cannot be made one clock by a single time rescaling. The nonlinear addition route k+l is also changed by independently moving its inputs. Equivalently pulling the exact carrier equation back with T gives T⁻¹Λ²T and T⁻¹B(T·,T·), not automatically Λ² and B. Thus (13) is a theorem for every datum's regular carrier, not a claim that the original trajectory is regular. This is an exact failing twin for inferring dynamic equivalence from preservation of initial readings. A global amplitude-preserving common dilation *does* intertwine dynamics with its time rescaling; independent swaps do not.
+
+## 6. An all-data signed trajectory bound on the original scene
+
+The data need not be changed to obtain a global bound on a different, explicitly stated trajectory reading. Retain the enstrophy as an evolving coordinate, not a fixed normalization. All estimates here hold for the original unforced Galerkin solution, all cutoffs and all t≥0.
+
+Write E=||u||₂²/2, Z=||Λu||₂², Y=||Λ²u||₂², and let E₀ denote full initial kinetic energy. Put L₀=E₀/ν. The kinetic balance and spectral gap give
+
+    E' = −νZ,  E≤E₀e^(−2νt),  ∫Z≤L₀,  ∫e^(νt)Z≤2L₀.
+
+All unmarked integrals below are over [0,∞); estimates on finite intervals follow by nonnegativity. Let C₆ and C_S be valid homogeneous Sobolev constants H¹→L⁶ and H^(1/2)→L³ from section 2. With K=C₆ C_S, testing against Λ²u and interpolating gives
+
+    Z'/2 + νY ≤ ||u||₆ ||∇u||₃ √Y ≤ K Z^(3/4)Y^(3/4).
+    Z' + νY ≤ c Z³,  c=2K⁴/ν³.
+
+Indeed maximizing K Z^(3/4)Y^(3/4)−νY/2 over Y≥0 gives 27K⁴ Z³/(32ν³), which suffices. For any fixed a>0 (in enstrophy units), set
+
+    B_*=(cL₀+1/a)/ν,    V_*=2cL₀+1/a.
+
+Divide the differential inequality by (a+Z)². Since Z³/(a+Z)²≤Z and Z'/(a+Z)² is the derivative of −1/(a+Z), integration and the positive-part estimate Z'_+/(a+Z)²≤cZ give
+
+    ∫ Y/(a+Z)² ≤ B_*,
+    ∫ |Z'|/(a+Z)² ≤ V_*.
+
+The latter uses total variation = twice positive variation minus net change, with the coordinate −1/(a+Z) lying in [−1/a,0]. These are standard a priori estimate techniques; compare Foias–Guillopé–Temam, [CPDE 6 (1981), 329–359](https://doi.org/10.1080/03605308108820180). We use these actual attained budgets in the signed chiral identities.
+
+Since D≤√(ZY) and A≤√(2E₀Z)/2, the helical estimate |Π|≤C_S³√(2A)D yields, without any smallness assumption,
+
+    ∫ A² ≤ E₀L₀/2,
+    ∫ D/(a+Z) ≤ √(L₀B_*),
+    ∫ |Π|/(a+Z)^(5/4) ≤ P_*,
+    P_*=C_S³ (2E₀)^(1/4)√(L₀B_*).                       (14)
+
+For the third inequality, factor √Y/(a+Z) and use Z^(3/4)/(a+Z)^(1/4)≤√Z. There is also a completely unweighted, fractional-in-time dissipation estimate:
+
+    ∫ √D ≤ B_*^(1/4) [L₀ + a^(2/3)(2L₀)^(1/3)(2/ν)^(2/3)]^(3/4).
+
+To see this, Hölder on (Y/(a+Z)²)^(1/4) Z^(1/4)(a+Z)^(1/2) reduces to ∫Z^(1/3)(a+Z)^(2/3)≤L₀+a^(2/3)∫Z^(1/3); Hölder with e^(νt)Z gives ∫Z^(1/3)≤(2L₀)^(1/3)(2/ν)^(2/3).
+
+### The changing coordinate participates in the chiral return
+
+Let w(t)=(a/(a+Z(t)))^(3/2), positive on every finite trajectory. Define the completed signed budgets in the original flow by
+
+    C_±^w(t) = w(t)A_±(t)+ν∫₀ᵗ w(s)D_±(s)ds.
+
+The original chiral identities A_±'+νD_±=−Π/2 now give the **exact** changing-coordinate relation
+
+    (C_±^w)' = w' A_± − wΠ/2,
+    C_+^w(t)−C_-^w(t)−∫₀ᵗ w'(A_+−A_-)ds
+      = w(0)(A_+(0)−A_-(0)).                             (15)
+
+In particular the moving-coordinate term is retained rather than silently asserted to vanish. From (14), ∫wD≤a√(L₀B_*), ∫w|Π|≤a^(5/4)P_*, and
+
+    |w'| A_± ≤ (3/4) a^(3/2)√(2E₀) |Z'|/(a+Z)².
+
+Thus for **every** smooth datum, all cutoffs and all time, each completed chiral budget has a finite uniform total variation:
+
+    TV(C_±^w;[0,∞)) ≤ (3/4)a^(3/2)√(2E₀)V_* + (1/2)a^(5/4)P_*.
+                                                                    (16)
+
+In particular C_±^w(t) is bounded by A(u₀) plus this explicit constant. Its signed transfer has finite weighted absolute integral. The signed high/high contribution also has finite weighted absolute integral: the low-frequency complement has ∫|L_K'|≤8 C_K E₀√(2E₀)/ν by the pointwise low-mode estimate used in (3), and w≤1.
+
+There is a simultaneous bound for every choice of enstrophy level R>0: the scene {t:Z(t)>R} has measure at most L₀/R, and on its complement
+
+    ∫_(Z≤R) D ≤ (a+R)√(L₀B_*),
+    ∫_(Z≤R) |Π| ≤ (a+R)^(5/4)P_*.
+
+These estimate the actual trajectory over all thresholds at once. In particular the ability to bound the signed completed budgets does not depend on restricting the initial data to one plane or one collection of packets.
+
+**The weight is substantive.** Equations (14)–(16) are uniform original-data trajectory bounds, not the unweighted critical regularity estimate (9). The weight can approach zero at large Z. As an arithmetic test of the inference alone, on intervals of length n⁻² put Z=n², Y=n⁶, D=√(ZY)=n⁴. The bounds ∫Z=1 and ∫Y/(1+Z)²≤1 and ∫D/(1+Z)≤1 do not bound ∫D=n². These scalar traces are not claimed to satisfy the unforced PDE or its full energy identity. They show why one cannot remove the denominators by those integral budgets alone. Nothing here proves blowup; the unweighted early-interval trajectory bound on arbitrary untransported data has not been established.
+
+
+## 7. What is closed, and what cannot honestly be inferred
 
 - The signed primitive is **uniformly bounded** on all passing finite trajectories, and globally on both explicitly constructed large-data classes; the full multi-reference return also controls arbitrarily many separated full nonlinear packets with critical amplification independent of dilation. The actual finite-space residual, cross interactions, time derivative, and initial tail enter independently of the resolution being certified.
+- Equations (12)–(13) close the unweighted critical trajectory for arbitrary-amplitude separated nonlinear planes and the regular carrier of every smooth datum, respectively. Equations (14)–(16) close the weighted signed budgets in the original flow for every datum. Neither the nonconjugate swaps nor the changing weight may be removed without a further proof.
 - The high/high clipped-reading counterexample does not disprove these findings, as the proof never requires energy-only control of clipping.
-- A time-uniform critical bound for arbitrary data on the entire early interval [0,T₀] has not been proved. In particular the existence of a passing finite certificate for every smooth datum is not inferred from the helical identities. The general Clay problem remains open. No parity reduction from arbitrary data is known here.
+- A time-uniform critical bound for arbitrary data on the entire early interval [0,T₀] has not been proved. In particular the existence of a passing finite certificate for every smooth datum is not inferred from the helical identities. This is the unforced periodic question (B), distinct from the smooth externally forced finite-time breakdown for (C)/(D) announced [September 8, 2026](https://openai.com/index/navier-stokes-solution/) and acknowledged as an apparent settlement by [CMI on September 11](https://www.claymath.org/news/navier-stokes-announcement/). No adjudication of that proof is made here. No parity reduction from arbitrary data is known here.
 - The finite tests are not a numerical Navier–Stokes solver or a Lean proof of the continuum. No claim of priority over the existing a-posteriori regularity and large-data literature is made. The specific contribution is the signed helical residual settlement, convergent finite-interface form enclosure, and explicit returned-interaction construction in this corpus.
 
 ## Provenance and replay
@@ -293,4 +450,4 @@ Canonical earlier source: [Navier–Stokes manuscript](../../arxiv_submission/Na
 
 Related established methods: Chernyshenko, Constantin, Robinson & Titi, *A posteriori regularity of the three-dimensional Navier–Stokes equations from numerical computations*, J. Math. Phys. 48 (2007), [arXiv:math/0607181](https://arxiv.org/abs/math/0607181); Chemin & Gallagher, *On the global wellposedness of the 3-D Navier–Stokes equations with large initial data*, Ann. Sci. ENS 39 (2006), [arXiv:math/0508374](https://arxiv.org/abs/math/0508374); Chemin, Gallagher & Paicu, [Annals 173 (2011), 983–1012](https://annals.math.princeton.edu/2011/173-2/p09). Compare Fefferman's [official problem statement](https://www.claymath.org/wp-content/uploads/2022/06/navierstokes.pdf). This work does not claim to originate a-posteriori regularity, oscillatory large-data constructions, or eventual regularity.
 
-Run `python3 -OB explore/verification/verify_trajectory_return.py`. The verifier uses exact rational/integer arithmetic for the Fourier interaction, interface Schur test, forcing moments, signed-balance arithmetic, and both global certificates (32,702 exact checks, including all m=1..100 multi-packet budgets and an insufficient-separation failing twin). The continuum estimates and standard embedding/continuation are supplied by the proofs above, not by finite checks.
+Run `python3 -OB explore/verification/verify_trajectory_return.py`. The verifier uses exact rational/integer arithmetic for the Fourier interaction, interface Schur test, forcing moments, signed-balance arithmetic, and both global certificates (32,997 exact checks, including all m=1..100 multi-packet budgets, independent nonlinear planar scenes, occupied-site swap involution, strict transport budgets, the moving-weight product rule and precise failing twins). The continuum estimates and standard embedding/continuation are supplied by the proofs above, not by finite checks.
