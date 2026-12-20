@@ -60,6 +60,8 @@ python3 -B examples/worked_run.py    # < 0.1s concrete tour + failing twin
 
 In Proposition 5, multiplying the first two positive frequency packets by $i$ and using conjugates at negative frequencies makes the field odd. Reversing the resulting field keeps spatial parity and every modal energy, but reverses the cubic flux. The same scalar data therefore allow opposite fluxes and different initial rates of change of $A$. [Theorem 2C(4)](https://github.com/TheCosmicPattern/relational-distinction/blob/main/RH_UNIFIED_MANUSCRIPT.md) asks which target these readings determine.
 
+[One common reflection centre](docs/analysis/trajectory_return.md#which-actual-fourier-phases-admit-one-reflection) exists at the modewise least cost precisely when the actual frequency phases satisfy every integer relation among their frequencies. Two exact shear solutions can have identical energy and helicity for all time and nevertheless have reflected dissipation costs of `0` and `63/64` at time zero. The phase discrepancy has its own quantitative lower bound.
+
 Theorem 8 uses both estimates on **the same trajectory**. The integral cost $Z_+Z_-$ saves exactly $\min(Z_+,Z_-)^2$ pointwise over the earlier integrand. This halves the cost on parity-fixed trajectories. Both tests require the same integrability. [The open estimate](OPEN_STATEMENTS.md) still needs control over time for each datum.
 
 ## 2. Theorem Ledger & Standing
