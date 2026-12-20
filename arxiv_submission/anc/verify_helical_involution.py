@@ -58,7 +58,9 @@ def check_ns1_exact_lamb_helical():
     wp, wm, u = samples[0]
     twin_lhs = vec_dot(vec_add(wp, wm), vec_cross(vec_add(wp, wm), u))
     twin_rhs = 2 * vec_dot(vec_cross(wp, wm), u)
-    assert twin_lhs == 0 and twin_rhs != 0, "NS1 failing twin must separate"
+    # The first signed determinant is (-24,-11,10) dot (7,1,-3).
+    # Reversing the cross product everywhere would preserve the identity.
+    assert twin_lhs == 0 and twin_rhs == -418, "NS1 orientation or failing twin is wrong"
     return f"NS1 PASS: exact Lamb-helical factorization ({len(samples)} exact Z^3 triples, failing twin rejected)"
 
 
@@ -93,7 +95,7 @@ def check_ns2_waleffe_exact_pythagorean_triad():
 
 def check_ns3_thickened_cubes_arb():
     """NS3: Rigorous Arb interval certification of thickened 6-mode cubes (d=1/100)."""
-    from flint import arb
+    from flint import acb, arb
 
     # The two positive-frequency boxes determine the third frequency c = a+b.
     # The proof counts only pairs whose sum also lies in the third packet.
@@ -140,7 +142,8 @@ def check_ns3_thickened_cubes_arb():
                 _, ux, px = advector
                 ky, uy, py = differentiated
                 kz, uz, pz = tested
-                # All test phases are exact fourth roots of unity.
+                # Negative modes carry the conjugate phase. Keep the real
+                # component in interval arithmetic when the phase is an acb.
                 coefficient = (1j * px * py * pz).real
                 term = coefficient * dot3(ux, ky) * dot3(uy, uz)
                 transfers[k] += term
@@ -153,6 +156,18 @@ def check_ns3_thickened_cubes_arb():
     boxes, packet_vectors = (a, b, c), (ua, ub, uc)
     center_energy, center_flux, modes = paired_flux(center, center_vectors, (1, 1, 1j))
     assert center_energy == 0 and center_flux == 8 and modes == (0, -8, 8)
+
+    # At c=a+b a spatial translation multiplies the three coefficients
+    # by chi_a, chi_b, chi_a*chi_b. Their relative phase is unchanged.
+    z = acb(3, 4) / 5
+    for phases in ((1, 1, z), (1j, -1, -1j * z)):
+        _, middle, transfers = paired_flux(center, center_vectors, phases)
+        for actual, expected in zip((middle, *transfers), (32, 0, -32, 32)):
+            assert (5 * actual).contains(expected) and (5 * actual).rad() < 1e-10
+        _, thickened, _ = paired_flux(boxes, packet_vectors, phases)
+        assert thickened > arb(24) / 5
+    _, aligned, _ = paired_flux(boxes, packet_vectors, (1j, -1, -1j))
+    assert aligned == 0
 
     # Same (2,3,3) lattice triad, same modal energies and phases. Moving
     # the in-plane polarization changes which frequencies exchange energy.
@@ -177,7 +192,8 @@ def check_ns3_thickened_cubes_arb():
     # Exact energy cancellation uses k·u_k = 0. Independent interval
     # operations may widen a zero, so only containment is asserted here.
     assert energy.contains(0) and odd_energy.contains(0)
-    return f"NS3 PASS: center flux 8; packet bounds {flux}, {odd_flux}, {reversed_flux}; real phases give zero"
+    return (f"NS3 PASS: center flux 8; packet bounds {flux}, {odd_flux}, {reversed_flux}; "
+            "4/5 phase factor: center 32/5, packets above 24/5; aligned phases give zero")
 
 
 def check_ns4_galerkin_chiral_surplus_vs_tao_twin():
@@ -251,6 +267,14 @@ def check_ns4_galerkin_chiral_surplus_vs_tao_twin():
     set_m((0, 2, 0), np.array([1.0, 0.0, 0.5j]))   # mixed helicity on (0,2,0)
     set_m((1, 2, 0), np.array([0.0, 0.0, 0.8]))    # mixed helicity on (1,2,0)
     planar = leray(u0)
+    # For k=(1,0,0), i k cross (0,1,i) = (0,1,i). Its conjugate
+    # at -k has the same curl eigenvalue; spatial parity exchanges sectors.
+    plus, minus = chiral_split(planar)
+    for idx in ((1, 0, 0), (-1, 0, 0)):
+        assert np.array_equal(plus[idx], planar[idx]) and not np.any(minus[idx])
+    parity_plus, parity_minus = chiral_split(-planar.conj())
+    assert np.allclose(parity_plus, -minus.conj(), rtol=0, atol=1e-15)
+    assert np.allclose(parity_minus, -plus.conj(), rtol=0, atol=1e-15)
     set_m((0, 0, 1), np.array([1.0, 0.0, 0.0]))
     spatial = leray(u0)
 
