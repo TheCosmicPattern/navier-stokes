@@ -522,6 +522,43 @@ Guillop\'e and Temam \cite{FGT}); their return to the exact moving
 chiral budgets is the assertion above, not an unweighted regularity claim.
 
 
+\paragraph{Four worked cases.}
+Consider circular shears depending only on the transverse coordinate,
+with curl eigenvalues $-1,2$ and squared norms $2,1$. Advection vanishes.
+Their helicity is $H(t)=e^{-8\nu t}-e^{-2\nu t}$, so $H(0)=0$ and
+$H'(0)=-6\nu$. A linearly polarized shear at each of the same radii
+with the same squared norms has $H(t)=0$ throughout.
+
+For two triples $(0,1,2),(0,3,4)$ require the weights on each to sum
+to at least one. Adding the constraints gives
+$(2,1,1,1,1)\cdot w\ge2$. Cauchy--Schwarz gives $\sum w_i^2\ge1/2$,
+attained at $w=(2,1,1,1,1)/4$. The shared mode accounts for the
+smaller cost than the $2/3$ for two disjoint triples.
+
+For the last two cases take the velocity
+$(0,2\cos(3x),2\cos(4y)+2\sin(3x+4y))$ at time zero.
+For $p+q+k=0$ the ordered contribution to $-\Pi$ is
+\[
+ T_{pqk}=\tfrac12(|q|-|k|)\operatorname{Re}
+ \big[i(\hat u_p\cdot q)(\hat u_q\cdot\hat u_k)\big].
+\]
+This follows by interchanging $q,k$ and using $\hat u_p\cdot p=0$.
+Only the length-three mode advects. Its two signs and the two orders
+of the other modes give four contributions of $2$ each. Assign each a
+demand $d=(2|T_{pqk}|/(3\cdot4))^2=1/9$ payable by its three
+frequencies. Every frequency occurs twice, so dividing each demand
+equally suffices at capacity $2/27$ per frequency. A smaller uniform
+capacity fails by total demand, and no whole demand fits at $2/27$.
+
+At $\nu=1/108$ the viscous loss is
+$2(3^3+4^3+5^3)/108=4$. Reversing the velocity preserves this loss
+and reverses every cubic transfer: the two initial values of $\dot A$
+are $4$ and $-12$. At capacity $1/100$ each of the six frequencies
+can pay $1/200$ to each incident occurrence. This saturates all six,
+and each unit of demand pays $2/d=18$ units of production. After this
+assignment and viscosity the growing field has $8-18(6/100)-4=73/25$
+left. These are initial rates for the specified field.
+
 \section{Open unforced periodic regularity frontier}\label{sec:open}
 Proposition~\ref{prop:cubes} proves that no static or short-interval ($h\downarrow0$) estimate on the unit kinetic sphere can control $-\Pi/\nu D$ uniformly. Together with Theorems~\ref{thm:one_half_closure}, \ref{thm:ns_vandermonde_excursion}, \ref{thm:ns_ten_interrogative_eversion}, and \ref{thm:ns_one_chirality_enstrophy_closure} and Proposition~\ref{prop:waleffe_d4}, the exact open regularity problem is sharpened cleanly:
 
