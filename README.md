@@ -43,7 +43,7 @@ Split any mean-zero divergence-free velocity field $u$ on $\mathbb{T}^3 = (\math
    so homochiral interactions contribute identically zero, and both chiral halves receive the **exact same** nonlinear flux $-\frac{1}{2}\Pi(u)$ at every instant.
 2. **Exact chiral-surplus conservation (`Theorem 2`):** Subtracting $\dot{A}_+ + \nu D_+ = -\frac{1}{2}\Pi$ and $\dot{A}_- + \nu D_- = -\frac{1}{2}\Pi$ cancels the nonlinearity identically:
    $$A_+(T) + \nu\int_0^T D_+(t)\,dt \;=\; H(0) + A_-(T) + \nu\int_0^T D_-(t)\,dt.$$
-   No single-chirality singularity can occur: any finite-time blowup at $T^*$ forces both chiral totals to diverge at the exact same rate with difference locked to $H(0)$.
+   Each total includes the energy at time $T$ and the dissipation accumulated up to $T$. Their difference is $H(0)$. At a finite-time critical blowup the continuation argument forces their sum to diverge, so their ratio tends to one. The instantaneous energies can still differ.
 3. **One-half helical dissipation closure (`Theorem 3`):**
    $$\sup_{0 \le t \le T} A(t) \;\le\; A(0)\exp\!\left(\frac{4 C_S^6}{\nu}\int_0^T \min\bigl(D_+(t), D_-(t)\bigr)\,dt\right).$$
    Controlling only $\min(D_+, D_-)$ in $L^1_t$ (or only one chirality in $L^4_t\dot{H}^1$) bounds **both** halves and closes Prodi–Serrin $(4, 6)$ smoothness and uniqueness. The explicit helicity-breaking control in NS4 loses the chiral balance.
@@ -69,7 +69,7 @@ Theorem 8 uses both estimates on **the same trajectory**. The integral cost $Z_+
 | Label | Result | Standing | Machine Check |
 | :--- | :--- | :--- | :--- |
 | `thm:helical_factor` | Helical Lamb factorization $\Pi(u) = -2\int(\Lambda u_+\times\Lambda u_-)\cdot u$ & equal flux $-\Pi/2$ | **unconditional** | Lean 4 (`lamb_helical_factorization`) + `NS1` |
-| `thm:chiral_surplus` | Exact chiral-surplus conservation & forced twin-blowup lock | **unconditional** | Lean 4 (`chiral_surplus_conservation`) + `NS4` |
+| `thm:chiral_surplus` | Equal incoming flux preserves the difference of the two accumulated totals | **unconditional** | Lean checks the budget identity. NS4 measures the signed change under unequal fluxes. The [continuation proof](arxiv_submission/NavierStokes_Residual.tex#L72) establishes the limiting ratio. |
 | `thm:one_half_closure` | One-half helical dissipation closure ($\int \min(D_+, D_-) < \infty$ or $u_- \in L^4_t\dot{H}^1$) | **unconditional** | Lean 4 (`one_half_closure_bound`) + Prodi–Serrin |
 | `prop:waleffe_d4` | Waleffe critical symbol ($0$ homochiral, $\le 2|q|^2$ heterochiral) & $P_{\mathrm{par}}V=-VP_{\mathrm{par}}$ | **unconditional** | Lean 4 (`waleffe_*`, `parity_helicity_anticommute`) + `NS2` |
 | `prop:cubes` | Thickened 6-mode solenoidal cubes: $-\Pi(u_K)/D(u_K) \ge c\sqrt{K}$ | **unconditional** | Arb ball enclosure `NS3` (`d = 1/100`) |
