@@ -388,6 +388,8 @@ def check_ns5_all_exponent_vandermonde_and_excursion():
 
 
 def main() -> int:
+    expected = {"NS1", "NS2", "NS3", "NS4", "NS5"}
+    observed = set()
     results = [
         check_ns1_exact_lamb_helical(),
         check_ns2_waleffe_exact_pythagorean_triad(),
@@ -395,9 +397,17 @@ def main() -> int:
         check_ns4_galerkin_chiral_surplus_vs_tao_twin(),
         check_ns5_all_exponent_vandermonde_and_excursion(),
     ]
-    for r in results:
-        print(r)
-    print("ALL NAVIER-STOKES HELICAL INVOLUTION CHECKS PASSED (5/5).")
+    for report in results:
+        if not isinstance(report, str):
+            raise ValueError("missing verification report")
+        case, marker, detail = report.partition(" PASS: ")
+        if not marker or not detail.strip() or case not in expected or case in observed:
+            raise ValueError(f"unexpected or duplicate report: {report!r}")
+        observed.add(case)
+        print(report)
+    if observed != expected:
+        raise ValueError(f"missing checks: {sorted(expected - observed)}")
+    print(f"ALL NAVIER-STOKES HELICAL INVOLUTION CHECKS PASSED ({len(observed)}/{len(expected)}).")
     return 0
 
 
