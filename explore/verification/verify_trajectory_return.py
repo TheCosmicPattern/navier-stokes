@@ -134,8 +134,13 @@ def scalar():
     check(U<b*b,"strict global explicit certificate")
     check(3**9*((10*delta)**2+2*(200*delta+4*(10*delta)**3)**2)>b*b,
           "oversized residual rejected by sufficient test (NOT failure of PDE)")
-    for nu,e,d,g,F0 in product(map(F,(1,2,5)),map(F,(0,1,3)),map(F,(0,2,7)),map(F,(0,1,2)),map(F,(0,3))):
-        check(4*d*F0<=(nu*d/2+2*F0/nu)**2,"Young before integration")
+    for viscosity, dissipation in product(map(F,(1,2,5)), map(F,(0,2,7))):
+        equality_load = viscosity**2 * dissipation / 4
+        for load in {F(0), F(3), equality_load, equality_load + 1}:
+            a, b = viscosity*dissipation/2, 2*load/viscosity
+            slack = (a+b)**2 - 4*dissipation*load
+            check(slack == (a-b)**2 and (slack == 0) == (load == equality_load),
+                  "Young bound and its exact equality load")
     print("exact global margin U/b² =", U/(b*b), "(strictly less than one)")
 
 def interface():
@@ -148,6 +153,11 @@ def interface():
         if cert:
             for x,y in product(range(-5,6),repeat=2):
                 check(a*x*x+b*y*y-2*c*x*y>=0,"full interface quadratic")
+        else:
+            # Both rejected samples have positive diagonal bounds. The
+            # direction (c,a) has value a(ab−c²), negative despite those bounds.
+            x,y=c,a
+            check(a*x*x+b*y*y-2*c*x*y < 0,"joint direction violates the proposed bound")
     # Integer samples of the incompressible shift inequality underlying the
     # signed commutator cancellation. p·v=0, (k−l)=p.
     for p,l in product(product(range(-2,3),repeat=3),repeat=2):
