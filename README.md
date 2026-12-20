@@ -106,7 +106,7 @@ Theorem 8 uses both estimates on **the same trajectory**. The integral cost $Z_+
 - **Pure-`Init` Lean 4 Kernel:** [`lean/NavierStokesKernel/HelicalInvolution.lean`](lean/NavierStokesKernel/HelicalInvolution.lean)
 - **Exact + Arb + Galerkin Verifier:** [`explore/verification/verify_helical_involution.py`](explore/verification/verify_helical_involution.py)
 - **Moving centers, dual certificates and velocity differences:** [NS7–NS11](explore/verification/verify_parity_return.py)
-- **Governance & Open Frontier:** [`OPEN_STATEMENTS.md`](OPEN_STATEMENTS.md) · [`docs/governance/THEOREM_DAG.json`](docs/governance/THEOREM_DAG.json) · [`NOTATION.md`](NOTATION.md) · [`ERRATA.md`](ERRATA.md) · [`OUTSIDE_REPORTS.md`](OUTSIDE_REPORTS.md)
+- **Governance & Open Frontier:** [`OPEN_STATEMENTS.md`](OPEN_STATEMENTS.md) · [`docs/governance/THEOREM_DAG.json`](docs/governance/THEOREM_DAG.json) · [`NOTATION.md`](NOTATION.md) · [Corrections](FOR_REVIEWERS.md#errata) · [Outside reports](FOR_REVIEWERS.md#outside-reports)
 
 Part of the [Relational Distinction](https://github.com/TheCosmicPattern/relational-distinction) & [Collatz](https://github.com/TheCosmicPattern/collatz) verified mathematical repository architecture.
 
