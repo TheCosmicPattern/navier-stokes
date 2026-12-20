@@ -456,7 +456,7 @@ def check_whole():
     assert split*cost != X**2
     changed = [(1, tuple(r+s for r,s in zip(a,z)), b)]+cases[1:]
     X2, cost2, _ = costs(changed)
-    assert X == X2 and cost != cost2 and costs(changed)[2] == split
+    assert X == X2 == 974 and cost < cost2 and costs(changed)[2] == split
     assert costs(list(reversed(cases))) == (X, cost, split)
     print(f"NS11 PASS: {count} ordered angular cases, same quartic {X}, costs {cost} and {cost2}.")
 

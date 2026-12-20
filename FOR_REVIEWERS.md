@@ -20,6 +20,7 @@ The manuscript proves criteria for arbitrary data. The estimate needed to apply 
    - NS7 checks actual Fourier terms, complementary forcing and four pairs of feasible costs and dual lower bounds. Lean checks the skew pairing and a lower bound for two triples sharing one vertex. The full minimization and the continuation argument are in the manuscript.
    - NS8 recomputes the spatial cubic coefficients at every displacement frequency and compares the signed sum with direct advection. NS9 integrates two Taylor series to radius 128 with rational remainder and tail bounds, tests the phase region in Arb and checks primal and dual values on a triangle.
    - NS10 checks a projected stress pairing on the three-mode field, the sign of the adjoint heat term and two removal rules on seven groups. The test mode in the stress calculation is prescribed. The seven groups are an algebraic example. Neither calculation assumes a singular trajectory.
+   - NS11 keeps every measured increment fixed. Adding a vector orthogonal to the test field to one observation leaves its value unchanged. The weighted sum of fourth powers stays 974, and the sum of the individual squared loads also stays fixed. Yet the cost of meeting the observations together increases: the changed load has different inner products with the others. Run `python3 -B explore/verification/verify_parity_return.py` to see both exact costs. The last line reports this finite example; Theorem 20 gives the field estimate.
 
 ## Reproduce the trajectory estimate
 
