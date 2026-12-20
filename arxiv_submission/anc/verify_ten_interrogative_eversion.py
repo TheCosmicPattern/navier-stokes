@@ -11,12 +11,12 @@ Typological & mathematical provenance:
 
 Zero floats, zero third-party dependencies.
 Verifies:
-  1. Exact 3x3 determinant eversion of resonant triads (k1, k2, k3; s1, s2, s3) forced by
+  1. Exact determinant of signed length rows (periodic realizability checked separately) forced by
      the omitted-relation locus O_q (Energy + Helicity conservation):
        Phi'(phi) = lam * det([[1, 1, 1], [s1*k1, s2*k2, s3*k3], [phi(k1), phi(k2), phi(k3)]]).
   2. Homochiral critical annihilation (det_{k} = 0 identically across all homochiral triads)
      and equal-chiral-pump lock (E'_{1/2,+} = E'_{1/2,-} on all 244 signed length rows).
-  3. Exact zero-free-parameter heterochiral cross-scale ratios:
+  3. For like signs in slots one and two and nonzero critical transfer:
        Z' / E'_{1/2} = (k1 + k3)(k2 + k3) / (2 k3) > (k1 + k2 + k3)/2,
        E'_{3/2} / E'_{1/2} = (k3*(k1^2 + k1*k2 + k2^2) + k1*k2*(k1 + k2) + k3^3) / (2 k3) > 0.
   4. Corollary 2G.1 harmonic packing-distance split S_V((-Delta)^{1/4} u) = ||P_- u||_{H^{1/2}}^2
@@ -112,6 +112,15 @@ def main() -> int:
     assert noncollinear & small == {(2, 3, 3)}
     assert (1, 2, 2) not in lattice and (1, 3, 3) not in lattice
     assert (3, 4, 5) in noncollinear
+    # NS2 uses successive signed-length differences in the opposite order
+    # to the row-three cofactors. Compare the actual definitions on every sign.
+    for a, b, c in lengths:
+        for s, t, u in product((-1, 1), repeat=3):
+            weight = a*(t*b-u*c) + b*(u*c-s*a) + c*(s*a-t*b)
+            determinant = _det3(((1, 1, 1), (s*a, t*b, u*c), (a, b, c)))
+            assert determinant == -weight
+            if (a, b, c, s, t, u) == (3, 4, 5, 1, 1, -1):
+                assert (weight, determinant) == (-10, 10)
     print(f"NS6 periodic-cube check: {len(lattice)}/{len(lengths)} length rows realized; "
           f"noncollinear in the structural sample: {sorted(noncollinear & small)}.")
 
