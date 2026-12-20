@@ -3,7 +3,12 @@
 worked_run.py -- <0.1s concrete tour of the Helical Involution & Chiral-Surplus
 architecture for 3D periodic Navier--Stokes.
 """
+
+if not __debug__:
+    raise SystemExit("Refuse optimized Python: all checks must remain active.")
+
 from fractions import Fraction
+from itertools import product
 
 
 def waleffe_crit(k: int, p: int, q: int, sk: int, sp: int, sq: int) -> int:
@@ -19,8 +24,9 @@ def main() -> None:
     print(f"   Homochiral (-,-,-): W_crit = {waleffe_crit(k, p, q, -1, -1, -1)}  (exact zero)")
     print(f"   Heterochiral (+,+,-): W_crit = {waleffe_crit(k, p, q, 1, 1, -1)} = 2*q*(k-p) = {2*q*(k-p)}")
     print(f"   Heterochiral (+,-,+): W_crit = {waleffe_crit(k, p, q, 1, -1, 1)} = 2*p*(q-k) = {2*p*(q-k)}")
-    assert waleffe_crit(k, p, q, 1, 1, 1) == 0
-    assert waleffe_crit(k, p, q, 1, 1, -1) == -10
+    # Group the same expression by the three signs: k(q-p), p(k-q), q(p-k).
+    for sk, sp, sq in product((-1, 1), repeat=3):
+        assert waleffe_crit(k, p, q, sk, sp, sq) == 3*sk - 8*sp + 5*sq
 
     # 2. Exact chiral-surplus conservation lock
     Ap0, Am0 = Fraction(7, 2), Fraction(3, 2)
@@ -32,11 +38,12 @@ def main() -> None:
     ApT_plus_intDp = H0 + AmT + intDm
     assert ApT_plus_intDp - Ap0 == F
     print(f"2. Chiral-surplus conservation: H(0)={H0}, Am(T)+nu*int(D_-)={AmT+intDm}")
-    print(f"   => Ap(T)+nu*int(D_+) = {ApT_plus_intDp} (locked automatically; single-chirality blowup impossible).")
+    print(f"   => Ap(T)+nu*int(D_+) = {ApT_plus_intDp}. The two budgets differ by H(0).")
 
     # 3. Failing twin contrast: unsigned/averaged triad destroys homochiral vanishing
     W_unsigned = k * (p + q) + p * (q + k) + q * (k + p)
-    print(f"3. Failing twin (averaged/unsigned triad): W_unsigned = {W_unsigned} != 0.")
+    assert W_unsigned == 94
+    print(f"3. Replacing the signed differences by sums gives {W_unsigned}, even for equal signs.")
     print("WORKED RUN PASSED.")
 
 
