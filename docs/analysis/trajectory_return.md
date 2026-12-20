@@ -462,6 +462,24 @@ such components occur, and their total duration is at most 2 E₀/(ν R). The hi
 
 This is a differentiated time-domain return: kinetic energy pays for repeated large excursions; a single excursion of unbounded height above its entry threshold is not excluded by the payment. The missing arbitrary-data ingredient is control of the concentrated signed return on those actual high episodes, not on the entire time axis indiscriminately. The bounds (17) and (18) supply a quantitative instrument for examining that concentration without replacing the original flow or clipping the sign.
 
+### Where was the return paid?
+
+Keep the entire occupation relation of the evolving enstrophy on any time interval $[s,t]$. For a Borel set $B\subseteq[0,\infty)$ write
+
+$$\mu(B)=\int_s^t \mathbf1_B(Z)Z\,d\tau,\quad
+  \rho(B)=\int_s^t\mathbf1_B(Z)Y\,d\tau,\quad
+  \sigma(B)=\int_s^t\mathbf1_B(Z)|\Pi|\,d\tau.$$
+
+These are measures of the same original Galerkin trajectory; $\nu\mu([0,\infty))=E(s)-E(t)$. Restrict $Z'+\nu Y\le cZ^3$ to the indicated values. The one-dimensional chain rule for the Lipschitz primitive $F_B(z)=\int_0^z\mathbf1_B(r)\,dr$ gives $\int_s^t\mathbf1_B(Z)Z'=F_B(Z(t))-F_B(Z(s))$ (the derivative of $Z$ vanishes almost everywhere on the preimage of the exceptional levels). Consequently
+
+$$\nu\rho(B)\le c\int_B r^2\,d\mu(r)+\int_{Z(t)}^{Z(s)}\mathbf1_B(r)\,dr.$$
+
+The endpoint integral is signed and must not be dropped from a partial interval without considering its sign. By Cauchy–Schwarz and the preceding flux bound,
+
+$$\sigma(B)^2\le K_\Pi^2\left(\int_B \sqrt r\,d\mu(r)\right)\rho(B).$$
+
+The same measures yield $\int_s^t\mathbf1_B(Z)D\le\sqrt{\mu(B)\rho(B)}$. Thus each set of occupied enstrophy values, even a disconnected one, carries a certified simultaneous energy expenditure, dissipation and transfer relation. For bounded $B$ all these estimates are uniform in cutoff using the kinetic budget; for unbounded $B$ the corresponding moment may be infinite. Disjoint sets add their actual energies and endpoint integrals, rather than each being charged the entire initial budget. The threshold and weighted bounds above are particular readings of this measure inequality. For $B$ spanning the entire attained range, controlling its second moment uniformly is not supplied by the kinetic balance alone. This is an unweighted distribution of the original production, rather than an assertion of a uniform unweighted time integral.
+
 ## 7. What is closed, and what cannot honestly be inferred
 
 - The signed primitive is **uniformly bounded** on all passing finite trajectories, and globally on both explicitly constructed large-data classes; the full multi-reference return also controls arbitrarily many separated full nonlinear packets with critical amplification independent of dilation. The actual finite-space residual, cross interactions, time derivative, and initial tail enter independently of the resolution being certified.
