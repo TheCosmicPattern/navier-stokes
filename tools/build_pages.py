@@ -86,12 +86,12 @@ def _render_svg(dag: dict) -> str:
             fill, stroke, fg = "#dcfce7", "#15803d", "#14532d"
             title = nodes[k].get("name", k)
         boxes.append(
-            f'<g><title>{html.escape(title)}</title>'
+            f'<a href="#{html.escape(k)}" aria-label="{html.escape(title)}"><title>{html.escape(title)}</title>'
             f'<rect x="{x}" y="{y}" width="{box_w}" height="{box_h}" rx="7" '
             f'fill="{fill}" stroke="{stroke}" stroke-width="1.5"/>'
             f'<text x="{x + box_w // 2}" y="{y + 23}" text-anchor="middle" '
             f'font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11.5" '
-            f'font-weight="600" fill="{fg}">{html.escape(k)}</text></g>'
+            f'font-weight="600" fill="{fg}">{html.escape(k)}</text></a>'
         )
 
     return (
@@ -110,17 +110,25 @@ def main() -> int:
     dag = json.loads(DAG_PATH.read_text(encoding="utf-8"))
     pdf_name = Path(dag["paper"]).stem + ".pdf"
     rows = []
-    for k, meta in dag.get("nodes", {}).items():
+    claims = {**dag["nodes"], **dag["open"]}
+    for k, meta in claims.items():
+        is_open = k in dag["open"]
+        statement = f"{meta['statement']} {meta['consequence']}" if is_open else meta["name"]
+        standing = "open" if is_open else meta["standing"]
+        details = ""
+        if meta["deps"]:
+            links = []
+            for dep in meta["deps"]:
+                target = claims[dep]
+                name = target.get("name") or target["statement"]
+                links.append(f'<li><a href="#{html.escape(dep)}">{html.escape(name)}</a></li>')
+            label = "Results used to formulate this question" if is_open else "Prerequisites"
+            details = (f"<details><summary>{label} ({len(links)})</summary>"
+                       f"<ul>{''.join(links)}</ul></details>")
         rows.append(
-            f"<tr><td><code>{html.escape(k)}</code></td>"
-            f"<td>{html.escape(meta['name'])}</td>"
-            f"<td><strong>{html.escape(meta['standing'])}</strong></td></tr>"
-        )
-    for k, meta in dag.get("open", {}).items():
-        rows.append(
-            f"<tr><td><code>{html.escape(k)}</code></td>"
-            f"<td>{html.escape(meta['statement'])} {html.escape(meta['consequence'])}</td>"
-            f"<td><strong>open</strong></td></tr>"
+            f'<tr id="{html.escape(k)}"><th scope="row"><code>{html.escape(k)}</code></th>'
+            f"<td>{html.escape(statement)}{details}</td>"
+            f"<td><strong>{html.escape(standing)}</strong></td></tr>"
         )
 
     page = f"""<!doctype html>
@@ -129,7 +137,8 @@ def main() -> int:
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
 figure{{overflow:auto;margin:0}}
-td{{overflow-wrap:anywhere}}
+td,th{{overflow-wrap:anywhere}}
+tr:target{{outline:2px solid #2563eb}}
 body{{font-family:-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;max-width:960px;margin:2rem auto;padding:0 1.2rem;color:#0f172a;line-height:1.55}}
 table{{border-collapse:collapse;width:100%;margin:1.2rem 0}}
 th,td{{border:1px solid #cbd5e1;padding:0.55rem 0.75rem;text-align:left}}
@@ -141,7 +150,7 @@ a.btn{{display:inline-block;padding:0.5rem 0.9rem;background:#0f172a;color:#fff;
 <p>For unforced periodic flow, the paper bounds dissipation after a time common to every Galerkin cutoff. The open question concerns the earlier evolution from arbitrary smooth initial data.</p>
 <p><a class="btn" href="{html.escape(pdf_name)}">Read the paper (PDF)</a> <a href="OPEN_STATEMENTS.txt">Read the open estimate (plain text with formulas)</a></p>
 <h2>Theorem Dependency Graph</h2>
-<figure><figcaption>Read each line from the prerequisite on the left to the claim on the right. Dashed lines lead to the open estimate. They identify results used in its formulation, without establishing the estimate itself.</figcaption>{_render_svg(dag)}</figure>
+<figure><figcaption>Follow a line from a prerequisite on the left to a claim on the right. Select a label to read its statement and dependencies in the table. Dashed lines show which results help formulate the open estimate.</figcaption>{_render_svg(dag)}</figure>
 <h2>Claim Standing Table</h2>
 <table><thead><tr><th>Label</th><th>Statement</th><th>Standing</th></tr></thead>
 <tbody>{''.join(rows)}</tbody></table>

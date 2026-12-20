@@ -9,7 +9,7 @@ The manuscript proves criteria for arbitrary data. The estimate needed to apply 
 2. **Exact Arithmetic + Arb Ball Enclosure + 3D Galerkin Conservation (`explore/verification/verify_helical_involution.py`):**
    - `NS1`: exact integer Lamb-helical identity + wrong-sign failing twin.
    - `NS2`: exact `(3, 4, 5)` Pythagorean Waleffe symbol (`0` homochiral, `±6, ±10, ±16` heterochiral) + unsigned averaged failing twin (`94 != 0`).
-   - `NS3`: `python-flint` Arb enclosure on the thickened 6-mode frequency cubes (`d = 1/100`), proving paired critical flux strictly `> 6` while energy flux encloses `0`.
+   - `NS3`: Keep the three frequency packets and their magnitudes fixed. The positive-frequency phases `(1,1,i)` give critical flux 8 at the central triad and greater than 6 throughout the tested box. With phases `(i,i,i)` the field is odd and the flux is below −6. Reversing that field gives flux above 6. All-real coefficients give zero. The verifier evaluates the twelve Fourier terms afresh for each choice. In Proposition 5 these signs concern the initial field.
    - `NS4`: live aliasing-free 3D Galerkin RK4 evolution measuring chiral-surplus defect `< 1e-6` on true 3D NS vs. `> 0.1` on an explicit energy-preserving, helicity-breaking averaged failing twin.
 
 3. **Return from the tests to the paper**
@@ -19,7 +19,7 @@ The manuscript proves criteria for arbitrary data. The estimate needed to apply 
    - NS8 recomputes the spatial cubic coefficients at every displacement frequency and compares the signed sum with direct advection. NS9 integrates two Taylor series to radius 128 with rational remainder and tail bounds, tests the phase region in Arb and checks primal and dual values on a triangle.
    - NS10 checks a projected stress pairing on the three-mode field, the sign of the adjoint heat term and two removal rules on seven groups. The test mode in the stress calculation is prescribed. The seven groups are an algebraic example. Neither calculation assumes a singular trajectory.
 
-## New: review the actual trajectory settlement
+## Reproduce the trajectory estimate
 
 Read [the finite certificate](docs/analysis/trajectory_return.md), then run:
 
@@ -30,9 +30,9 @@ python3 -OB explore/verification/verify_high_high_signed_return.py
 
 Check the full residual beyond the reference cutoff, the skew-commutator estimate, the interface Schur enclosure, and the first nonlinear heat return. The explicit three-dimensional interacting family has a strict rational global error margin; the general certificate is complete on the regular branch, not guaranteed on every datum. These are analytic proofs with finite arithmetic replay, not new Lean analytic theorems. A failed certificate is not a blowup finding.
 
-The same verifier now also replays the exact signed commutator on nonzero triad flux, nonzero cross-packet forcing, and all 100 sample packet-count budgets (32,997 total exact checks). In the [full nonlinear return](docs/analysis/trajectory_return.md#full-nonlinear-return-arbitrarily-many-separated-packets-at-amplitude-proportional-to-frequency), isolate each exact Galerkin packet, check the sum of *all* cross interactions, and derive the uniform critical estimate directly. The continuum proof works for arbitrary finite packet counts, not just the enumerated counts; insufficient separation fails only the sufficient test.
+The trajectory verifier evaluates the signed commutator with nonzero triad flux, includes the forcing between packets, and checks the budgets for 1 through 100 packets. In the [full nonlinear return](docs/analysis/trajectory_return.md#full-nonlinear-return-arbitrarily-many-separated-packets-at-amplitude-proportional-to-frequency), isolate each exact Galerkin packet, check the sum of *all* cross interactions, and derive the uniform critical estimate directly. The continuum proof works for arbitrary finite packet counts, not just the enumerated counts; insufficient separation fails only the sufficient test.
 
-## Three new independent proof checks
+## Which flows satisfy the estimate?
 
 - [Arbitrary-amplitude planar scenes](docs/analysis/trajectory_return.md#arbitrary-amplitude-nonlinear-scenes-in-different-planes): test rank-two Fourier embeddings, planar vorticity cancellation, parabolic scaling and all ordered cross-return budgets.
 - [Every datum's regular carrier](docs/analysis/trajectory_return.md#every-datum-has-a-lossless-regular-carrier): check the swap on occupied as well as empty destinations, conjugacy failure already for the heat generator, and the exact cross heat integrals.
@@ -56,7 +56,8 @@ The finite verifier replays the algebra and checks the sufficient margins. The [
 
 10. **Does choosing the larger increment change the estimate?** For Theorem 20 expand the angular square before discarding either increment. Check the coefficients 14 and 4, the fourth-power integral over the original region, the equality at the minimizer and the factors $\alpha,\tau$. Compare complete estimates on the same record. In NS11 change a slot's address while keeping all its values, then check the cross terms of the summed load.
 
-The phase change in Proposition 5 preserves oddness under global sign reversal and reverses flux. Theorem 8 and the parity return now share the product estimate. NS3 checks packet phases, NS6 checks the scalar comparison, and `chiral_product` and `chiral_product_saving` formalize the integer steps.
+For the product estimate in Theorem 8, NS6 checks the scalar comparison. The Lean declarations `chiral_product` and `chiral_product_saving` formalize its integer steps.
+
 ## Open target: arbitrary-data early trajectory
 
 The [canonical open statement](OPEN_STATEMENTS.md#open-target-openns_endpoint) specifies the exact integrated dissipation estimate on every finite horizon and its cutoff uniformity. The [late-time proof, finite residual certificate and weighted estimates](docs/analysis/trajectory_return.md) and the [signed high/high obstruction](docs/analysis/high_high_signed_return.md) retain their actual hypotheses. The finite certificate and weighted bound do not on their own establish the arbitrary-data unweighted estimate.
@@ -70,8 +71,6 @@ The [canonical open statement](OPEN_STATEMENTS.md#open-target-openns_endpoint) s
 - **2026-12-18:** Parity-fixed implies zero helicity, not conversely. The completed chiral budget remains conserved while instantaneous helicity can leave zero; see the exact heat-mode witnesses in [trajectory return](docs/analysis/trajectory_return.md#helicity-zero-is-not-a-parity-predicate). The open target now explicitly concerns arbitrary data rather than suggesting parity is sufficient.
 - **2026-12-18:** The cofactor transfer line requires rank two of the energy/helicity rows. The rank-one case has a two-dimensional admissible algebraic kernel; radial spectral flux still vanishes by energy conservation. The two-reader packing determines the critical symbol in its declared scene, not the nonzero value of a realized triad transfer.
 - **2026-12-15.** The original endpoint conflated parity symmetry, zero initial helicity and unrestricted data. A pair of circular waves has $H(0)=0$ and $H'(0)=-6\nu$. The revised manuscript returns the complementary field explicitly and proves a criterion on all data. Its uniform estimate remains open. The triad argument now treats coincident signed lengths, zero amplitudes and admissible structural questions separately. The gate now compares the entire open remark to the dependency record and reader page.
-
-The phase change in Proposition 5 preserves oddness under global sign reversal and reverses flux. Theorem 8 and the parity return now share the product estimate. NS3 checks packet phases, NS6 checks the scalar comparison, and `chiral_product` and `chiral_product_saving` formalize the integer steps.
 
 ## Outside reports
 

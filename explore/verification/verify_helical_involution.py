@@ -1,23 +1,11 @@
 #!/usr/bin/env python3
-"""
-verify_helical_involution.py -- Standalone exact + Arb + Galerkin verifier for
-the Helical Involution & Chiral-Surplus Closure architecture on 3D periodic
-Navier--Stokes (T^3).
+"""Check the helical identities and examples used in the periodic fluid paper.
 
-Every positive assertion is paired with an explicit failing twin:
-  NS1. Exact Lamb-vector helical factorization (exact integer vector algebra)
-       + failing twin: wrong helicity sign flips cross-term to nonzero error.
-  NS2. Exact Waleffe critical-flux symbol across all 8 sign triples (exact
-       rational arithmetic over Z[sqrt(2)] / exact rational Pythagorean triad
-       (3,0,0), (0,4,0), (-3,-4,0) with |k|=3, |p|=4, |q|=5!).
-       + failing twin: Tao-style sign-averaged triad breaks homochiral vanishing.
-  NS3. Certified Arb ball-arithmetic enclosure of the thickened 6-mode
-       solenoidal frequency cubes (d = 1/100) proving instantaneous flux ratio
-       -Pi(u_K)/D(u_K) >= c * sqrt(K) (refuting static energy-sphere bounds).
-  NS4. Live 3D Galerkin trajectory conservation check:
-         A_+(T) + nu * int_0^T D_+ = H(0) + A_-(T) + nu * int_0^T D_-
-       + failing twin: helicity-breaking averaged perturbation violates
-         chiral-surplus conservation by O(1) while preserving L^2 energy.
+NS1 and NS2 evaluate the Lamb-vector and triad identities on integer inputs.
+NS3 encloses the critical flux for thickened frequency packets with Arb.
+NS4 compares energy and helicity budgets on two numerical trajectories.
+NS5 checks the exponent identities on selected triads and a complementary
+projection term on integer matrices. The paper gives the general proofs.
 """
 from __future__ import annotations
 
@@ -107,13 +95,8 @@ def check_ns3_thickened_cubes_arb():
     """NS3: Rigorous Arb interval certification of thickened 6-mode cubes (d=1/100)."""
     from flint import arb
 
-    # Base centers p=(3,0,0), q=(0,4,0), r=(3,4,0), polarizations e2, e3, i*e3.
-    # For a in p + [-d,d]^3, b in q + [-d,d]^3, c = a + b in r + [-2d,2d]^3,
-    # compute exact interval enclosure of the paired critical flux coefficient
-    #   F(a,b) = 2 * ( |c| * ((P_a e2).b) * ((P_b e3).(P_c e3))
-    #                - |b| * ((P_a e2).c) * ((P_c e3).(P_b e3))
-    #                + cross-terms from P_a e2, P_b e3, P_c e3 )
-    # Using exact Leray projector P_k v = v - (k.v / |k|^2) k on interval boxes!
+    # The two positive-frequency boxes determine the third frequency c = a+b.
+    # The proof counts only pairs whose sum also lies in the third packet.
     d = arb(1) / arb(100)
     box = arb(0).union(d).union(-d)  # [-d, d]
     a = [arb(3) + box, box, box]
@@ -129,53 +112,55 @@ def check_ns3_thickened_cubes_arb():
         return u[0] * v[0] + u[1] * v[1] + u[2] * v[2]
 
     def norm3(u):
-        return (u[0] * u[0] + u[1] * u[1] + u[2] * u[2]).sqrt()
+        return arb(dot3(u, u)).sqrt()
 
     e2 = [arb(0), arb(1), arb(0)]
     e3 = [arb(0), arb(0), arb(1)]
     ua = proj(a, e2)
     ub = proj(b, e3)
-    uc = proj(c, e3)  # multiplies i*e3; factor i cancels cleanly in real pairing
+    uc = proj(c, e3)
 
-    # At c = a+b: advective sum is i[(ua.b)ub + (ub.a)ua] -> dot with -i |c| uc gives |c|[(ua.b)(ub.uc) + (ub.a)(ua.uc)]
-    # At b = c-a: advective sum at b from (a, -c) and (-c, a) gives -|b|[(ua.c)(uc.ub) - (uc.a)(ua.ub)]
-    # Wait: compute exact symmetrized real pairing 2 Re <Lambda u, (u.grad)u> on {±a, ±b, ±c}:
-    # u_a = ua, u_b = ub, u_c = i uc; u_{-a} = ua, u_{-b} = ub, u_{-c} = -i uc.
-    # For each ordered pair (x, y) with x+y+z = 0: term is |z| * i (u_x . y) (u_y . u_z).
-    # Contribution at +c (z = -c, u_z = -i uc):
-    #   (a, b): |c| * i (ua . b) (ub . (-i uc)) = +|c| (ua . b) (ub . uc)
-    #   (b, a): |c| * i (ub . a) (ua . (-i uc)) = +|c| (ub . a) (ua . uc)
-    # Contribution at +b (z = -b, u_z = ub):
-    #   (-a, c): |b| * i (ua . c) (i uc . ub) = -|b| (ua . c) (uc . ub)
-    #   (c, -a): |b| * i (i uc . (-a)) (ua . ub) = +|b| (uc . a) (ua . ub)
-    # Contribution at +a (z = -a, u_z = ua):
-    #   (-b, c): |a| * i (ub . c) (i uc . ua) = -|a| (ub . c) (uc . ua)
-    #   (c, -b): |a| * i (i uc . (-b)) (ub . ua) = +|a| (uc . b) (ub . ua)
-    # Multiply by 2 for conjugate triples (-a, -b, +c) etc.:
-    t_c = norm3(c) * (dot3(ua, b) * dot3(ub, uc) + dot3(ub, a) * dot3(ua, uc))
-    t_b = norm3(b) * (-dot3(ua, c) * dot3(uc, ub) + dot3(uc, a) * dot3(ua, ub))
-    t_a = norm3(a) * (-dot3(ub, c) * dot3(uc, ua) + dot3(uc, b) * dot3(ub, ua))
-    flux_box = arb(2) * (t_c + t_b + t_a)
-    # Verify exact center value is 8 and entire d=1/100 box is strictly > 6 > 4!
-    assert flux_box > arb(6), f"NS3 box bound failed: {flux_box}"
-    # Check exact energy conservation on the same box: sum of weights with |k|=1 is 0!
-    e_c = dot3(ua, b) * dot3(ub, uc) + dot3(ub, a) * dot3(ua, uc)
-    e_b = -dot3(ua, c) * dot3(uc, ub) + dot3(uc, a) * dot3(ua, ub)
-    e_a = -dot3(ub, c) * dot3(uc, ua) + dot3(uc, b) * dot3(ub, ua)
-    # Since ua.a = ub.b = uc.c = 0 and c = a+b: ua.c = ua.b, ub.c = ub.a, uc.a + uc.b = 0 -> e_c+e_b+e_a = 0!
-    energy_box = arb(2) * (e_c + e_b + e_a)
-    assert energy_box.contains(0), f"NS3 energy cancellation failed: {energy_box}"
-    # Failing twin: negating u_c flips flux sign to strictly < -6!
-    # At (a,b,-c) use positive packet phase multipliers (i,i,1).
-    from itertools import permutations
-    for sign in (1,-1):
-        phases = (sign*1j,sign*1j,1)
-        assert all((old*new).real == 0 for old,new in zip((1,1,sign*1j), phases))
-        for x,y,z in permutations(phases):
-            assert x*y*z == -1
-    neg_flux = -flux_box
-    assert neg_flux < arb(-6)
-    return f"NS3 PASS: Arb thickened-cube enclosure (d=1/100): Pi_pair in {flux_box} (> 6), flipped twin in {neg_flux}"
+    def paired_flux(wavevectors, polarizations, phases):
+        """Sum the six ordered advection terms and their conjugate partners."""
+        from itertools import permutations
+
+        energy = arb(0)
+        critical = arb(0)
+        # The zero-sum triple is (a,b,-c). A negative Fourier coefficient
+        # is the conjugate of its positive-frequency coefficient.
+        for direction in (1, -1):
+            modes = []
+            for k, pol, phase, sign in zip(wavevectors, polarizations, phases, (1, 1, -1)):
+                orientation = direction * sign
+                modes.append(([orientation * v for v in k], pol,
+                              phase if orientation == 1 else phase.conjugate()))
+            for advector, differentiated, tested in permutations(modes):
+                _, ux, px = advector
+                ky, uy, py = differentiated
+                kz, uz, pz = tested
+                # All test phases are exact fourth roots of unity.
+                coefficient = (1j * px * py * pz).real
+                term = coefficient * dot3(ux, ky) * dot3(uy, uz)
+                energy += term
+                critical += norm3(kz) * term
+        return energy, critical
+
+    center = ((3, 0, 0), (0, 4, 0), (3, 4, 0))
+    center_vectors = (e2, e3, e3)
+    boxes, vectors = (a, b, c), (ua, ub, uc)
+    center_energy, center_flux = paired_flux(center, center_vectors, (1, 1, 1j))
+    assert center_energy == 0 and center_flux == 8
+
+    energy, flux = paired_flux(boxes, vectors, (1, 1, 1j))
+    odd_energy, odd_flux = paired_flux(boxes, vectors, (1j, 1j, 1j))
+    _, reversed_flux = paired_flux(boxes, vectors, (-1j, -1j, -1j))
+    _, real_flux = paired_flux(boxes, vectors, (1, 1, 1))
+    assert flux > 6 and odd_flux < -6 and reversed_flux > 6
+    assert real_flux == 0
+    # Exact energy cancellation uses k·u_k = 0. Independent interval
+    # operations may widen a zero, so only containment is asserted here.
+    assert energy.contains(0) and odd_energy.contains(0)
+    return f"NS3 PASS: center flux 8; packet bounds {flux}, {odd_flux}, {reversed_flux}; real phases give zero"
 
 
 def check_ns4_galerkin_chiral_surplus_vs_tao_twin():
@@ -228,29 +213,12 @@ def check_ns4_galerkin_chiral_surplus_vs_tao_twin():
         return leray(nl) - nu * K2[..., None] * u_hat
 
     def rhs_helicity_breaking_twin(u_hat, nu):
-        """Failing twin: energy-conserving skew-symmetric rotation between chiral sectors
-        (preserves E = 1/2 ||u||_2^2 identically, like Tao's averaged operator,
-        but breaks <omega, B(u,u)> = 0 and destroys chiral-surplus conservation!)."""
+        """Add a cubic perturbation whose energy pairing vanishes."""
         base = rhs_true(u_hat, nu)
         up, um = chiral_split(u_hat)
-        # Skew-symmetric L^2-energy-preserving mixing between u_+ and u_-:
-        # <u, alpha (up - um)> is NOT zero, so instead rotate (u_+(k), u_-(k)) -> (-u_-(k), +u_+(k))
-        # wait: <u_+ + u_-, -u_- + u_+> = ||u_+||^2 - ||u_-||^2 != 0!
-        # Truly energy-conserving skew mixing uses a real antisymmetric rotation of amplitudes
-        # on the two fixed helical basis vectors per k:
-        # Use V_twin(u) = (u_+ -> +a_m h_+, u_- -> -a_p h_-) where h_+ and h_- have equal norm!
-        # Even simpler: multiply u_+ by +i*gamma and u_- by -i*gamma? No, that preserves |u_+|^2 and |u_-|^2!
-        # To transfer energy from u_+ to u_- while conserving |u_+|^2 + |u_-|^2 = |u|^2,
-        # map (u_+(k), u_-(k)) -> ( -eps * ||u||_2 * conj(u_-(-k))? )
-        # Exact real skew operator on R^3 Fourier space: cross with a fixed unit vector e_z AFTER Leray,
-        # i.e. F(u) = P(u x e_z): <u, u x e_z> = 0 IDENTICALLY (conserves L^2 energy!),
-        # and let's check if <omega, P(u x e_z)> != 0!
-        # Actually P(u x e_z) is Coriolis (still conserves helicity? Check: <curl u, u x e_z> = 0!).
-        # Instead use NONLINEAR energy-conserving skew operator:
-        #   F(u) = ||u||_2 * ( ||u_-||_2 * (up / ||up||_2) - ||u_+||_2 * (um / ||um||_2) ) ... wait,
-        # simpler: F(u) = alpha * ( ||um||^2 * up - ||up||^2 * um )!
-        # Check L^2 energy: <u, F(u)> = alpha * (||um||^2 ||up||^2 - ||up||^2 ||um||^2) = 0 IDENTICALLY!
-        # Check helicity: <Lambda(up - um), F(u)> = alpha * (||um||^2 <Lambda up, up> + ||up||^2 <Lambda um, um>) > 0!!
+        # Orthogonality makes the two energy contributions equal and
+        # opposite. In the helicity pairing the minus sector changes sign,
+        # so both contributions are positive when both sectors are occupied.
         nup2 = float(np.sum(np.abs(up)**2))
         num2 = float(np.sum(np.abs(um)**2))
         skew = 2.0 * (num2 * up - nup2 * um)
