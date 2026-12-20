@@ -292,6 +292,16 @@ For $n$ known frequencies, arbitrary $n$ distinct nonnegative time readings of e
 
 This is a whole-data inverse result for arbitrary-amplitude shear solutions, not a perturbative or single-frequency approximation. A spectrum with balanced nonzero chiral energies can be absent from *every* signed $H$ reading and still be measured by $E$. Equally spaced samples and derivatives at an initial time are not required. Exact uniqueness does not furnish uniform robustness for late or indistinguishably close sample values. General nonlinear Navier–Stokes joins Fourier modes and need not obey these finite exponential laws; the result does not remove the arbitrary-data early-time obligation. Compare the [irregular mixture separation](https://github.com/TheCosmicPattern/axioms/blob/main/axioms/residual_closure.md#which-finite-mixtures-can-irregular-observations-discern).
 
+### Let the energy readings discern how many shells are occupied
+
+The same shear permits countably many shells with summable nonnegative energies. Write $E(t)=\sum_j e_j e^{-\lambda_j t}$, where $\lambda_j=2\nu m_j^2$ and only genuinely occupied shells have $e_j>0$. At any $n$ distinct nonnegative times $t_i$, form the simultaneous readings $G_{ij}=E(t_i+t_j)$. Then
+
+$$G=\sum_j e_j v_jv_j^*,\qquad (v_j)_i=e^{-\lambda_j t_i},\qquad \operatorname{rank} G=\min(n,\#\{j:e_j>0\}).$$
+
+The sums converge since $e_j$ are summable. For any vector $a$, $a^*Ga=\sum_j e_j|v_j^*a|^2$ vanishes precisely when it is orthogonal to every occupied vector. Any $k\le n$ vectors at distinct frequencies are independent by the preceding Rolle argument restricted to $k$ observation times. Thus rank less than $n$ determines the **entire** finite support size, without assuming a support bound in advance; full rank certifies at least $n$ occupied shells, including the possibility of infinitely many.
+
+If the observed rank is $m<n$, the set of sum times contains at least $2n-1$ distinct elements: order the times and take $t_1+t_i$ for all $i$, then $t_n+t_i$ for $i\ge2$. This supplies the $2m$ exact energy observations required by the preceding support uniqueness argument. The $n$ original helicity observations then determine all signed shell coefficients. Balanced helicity alone may vanish identically even when every shell is occupied. Rank here is an exact reading of a positive Gram scene, not a numerically stable rank certificate or a substitute for the nonlinear equation; compare [partially read Gram contacts](https://github.com/TheCosmicPattern/yang-mills/blob/main/SCENE.md#when-the-omitted-contacts-are-unread-rather-than-zero).
+
 ## 5. Multiplicity of scenes: return without a small-amplitude assumption
 
 The same relations (5)–(9) lead to three distinct closures. In the first, each participating scene is allowed arbitrary amplitude and its own nonlinear dynamics. In the second, *every* smooth datum has a lossless regular carrier. In the third, nothing about the original datum is changed: the evolving enstrophy determines the weight under which the signed return has finite total variation. The three statements have different domains; their distinction is part of the result.

@@ -4,6 +4,8 @@
 
 Keep every nonlinear interaction, not merely the individual wave packets. Arbitrary-amplitude profiles in different planes admit a global critical bound; every smooth datum has a reversible, norm-preserving regular carrier; even the original arbitrary-data flow admits an all-time weighted chiral budget. Universal unweighted regularity of the original unforced periodic flow remains unproved here.
 
+On an exact unforced shear, [energy readings determine the occupied-shell count](docs/analysis/trajectory_return.md#let-the-energy-readings-discern-how-many-shells-are-occupied) whenever their sum-time Gram rank is deficient, even without an assumed finite support bound. Energy and helicity together then recover the occupied frequencies and chiral energies.
+
 [Full nonlinear trajectory theorem](docs/analysis/trajectory_return.md) · [Work a small example](examples/worked_run.py) · [Review and verification](FOR_REVIEWERS.md) · [Open statements](OPEN_STATEMENTS.md)
 
 Verify: `./verify_all.sh` (Lean 4 algebra, exact arithmetic and Galerkin checks, manifest, PDF and theorem ledger).
