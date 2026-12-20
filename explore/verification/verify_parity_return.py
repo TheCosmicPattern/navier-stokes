@@ -80,15 +80,15 @@ def check_parity():
         else:
             raise AssertionError("Accepted coefficients that cannot describe a real field")
     assert transfers(real_field(base))[0] == -8
-    charges = set()
+    charges = {}
     for a, b in product(range(4), repeat=2):
         u = real_field({k: tuple(c*(1j)**((a*k[0]+b*k[1]) % 4) for c in f)
                         for k, f in base.items()})
         value, records = transfers(u)
         assert value == -8
-        charges.add(sum(magnitude(k)**3*sum(int(c.imag)**2 for c in u[k]) for k in u))
+        charges[a, b] = sum(magnitude(k)**3*sum(int(c.imag)**2 for c in u[k]) for k in u)
         assert all(any(tags) for _, tags, t in records if t < 0)
-    assert charges == {2*125, 2*27}
+    assert set(charges.values()) == {2*125, 2*27}
     # Removing the even inputs deletes growth although the odd field is unchanged.
     v = {k: tuple(1j*c.imag for c in f) for k, f in real_field(base).items()}
     assert transfers(v)[0] == 0
@@ -97,6 +97,7 @@ def check_parity():
     f, g = (1, 0, 0), (0, 1, 0)
     adv = tuple(dot(f, q)*y + dot(g, p)*x for x, y in zip(f, g))
     assert (2*adv[0] - adv[1])*Q(1, 4) == Q(3, 4)
+    return charges
 
 
 def shifted_cubic(u, shifts):
@@ -142,6 +143,7 @@ def cubic_return(u):
 
 def check_increments():
     base = {(3, 0, 0): (0, 1, 0), (0, 4, 0): (0, 0, 1), (3, 4, 0): (0, 0, -1j)}
+    verified = set()
     for scale, phase, sign in product((1,2,5), (1,1j,-1,-1j), (-1,1)):
         u = real_field({tuple(scale*i for i in k):
                         tuple(sign*c*phase**(k[0]+k[1]) for c in row)
@@ -150,7 +152,9 @@ def check_increments():
         D = sum(magnitude(k)**3 for k in u)
         assert D == 432*scale**3
         assert cubic_return(u)-Q(D,54*scale) == (sign-1)*8*scale**2
-    print("NS8 PASS: full cubic shift coefficients, 24 signed triads, viscous thresholds.")
+        verified.add((scale, phase, sign))
+    assert verified == set(product((1, 2, 5), (1, 1j, -1, -1j), (-1, 1)))
+    print(f"NS8 PASS: full cubic shift coefficients, {len(verified)} signed triads, viscous thresholds.")
 
 
 def check_dual(cost, edges, growth, budget, weights, loads):
@@ -191,6 +195,7 @@ def check_covers():
     else:
         raise AssertionError("Accepted a certificate with an omitted mode")
     assert check_dual([1]*3, [(0, 1, 2)], [1], 1, [0]*3, [0]) == 0
+    return paid
 
 
 def transfer_records(edges, demand, rates):
@@ -252,16 +257,20 @@ def check_record_cuts():
     # stalls at 1/9. Fractional assignments already pay all at 2/27.
     assert all(sum(j in e for e in edges)==2 for j in u)
     assert cut_remainder(edges,demand,rates,Q(1,100))-Q(432,108) == Q(73,25)
+    budgets = {}
     for b, remaining in [(0,8), (Q(1,27),4), (Q(2,27),0), (Q(1,9),0)]:
-        assert cut_remainder(edges,demand,rates,b) == remaining
+        budgets[b] = cut_remainder(edges,demand,rates,b)
+        assert budgets[b] == remaining
         Z = sum(magnitude(k)**2 for k in u)
         assert 4*(8-remaining)**2 <= 3*b*Z**2*len(u)
     # Actual unequal signed magnitudes matter even at fixed total demand.
     graph = [(0,1,2), (0,1,2), (0,3,4), (1,3,4)]
     ds = [2,2,1,1]
+    comparisons = set()
     for prices in product((1,3),repeat=4):
         for cap in (0,1,2):
             assert cut_remainder(graph,ds,prices,cap) == direct_remainder(graph,ds,prices,cap)
+            comparisons.add((prices, cap))
     assert cut_remainder(graph,ds,[3,3,1,1],1)==3
     assert cut_remainder(graph,ds,[1,1,3,3],1)==1
     for evaluate in (cut_remainder, direct_remainder):
@@ -272,6 +281,7 @@ def check_record_cuts():
             assert "requires a demand and a rate" in str(exc)
         else:
             raise AssertionError("Accepted a transfer with an omitted rate")
+    return budgets, comparisons
 
 
 def check_kernels_and_pairs():
@@ -281,6 +291,7 @@ def check_kernels_and_pairs():
     # Integrate the power series exactly to r=128. The next term bounds
     # the alternating remainder (ratio < 5*128^2/(960*961) thereafter).
     # Beyond 128 the nonnegative kernel is bounded by 16.
+    radial_orders = set()
     for s, target in [(2, 4*arb(2).log()), (3, 2*arb.pi()/3)]:
         def term(k):
             return Q((-1)**k*(2*4**k-8)*128**(2*k-s), factorial(2*k)*(2*k-s))
@@ -290,9 +301,11 @@ def check_kernels_and_pairs():
         lo, hi = value-error, value+error+tail
         assert arb(lo.numerator)/lo.denominator < target < arb(hi.numerator)/hi.denominator
         assert hi-lo < Q(1,1000)
+        radial_orders.add(s)
 
     # A triangle gradient has zero sum. Subtract the mean of the directed
     # loads to compute the adjoint in the gradient norm.
+    directed_costs = {}
     for direction, load, cost in [(1, 3, 6), (-1, 1, 2)]:
         gradient = (1, direction, -1-direction)
         force = (load, direction*load, 0)
@@ -300,6 +313,7 @@ def check_kernels_and_pairs():
         assert projected == gradient
         assert dot(gradient,gradient) == 4*load-dot(projected,projected) == cost
         assert sum(x*x*Q(2,3) for x in force) != dot(projected,projected)
+        directed_costs[direction] = cost
 
     # Full rectangle in the two phases, sampled at h=(0,pi/8,pi/8).
     pi = arb.pi()
@@ -319,6 +333,7 @@ def check_kernels_and_pairs():
     c = 4*arb(2).log()/(3*pi)
     assert 4-10*c > 1
     assert 25/(1024*pi*pi) > arb(24)/10000
+    assert radial_orders == {2, 3} and directed_costs == {1: 6, -1: 2}
     print("NS9 PASS: two radial enclosures, two directed dual costs, spatial phase box.")
 
 
@@ -349,6 +364,7 @@ def check_histories():
     def pair(A, B):
         return sum(dot(tests[i],tests[j]) for i in A for j in B)
     all_rows = set(range(len(tests)))
+    remaining = {}
     for signed in (False,True):
         S, layers = all_rows.copy(), []
         while S:
@@ -372,6 +388,8 @@ def check_histories():
         removed = all_rows-S
         assert len(removed)**2 <= 4*dot(u,u)*pair(removed,removed)
         assert pair(all_rows,all_rows) <= 6*len(removed)+pair(S,S)
+        remaining[signed] = S
+    assert remaining == {False: {5, 6}, True: set()}
     print("NS10 PASS: projected stress sign, heat cancellation, three removal rounds under both rules.")
 
 
@@ -445,6 +463,7 @@ def check_whole():
 
 def check_shears():
     # A wave of squared amplitude b at frequency j contributes j*b/2 to A.
+    orders = set()
     for n in range(1, 17):
         for h in (Q(-3, 2), Q(0), Q(5, 3)):
             m = n+1
@@ -475,16 +494,23 @@ def check_shears():
                 if i != j:
                     poly = [x-i*i*y for x,y in zip([0]+poly,poly+[0])]
             assert dot(poly, readings) == data[j]
+        orders.add(n)
     # Initial H=0 yet its derivative equals -6 nu.
     assert (2*1-1*2)/2 == 0 and 2**3-2*1**3 == 6
+    return orders
 
 
 if __name__ == "__main__":
-    check_parity()
-    check_covers()
-    check_shears()
-    check_record_cuts()
-    print("NS7 PASS: 16 centers, feedback, complete mode and transfer records, 16 shear orders, 4 triad budgets, 48 cut comparisons.")
+    centers = check_parity()
+    shared_cost = check_covers()
+    orders = check_shears()
+    budgets, comparisons = check_record_cuts()
+    assert set(centers) == set(product(range(4), repeat=2))
+    assert shared_cost == Q(1, 2) and orders == set(range(1, 17))
+    assert budgets == {0: 8, Q(1, 27): 4, Q(2, 27): 0, Q(1, 9): 0}
+    assert comparisons == set(product(product((1, 3), repeat=4), range(3)))
+    print(f"NS7 PASS: {len(centers)} centers, shared-mode cost {shared_cost}, "
+          f"{len(orders)} shear orders, {len(budgets)} triad budgets, {len(comparisons)} cut comparisons.")
     check_increments()
     check_kernels_and_pairs()
     check_histories()
