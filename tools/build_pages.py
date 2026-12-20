@@ -110,25 +110,41 @@ def _render_svg(dag: dict) -> str:
     )
 
 
-def check_drawn_prerequisites(svg_text: str, dag: dict) -> None:
-    """Read each rendered line from the right edge of one linked box to the left of another."""
-    svg = ElementTree.fromstring(svg_text)
-    ns = {"s": "http://www.w3.org/2000/svg"}
-    starts, ends = {}, {}
-    for link in svg.findall("s:a", ns):
-        rect = link.find("s:rect", ns)
-        x, y, width, height = (float(rect.attrib[key]) for key in ("x", "y", "width", "height"))
-        claim = link.attrib["href"].removeprefix("#")
-        starts[x + width, y + height / 2] = claim
-        ends[x, y + height / 2] = claim
-    drawn = Counter()
-    for line in svg.findall("s:line", ns):
-        x1, y1, x2, y2 = (float(line.attrib[key]) for key in ("x1", "y1", "x2", "y2"))
-        edge = starts.get((x1, y1)), ends.get((x2, y2)), bool(line.get("stroke-dasharray"))
-        drawn[edge] += 1
+def check_drawn_prerequisites(diagram: str, dag: dict) -> None:
+    """Compare the linked boxes and the lines actually touching them with the paper's graph."""
+    svg = ElementTree.fromstring(diagram)
     claims = {**dag["nodes"], **dag["open"]}
-    expected = Counter((dep, claim, claim in dag["open"])
-                       for claim, meta in claims.items() for dep in meta["deps"])
+    boxes = {}
+    for link in svg.findall("{*}a"):
+        label = link.findtext("{*}text")
+        if label not in claims or label in boxes or link.get("href") != f"#{label}":
+            raise ValueError(f"Incorrect or repeated diagram label: {label}")
+        title = claims[label].get("name") or claims[label]["statement"]
+        if link.get("aria-label") != title or link.findtext("{*}title") != title:
+            raise ValueError(f"Diagram title does not identify {label}")
+        rect = link.find("{*}rect")
+        if rect is None:
+            raise ValueError(f"Missing box for {label}")
+        x, y, w, h = (float(rect.attrib[k]) for k in ("x", "y", "width", "height"))
+        boxes[label] = (x, x + w, y, y + h)
+    if boxes.keys() != claims.keys():
+        raise ValueError(f"Missing diagram labels: {sorted(claims.keys() - boxes.keys())}")
+
+    def at_edge(x, y, side):
+        matches = [label for label, box in boxes.items() if x == box[side] and box[2] <= y <= box[3]]
+        if len(matches) != 1:
+            raise ValueError(f"Line at ({x}, {y}) touches {len(matches)} claim boxes")
+        return matches[0]
+
+    drawn = Counter()
+    for line in svg.findall("{*}line"):
+        x1, y1, x2, y2 = (float(line.attrib[k]) for k in ("x1", "y1", "x2", "y2"))
+        style = line.get("stroke-dasharray", "none")
+        if style not in ("none", "4,3"):
+            raise ValueError(f"Unrecognized diagram line style: {style}")
+        drawn[at_edge(x1, y1, 1), at_edge(x2, y2, 0), style != "none"] += 1
+    expected = Counter((dep, label, label in dag["open"])
+                       for label, claim in claims.items() for dep in claim["deps"])
     if drawn != expected:
         raise ValueError(f"Diagram prerequisites differ: missing {list((expected - drawn).elements())}, "
                          f"unexpected {list((drawn - expected).elements())}")
