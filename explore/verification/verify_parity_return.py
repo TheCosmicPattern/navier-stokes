@@ -25,7 +25,15 @@ def magnitude(k):
 
 
 def real_field(u):
-    return {**u, **{negative(k): tuple(c.conjugate() for c in f) for k, f in u.items()}}
+    """Complete the Fourier coefficients of a real field at opposite frequencies."""
+    field = dict(u)
+    for k, coefficient in u.items():
+        opposite = negative(k)
+        expected = tuple(c.conjugate() for c in coefficient)
+        if opposite in u and tuple(u[opposite]) != expected:
+            raise ValueError(f"Fourier coefficients at {k} and {opposite} must be conjugates")
+        field[opposite] = expected
+    return field
 
 
 def transfers(u):
@@ -60,6 +68,17 @@ def transfers(u):
 def check_parity():
     # Integer coefficients and quarter-period translations keep every operation exact.
     base = {(3, 0, 0): (0, 1, 0), (0, 4, 0): (0, 0, 1), (3, 4, 0): (0, 0, -1j)}
+    full = real_field(base)
+    assert full[(-3, -4, 0)] == (0, 0, 1j) and real_field(full) == full
+    zero = (0, 0, 0)
+    assert real_field({zero: (1, 2, 3)}) == {zero: (1, 2, 3)}
+    for invalid in ({**full, (-3, -4, 0): (0, 0, -1j)}, {zero: (0, 0, 1j)}):
+        try:
+            real_field(invalid)
+        except ValueError as exc:
+            assert "must be conjugates" in str(exc)
+        else:
+            raise AssertionError("Accepted coefficients that cannot describe a real field")
     assert transfers(real_field(base))[0] == -8
     charges = set()
     for a, b in product(range(4), repeat=2):
