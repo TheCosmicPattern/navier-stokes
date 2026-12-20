@@ -93,6 +93,28 @@ def main() -> int:
 
     assert len(triads) == 244
 
+    # Which of these length rows can occur on the periodic cube? Every
+    # component of a vector of length k lies between -k and k inclusive.
+    shells = {k: [v for v in product(range(-k, k+1), repeat=3)
+                  if sum(x*x for x in v) == k*k] for k in range(1, 7)}
+    lengths = {row[:3] for row in triads}
+    lattice = set()
+    noncollinear = set()
+    for a, b, c in lengths:
+        for p, q in product(shells[a], shells[b]):
+            dot = sum(x*y for x, y in zip(p, q))
+            if a*a + b*b + 2*dot == c*c:
+                lattice.add((a, b, c))
+                if dot*dot < (a*b)**2:
+                    noncollinear.add((a, b, c))
+    small = {r for r in lengths if r[0] <= 2 and r[1] <= 3 and r[2] <= 4}
+    assert (len(lengths), len(lattice), len(small), len(lattice & small)) == (61, 26, 16, 8)
+    assert noncollinear & small == {(2, 3, 3)}
+    assert (1, 2, 2) not in lattice and (1, 3, 3) not in lattice
+    assert (3, 4, 5) in noncollinear
+    print(f"NS6 periodic-cube check: {len(lattice)}/{len(lengths)} length rows realized; "
+          f"noncollinear in the structural sample: {sorted(noncollinear & small)}.")
+
     labels: List[Tuple[int, int, int, int, int, int]] = []
     reads: Dict[str, List[Any]] = {q: [] for q in INTERROGATIVES_10}
 
