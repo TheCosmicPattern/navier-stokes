@@ -425,7 +425,16 @@ def reflection_phase_readings():
         bound = A-A*F(A, 8*B) if A <= 4*B else 2*B
         check(A*(1-x)+2*B*x*x >= bound ==
               A*(1-x0)+2*B*x0*x0, "attained two-frequency phase cost")
-    check(1-F(1,64)==F(63,64), "incompatible same-energy shear witness")
+    # For a real or purely imaginary shear coefficient z, the cross term
+    # in |z - exp(-2ik·a) conj(z)|² depends only on cos(2k·a).
+    fields = (((1, 0), (0, 1)), ((1, 0), (1, 0)))
+    check([n2(z) for z in fields[0]] == [n2(z) for z in fields[1]],
+          "same energy on each occupied shell")
+    for field, minimizing_x, minimum in zip(fields, (F(1, 32), F(1)), (F(63, 64), F(0))):
+        cosines = (minimizing_x, 2 * minimizing_x**2 - 1)
+        cost = sum(m**3 * (n2(z) - mul(z, z)[0] * cosine)
+                   for m, (z, cosine) in enumerate(zip(field, cosines), 1))
+        check(cost == minimum, "attained reflection cost from the stated shear coefficients")
 
 
 def main():
