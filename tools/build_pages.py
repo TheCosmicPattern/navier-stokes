@@ -138,13 +138,14 @@ code{{background:#f1f5f9;padding:0.12rem 0.32rem;border-radius:4px}}
 a.btn{{display:inline-block;padding:0.5rem 0.9rem;background:#0f172a;color:#fff;text-decoration:none;border-radius:6px;margin-right:0.6rem}}
 </style></head><body>
 <h1>{html.escape(dag['problem'])}</h1>
-<p><a class="btn" href="{html.escape(pdf_name)}">Compiled Manuscript PDF</a> <a href="OPEN_STATEMENTS.txt">Exact open question (TeX source)</a></p>
+<p>For unforced periodic flow, the paper bounds dissipation after a time common to every Galerkin cutoff. The open question concerns the earlier evolution from arbitrary smooth initial data.</p>
+<p><a class="btn" href="{html.escape(pdf_name)}">Read the paper (PDF)</a> <a href="OPEN_STATEMENTS.txt">Read the open estimate (plain text with formulas)</a></p>
 <h2>Theorem Dependency Graph</h2>
-<figure>{_render_svg(dag)}</figure>
+<figure><figcaption>Read each line from the prerequisite on the left to the claim on the right. Dashed lines lead to the open estimate. They identify results used in its formulation, without establishing the estimate itself.</figcaption>{_render_svg(dag)}</figure>
 <h2>Claim Standing Table</h2>
 <table><thead><tr><th>Label</th><th>Statement</th><th>Standing</th></tr></thead>
 <tbody>{''.join(rows)}</tbody></table>
-<p>Reproduce everything locally in one command: <code>./verify_all.sh</code></p>
+<p>From a checkout, run <code>python3 -B examples/worked_run.py</code> to see two velocity fields with the same dissipation and different initial rates of change of critical energy. Run <code>./verify_all.sh</code> for the finite checks, Lean build and publication checks. The cutoff-uniform early-time estimate remains open.</p>
 </body></html>
 """
     out = Path(args.outdir)
