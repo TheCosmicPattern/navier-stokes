@@ -9,6 +9,8 @@ if not __debug__:
 
 
 def dot(a, b):
+    if len(a) != len(b):
+        raise ValueError("Dot product requires matching coordinate counts")
     return sum(x*y for x, y in zip(a, b))
 
 
@@ -133,6 +135,10 @@ def check_increments():
 
 
 def check_dual(cost, edges, growth, budget, weights, loads):
+    if len(weights) != len(cost) or len(edges) != len(loads) or len(edges) != len(growth):
+        raise ValueError("Certificate requires one weight per mode and one load and growth per occurrence")
+    if any(j < 0 or j >= len(cost) for edge in edges for j in edge):
+        raise ValueError("Certificate references an unknown mode")
     assert all(0 <= x <= 1 for x in weights) and all(0 <= y <= g for y, g in zip(loads, growth))
     deficit = sum(g*max(0, 1-sum(weights[j] for j in e)) for e, g in zip(edges, growth))
     assert deficit <= budget
@@ -155,18 +161,35 @@ def check_covers():
                       [Q(1, 2)] + [Q(1, 4)]*4, [1, 1])
     assert paid == Q(1, 2) < Q(4, 6)
     assert check_dual([1, 1], [(0, 0, 1)], [1], 0, [Q(2, 5), Q(1, 5)], [1]) == Q(1, 5)
+    # An unused third mode can have zero weight. Omitting that coordinate
+    # used to pass with the same numerical cost.
+    witness = [Q(2, 5), Q(1, 5), 0]
+    assert check_dual([1]*3, [(0, 0, 1)], [1], 0, witness, [1]) == Q(1, 5)
+    try:
+        check_dual([1]*3, [(0, 0, 1)], [1], 0, witness[:-1], [1])
+    except ValueError as exc:
+        assert "one weight per mode" in str(exc)
+    else:
+        raise AssertionError("Accepted a certificate with an omitted mode")
     assert check_dual([1]*3, [(0, 1, 2)], [1], 1, [0]*3, [0]) == 0
+
+
+def transfer_records(edges, demand, rates):
+    if len(edges) != len(demand) or len(edges) != len(rates):
+        raise ValueError("Every transfer occurrence requires a demand and a rate")
+    return tuple(zip(edges, demand, rates))
 
 
 def cut_remainder(edges, demand, rates, capacity):
     # Integrate the worst excess at each transfer rate. Distinct occurrences
     # may have the same three frequencies. Do not combine their rates.
     vertices = sorted({v for e in edges for v in e})
+    records = transfer_records(edges, demand, rates)
     subsets = [{v for v, flag in zip(vertices, mask) if flag}
                for mask in product((0, 1), repeat=len(vertices))]
     previous = result = 0
     for price in sorted(set(rates)):
-        loss = max(sum(d for e, d, w in zip(edges, demand, rates)
+        loss = max(sum(d for e, d, w in records
                        if w >= price and set(e) <= U) - capacity*len(U) for U in subsets)
         result += (price-previous)*loss
         previous = price
@@ -176,7 +199,7 @@ def cut_remainder(edges, demand, rates, capacity):
 def direct_remainder(edges, demand, rates, capacity):
     # Independent enumeration of each whole demand unit, including refusal.
     # The incidence network has integral flows for integral capacities.
-    units = [(e, r) for e, d, r in zip(edges, demand, rates) for _ in range(d)]
+    units = [(e, r) for e, d, r in transfer_records(edges, demand, rates) for _ in range(d)]
     def best(i, used):
         if i == len(units):
             return 0
@@ -222,6 +245,14 @@ def check_record_cuts():
             assert cut_remainder(graph,ds,prices,cap) == direct_remainder(graph,ds,prices,cap)
     assert cut_remainder(graph,ds,[3,3,1,1],1)==3
     assert cut_remainder(graph,ds,[1,1,3,3],1)==1
+    for evaluate in (cut_remainder, direct_remainder):
+        assert evaluate(graph, ds, [1,1,3,0], 0) == 7
+        try:
+            evaluate(graph, ds, [1,1,3], 0)
+        except ValueError as exc:
+            assert "requires a demand and a rate" in str(exc)
+        else:
+            raise AssertionError("Accepted a transfer with an omitted rate")
 
 
 def check_kernels_and_pairs():
@@ -434,7 +465,7 @@ if __name__ == "__main__":
     check_covers()
     check_shears()
     check_record_cuts()
-    print("NS7 PASS: 16 centers, feedback, 4 primal/dual certificates, 16 shear orders, 4 triad budgets, 48 cut comparisons.")
+    print("NS7 PASS: 16 centers, feedback, complete mode and transfer records, 16 shear orders, 4 triad budgets, 48 cut comparisons.")
     check_increments()
     check_kernels_and_pairs()
     check_histories()
