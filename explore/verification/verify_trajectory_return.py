@@ -2,7 +2,8 @@
 """Exact finite replay of the cutoff-uniform certificate.
 
 No floating point, no dependencies, no disabled checks under -O.
-The accompanying proof, not this replay, establishes continuum regularity.
+The accompanying proofs establish the stated criteria and regular families;
+this replay checks exact finite relations, not arbitrary-data regularity.
 """
 from fractions import Fraction as F
 from itertools import product
@@ -400,8 +401,35 @@ def crossing_payments():
         check(charge<=occupation,"whole passage payment uses the occupied energy once")
 
 
+def reflection_phase_readings():
+    # Direct Fourier coefficients compared with the phase excess in (R).
+    for m, a, b, j in product(range(1, 5), range(-2, 3),
+                               range(-2, 3), range(-5, 6)):
+        z = (F(a), F(b))
+        if z == ZERO:
+            continue
+        t = F(j, 3)
+        unit = ((1-t*t)/(1+t*t), 2*t/(1+t*t))
+        p = (F(1), F(0))
+        for _ in range(m):
+            p = mul(p, unit)
+        delta = add(z, scale(mul(conj(p), conj(z)), -1))
+        direct = m**3 * n2(delta) / 2  # both conjugate frequencies
+        phase = scale(conj(mul(z, z)), 1/n2(z))
+        excess = m**3 * n2(z) * n2(add(p, scale(phase, -1))) / 2
+        check(n2(phase) == 1 and direct == excess, "reflected Fourier phase identity")
+    # Exact constrained minimum for the incompatible two-shell shear.
+    for A, B, j in product(range(1, 13), range(1, 13), range(-24, 25)):
+        x = F(j, 24)
+        x0 = F(A, 4*B) if A <= 4*B else F(1)
+        bound = A-A*F(A, 8*B) if A <= 4*B else 2*B
+        check(A*(1-x)+2*B*x*x >= bound ==
+              A*(1-x0)+2*B*x0*x0, "attained two-frequency phase cost")
+    check(1-F(1,64)==F(63,64), "incompatible same-energy shear witness")
+
+
 def main():
-    fourier(); scalar(); interface(); multi_reference(); returned_scenes(); shell_readings(); crossing_payments()
+    fourier(); scalar(); interface(); multi_reference(); returned_scenes(); shell_readings(); crossing_payments(); reflection_phase_readings()
     print(f"PASS: {checks} exact checks, including the explicit global certificate")
 if __name__=="__main__":main()
 
