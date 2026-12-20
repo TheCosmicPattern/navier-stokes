@@ -327,6 +327,8 @@ The sum-time Gram calculation is not required when arbitrary exact energy observ
 
 This count is sharp for uniform identification among positive shear spectra at arbitrary observation times: for any $2m$ distinct times choose $2m+1$ distinct allowed axial frequencies. The cofactor null vector of their exponential evaluation matrix has alternating signs, providing genuine positive shear energies on $m$ and $m+1$ shells with exactly the same observations. Choosing equal energies in the two curl signs of each occupied shell makes every helicity reading zero in both cases. Even the complete signed $H$ history then leaves the two scenes indistinguishable at the supplied energy samples. This is a native failing twin, not a hypothetical signed energy trajectory.
 
+For a one-shell example, put energy 255 on frequency 2. A second shear puts energies 31 and 224 on frequencies 1 and 3. Split each energy equally between its two curl signs. Both helicities vanish throughout. At time zero both energies total 255. At the time $t$ with $e^{-2\nu t}=1/2$, the three decay factors are $256,32,1$ in units of $1/512$, and $31\cdot256+224=255\cdot32$. Repeating either observation leaves both spectra possible. At $2t$, the quantity $E(0)E(2t)-E(t)^2$ is zero for the single shell and $31\cdot224(1/2-1/512)^2$ for the other. This particular third observation measures the spread of the two decay factors directly.
+
 The certificate concerns exact unforced shear solutions of unrestricted amplitude, not arbitrary interacting Fourier data. The finite candidate must actually match; no finite support size is inferred from a nonsingular record alone.
 
 ## 5. Multiplicity of scenes: return without a small-amplitude assumption

@@ -389,6 +389,20 @@ def shell_readings():
                   [(a-b/m)/2 for m,a,b in zip(shells,e,h)]==negative,
                   "recover both physical chiral energies")
 
+    # At z=1/2 the three shell factors are 256,32,1 in units of 1/512.
+    # Balance energy between the curl signs on every occupied shell, so H=0
+    # throughout. Do two energy readings identify even the occupied shells?
+    def energy_at(spectrum, z):
+        return sum(weight*z**(m*m) for m, weight in spectrum.items())
+    one_shell, two_shells = {2:255}, {1:31, 3:224}
+    z = F(1,2)
+    for sample in (F(1), z):
+        check(energy_at(one_shell,sample) == energy_at(two_shells,sample),
+              "distinct positive shear spectra agree at the supplied times")
+    for spectrum, spread in ((one_shell, 0), (two_shells, 31*224*(z-z**9)**2)):
+        check(energy_at(spectrum,F(1))*energy_at(spectrum,z*z)-energy_at(spectrum,z)**2 == spread,
+              "the additional energy reading measures the spread of decay factors")
+
 def crossing_payments():
     # Scalar exact controls of the level-area identity, not PDE solutions.
     # Rising segments have slope u**3, hence Z' <= Z**3 everywhere.
