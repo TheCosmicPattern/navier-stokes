@@ -280,6 +280,18 @@ b_j=(cos(m_j z),−s_j sin(m_j z),0) are curl eigenvectors s_j m_j b_j. Their ar
 
 More generally choose c_j=1/∏_(i≠j)(m_j²−m_i²), a_j=√(2|c_j|/m_j), s_j=sign(c_j). Lagrange interpolation of x^r shows Σ c_j m_j^(2r)=0 for 0≤r<n−1 and equals 1 for r=n−1. Thus arbitrarily many initial derivatives of H vanish, although H^(n−1)(0)=(−2ν)^(n−1) is nonzero. The full heat jet of length n determines the n signed coefficients by Vandermonde inversion on the declared n-shell scene, not on arbitrary nonlinear trajectories. This is an exact unrestricted-source H-packing manifestation; it does not promote instantaneous zero helicity to parity symmetry.
 
+### Discern the occupied shells without equally spaced observations
+
+In the same exact, unforced, zero-advection shear scene, permit both curl signs on any finite collection of distinct positive axial frequencies $m_j$. Let $e_{j,+},e_{j,-}\ge0$ be their kinetic energies at time zero. Orthogonality of the two curl signs and of distinct frequencies gives the simultaneous laws
+
+$$E(t)=\sum_j e_j e^{-2\nu m_j^2t},\qquad
+ H(t)=\sum_j h_j e^{-2\nu m_j^2t},\quad
+ e_j=e_{j,+}+e_{j,-},\quad h_j=m_j(e_{j,+}-e_{j,-}).$$
+
+For $n$ known frequencies, arbitrary $n$ distinct nonnegative time readings of each of $E$ and $H$ determine all $e_j,h_j$. The evaluation matrix of the distinct exponentials is nonsingular: if a nonzero combination of $n$ distinct exponentials has $n$ distinct zeros, multiply by one inverse exponential and differentiate. This removes a term and leaves a combination with $n-1$ distinct zeros by Rolle, impossible by induction from a nonzero single exponential. For an *unknown* support with at most $n$ occupied frequencies, $2n$ distinct readings of $E$ identify the occupied support and energies if such an actual realization exists: subtract any competing supports and apply the same argument to their union. Since $e_j>0$ at occupied shells, no shell disappears through cancellation of chiral signs. On that support the $H$ readings discern each signed energy surplus. Recover the individual chiral energies as $(e_j\pm h_j/m_j)/2$; simultaneous feasibility requires both to be nonnegative (and at least one positive for occupied shells). Conversely any such energies give a genuine shear by taking the amplitudes $\sqrt{2e_{j,\pm}}$ in the displayed curl eigenfields. The phases within those sectors are not determined by these observations.
+
+This is a whole-data inverse result for arbitrary-amplitude shear solutions, not a perturbative or single-frequency approximation. A spectrum with balanced nonzero chiral energies can be absent from *every* signed $H$ reading and still be measured by $E$. Equally spaced samples and derivatives at an initial time are not required. Exact uniqueness does not furnish uniform robustness for late or indistinguishably close sample values. General nonlinear Navier–Stokes joins Fourier modes and need not obey these finite exponential laws; the result does not remove the arbitrary-data early-time obligation. Compare the [irregular mixture separation](https://github.com/TheCosmicPattern/axioms/blob/main/axioms/residual_closure.md#which-finite-mixtures-can-irregular-observations-discern).
+
 ## 5. Multiplicity of scenes: return without a small-amplitude assumption
 
 The same relations (5)–(9) lead to three distinct closures. In the first, each participating scene is allowed arbitrary amplitude and its own nonlinear dynamics. In the second, *every* smooth datum has a lossless regular carrier. In the third, nothing about the original datum is changed: the evolving enstrophy determines the weight under which the signed return has finite total variation. The three statements have different domains; their distinction is part of the result.

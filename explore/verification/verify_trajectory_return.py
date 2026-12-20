@@ -315,8 +315,44 @@ def returned_scenes():
         check(D*dt==n*n,"unweighted comparison fails without PDE return")
     print("exact scene return: nonlinear planes, reversible occupied-site swaps, all cross budgets, weight-derivative and nonconjugacy twins")
 
+
+def shell_readings():
+    # At t = -log(z)/(2 nu), the actual decay factor of shell m is z**(m*m).
+    # Independently solve the two rational evaluation systems; the times need not be uniform.
+    from itertools import combinations
+    def solve(rows, rhs):
+        A = [list(row)+[y] for row,y in zip(rows,rhs)]
+        n = len(A)
+        for j in range(n):
+            pivot = next(i for i in range(j,n) if A[i][j])
+            A[j], A[pivot] = A[pivot], A[j]
+            q = A[j][j]
+            A[j] = [v/q for v in A[j]]
+            for i in range(n):
+                if i != j:
+                    q = A[i][j]
+                    A[i] = [v-q*w for v,w in zip(A[i],A[j])]
+        return [row[-1] for row in A]
+
+    nodes = [F(1), F(3,4), F(2,3), F(4,9), F(2,7)]
+    for shells in combinations(range(1,7),3):
+        # Include an occupied shell invisible to H and differently oriented other shells.
+        positive = [F(2), F(1,3), F(1,4)]
+        negative = [F(2), F(3,2), F(0)]
+        energy = [a+b for a,b in zip(positive,negative)]
+        helicity = [m*(a-b) for m,a,b in zip(shells,positive,negative)]
+        for samples in combinations(nodes,3):
+            rows = [[z**(m*m) for m in shells] for z in samples]
+            E = [sum(a*b for a,b in zip(row,energy)) for row in rows]
+            H = [sum(a*b for a,b in zip(row,helicity)) for row in rows]
+            e,h = solve(rows,E),solve(rows,H)
+            check(e==energy and h==helicity,"whole irregular E and H observations")
+            check([(a+b/m)/2 for m,a,b in zip(shells,e,h)]==positive and
+                  [(a-b/m)/2 for m,a,b in zip(shells,e,h)]==negative,
+                  "recover both physical chiral energies")
+
 def main():
-    fourier(); scalar(); interface(); multi_reference(); returned_scenes()
+    fourier(); scalar(); interface(); multi_reference(); returned_scenes(); shell_readings()
     print(f"PASS: {checks} exact checks, including the explicit global certificate")
 if __name__=="__main__":main()
 
