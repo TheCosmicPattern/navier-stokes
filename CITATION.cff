@@ -1,5 +1,7 @@
 cff-version: 1.2.0
-message: "If you use these theorems, Lean 4 proofs, or verifiers, please cite this repository."
+message: "Cite the paper when discussing a theorem. For a reproduced calculation or Lean build, also give the Git commit you ran."
+url: "https://thecosmicpattern.github.io/navier-stokes/"
+repository-code: "https://github.com/TheCosmicPattern/navier-stokes"
 title: "Helical Involution, Chiral-Surplus Conservation, and One-Half Dissipation Closure for 3D Navier-Stokes"
 authors:
   - name: "TheCosmicPattern"
