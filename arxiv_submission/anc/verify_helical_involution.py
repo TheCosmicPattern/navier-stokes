@@ -126,6 +126,7 @@ def check_ns3_thickened_cubes_arb():
 
         energy = arb(0)
         critical = arb(0)
+        transfers = [arb(0) for _ in wavevectors]
         # The zero-sum triple is (a,b,-c). A negative Fourier coefficient
         # is the conjugate of its positive-frequency coefficient.
         for direction in (1, -1):
@@ -134,27 +135,43 @@ def check_ns3_thickened_cubes_arb():
                 orientation = direction * sign
                 modes.append(([orientation * v for v in k], pol,
                               phase if orientation == 1 else phase.conjugate()))
-            for advector, differentiated, tested in permutations(modes):
+            for i, j, k in permutations(range(3)):
+                advector, differentiated, tested = modes[i], modes[j], modes[k]
                 _, ux, px = advector
                 ky, uy, py = differentiated
                 kz, uz, pz = tested
                 # All test phases are exact fourth roots of unity.
                 coefficient = (1j * px * py * pz).real
                 term = coefficient * dot3(ux, ky) * dot3(uy, uz)
+                transfers[k] += term
                 energy += term
                 critical += norm3(kz) * term
-        return energy, critical
+        return energy, critical, tuple(transfers)
 
     center = ((3, 0, 0), (0, 4, 0), (3, 4, 0))
     center_vectors = (e2, e3, e3)
-    boxes, vectors = (a, b, c), (ua, ub, uc)
-    center_energy, center_flux = paired_flux(center, center_vectors, (1, 1, 1j))
-    assert center_energy == 0 and center_flux == 8
+    boxes, packet_vectors = (a, b, c), (ua, ub, uc)
+    center_energy, center_flux, modes = paired_flux(center, center_vectors, (1, 1, 1j))
+    assert center_energy == 0 and center_flux == 8 and modes == (0, -8, 8)
 
-    energy, flux = paired_flux(boxes, vectors, (1, 1, 1j))
-    odd_energy, odd_flux = paired_flux(boxes, vectors, (1j, 1j, 1j))
-    _, reversed_flux = paired_flux(boxes, vectors, (-1j, -1j, -1j))
-    _, real_flux = paired_flux(boxes, vectors, (1, 1, 1))
+    # Same (2,3,3) lattice triad, same modal energies and phases. Moving
+    # the in-plane polarization changes which frequencies exchange energy.
+    waves = ((2, 0, 0), (-1, 2, 2), (1, 2, 2))
+    normal = (0, 1, -1)
+    equal_lengths = ((0, 1, 1), (0, 3, -3), normal)
+    unequal_lengths = (normal, (4, 1, 1), normal)
+    for vectors, expected in ((equal_lengths, (0, -48, 48)), (unequal_lengths, (-32, 0, 32))):
+        assert [dot3(v, v) for v in vectors] == [2, 18, 2]
+        assert all(dot3(w, v) == 0 for w, v in zip(waves, vectors))
+        for phases, scale in (((1, 1, 1j), 1), ((1, 1, -1j), -1), ((1, 1, 1), 0)):
+            energy, critical, modes = paired_flux(waves, vectors, phases)
+            assert modes == tuple(scale*x for x in expected)
+            assert energy == 0 and critical == scale * dot3((2, 3, 3), expected)
+
+    energy, flux, _ = paired_flux(boxes, packet_vectors, (1, 1, 1j))
+    odd_energy, odd_flux, _ = paired_flux(boxes, packet_vectors, (1j, 1j, 1j))
+    _, reversed_flux, _ = paired_flux(boxes, packet_vectors, (-1j, -1j, -1j))
+    _, real_flux, _ = paired_flux(boxes, packet_vectors, (1, 1, 1))
     assert flux > 6 and odd_flux < -6 and reversed_flux > 6
     assert real_flux == 0
     # Exact energy cancellation uses k·u_k = 0. Independent interval
