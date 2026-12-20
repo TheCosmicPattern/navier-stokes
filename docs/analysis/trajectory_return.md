@@ -468,15 +468,21 @@ These estimate the actual trajectory over all thresholds at once. In particular 
 
 ### Unweighted signed-flux distribution and the cost of a high-enstrophy excursion
 
-There is more information in the attained weighted estimates than the weighted primitive alone. Put K_Π=C_S³(2E₀)^(1/4). For the **original unweighted** critical production Π, (14) follows from |Π|≤K_Π Z^(3/4)√Y. Taking the 4/9 power and retaining the weighted Y factor gives
+The native chiral relation sharpens the preceding unweighted fractional-flux estimate. In $\Pi=-2\int(\Lambda u_+\times\Lambda u_-)\cdot u$, use $L^6$ for $u$, $L^2$ for one gradient and $L^3$ for the other. With $K=C_6 C_S$ as above, each choice gives
+$$|\Pi|\le2K\sqrt Z\,\sqrt{Z_+D_-},\qquad
+|\Pi|\le2K\sqrt Z\,\sqrt{Z_-D_+}.$$
+Here $Z_\pm=\|\Lambda u_\pm\|_2^2$ and $D_\pm=\|\Lambda^{3/2}u_\pm\|_2^2$ are the quantities of the *same* velocity. Multiplying the two inequalities and using $4Z_+Z_-\le Z^2$, $4D_+D_-\le D^2$ yields
+$$|\Pi|\le K Z\sqrt D.$$
+Neither chirality is privileged or assumed small. Denote the already established unweighted $\int\sqrt D$ bound by $J_*$. Cauchy–Schwarz with the original kinetic expenditure now gives the stronger unweighted estimate
+$$\int_0^\infty\sqrt{|\Pi|}\,dt
+\le \sqrt K\int_0^\infty\sqrt Z\,D^{1/4}dt
+\le \sqrt{K L_0 J_*}. \tag{17}$$
+This replaces the earlier $4/9$ power estimate by $1/2$. In particular the time spent at $|\Pi|>P$ is at most $\sqrt{K L_0 J_*/P}$. The full signed chiral balances also give
+$$\int_0^\infty\sqrt{|A_\pm'|}\,dt
+\le\sqrt\nu J_*+\frac{1}{\sqrt2}\sqrt{K L_0 J_*}.$$
+Both estimates hold uniformly on the original Galerkin trajectories. The time derivative is the actual signed derivative, not a separately assembled set of absolute mode contributions. A square-root integral does not control total variation. The signed high/high production has the same fractional integrability: subtract the low-mode complement bounded by $8C_K E_0\sqrt Z$; the exponentially weighted kinetic identity bounds $\int Z^{1/4}$, since Hölder gives $\int Z^{1/4}\le(2L_0)^{1/4}(3/\nu)^{3/4}$.
 
-    ∫ |Π|^(4/9)
-      ≤ K_Π^(4/9) B_*^(2/9)
-          [ L₀ + a^(4/7) (2L₀)^(3/7) (4/(3ν))^(4/7) ]^(7/9).    (17)
-
-Indeed |Π|^(4/9)≤K_Π^(4/9) (Y/(a+Z)²)^(2/9) Z^(1/3)(a+Z)^(4/9). Hölder with exponents 9/2 and 9/7 reduces the second integral to ∫Z^(3/7)(a+Z)^(4/7)≤L₀+a^(4/7)∫Z^(3/7). The exponentially weighted kinetic budget gives ∫Z^(3/7)≤(2L₀)^(3/7)(4/(3ν))^(4/7), again by Hölder. No cutoff-dependent norm was used. In particular the duration of |Π|>P is at most the right side of (17) times P^(−4/9) for every P>0. The low-mode complement has the same fractional-integrability consequence from its pointwise bound by 8C_K E₀√Z and the weighted kinetic budget. By subadditivity of s↦s^(4/9), this bounds the distribution of the signed spatial high/high production as well. This is not a bound on its full time integral.
-
-The scalar spike from section 6 shows why that exponent is a real distinction of the attained estimates: on length n^(-2), Z=n²,Y=n⁶ and the upper scale Z^(3/4)√Y=n^(9/2) shake out an integral growing for every exponent above 4/9. These scalar traces are not PDE solutions. Equation (17) is a new unweighted bound, not a license to identify its sharpness among actual fluid solutions.
+The stronger product $Z\sqrt D$ at the scalar test $Z=n^2,Y=n^6,D=n^4$ on duration $n^{-2}$ now has square-root integral exactly one; higher powers of this product need not be bounded by those scalar budgets. This is an arithmetic test of the estimates, not a family of fluid solutions. The unweighted full signed return requires a further relation.
 
 **The native energy cost of a return.** On any interval on which Z>0, divide Z'≤c Z³ by Z², and use E'=-νZ:
 
@@ -508,7 +514,9 @@ The endpoint integral is signed and must not be dropped from a partial interval 
 
 $$\sigma(B)^2\le K_\Pi^2\left(\int_B \sqrt r\,d\mu(r)\right)\rho(B).$$
 
-The same measures yield $\int_s^t\mathbf1_B(Z)D\le\sqrt{\mu(B)\rho(B)}$. Thus each set of occupied enstrophy values, even a disconnected one, carries a certified simultaneous energy expenditure, dissipation and transfer relation. For bounded $B$ all these estimates are uniform in cutoff using the kinetic budget; for unbounded $B$ the corresponding moment may be infinite. Disjoint sets add their actual energies and endpoint integrals, rather than each being charged the entire initial budget. The threshold and weighted bounds above are particular readings of this measure inequality. For $B$ spanning the entire attained range, controlling its second moment uniformly is not supplied by the kinetic balance alone. This is an unweighted distribution of the original production, rather than an assertion of a uniform unweighted time integral.
+The same measures yield $\int_s^t\mathbf1_B(Z)D\le\sqrt{\mu(B)\rho(B)}$. There is a second simultaneous bound furnished by (17)'s pointwise product and $D\le\sqrt{ZY}$:
+$$\sigma(B)\le K\left(\int_B r^{2/3}\,d\mu(r)\right)^{3/4}\rho(B)^{1/4}.$$
+Indeed $\int_B Z^{5/4}Y^{1/4}\,dt$ is bounded by Hölder with exponents $4/3$ and $4$. This keeps the actual occupation measures rather than supplying separate extreme values for the two norms. Thus each set of occupied enstrophy values, even a disconnected one, carries a certified simultaneous energy expenditure, dissipation and transfer relation. For bounded $B$ all these estimates are uniform in cutoff using the kinetic budget; for unbounded $B$ the corresponding moment may be infinite. Disjoint sets add their actual energies and endpoint integrals, rather than each being charged the entire initial budget. The threshold and weighted bounds above are particular readings of this measure inequality. For $B$ spanning the entire attained range, controlling its second moment uniformly is not supplied by the kinetic balance alone. This is an unweighted distribution of the original production, rather than an assertion of a uniform unweighted time integral.
 
 ### All upward occurrences share the actual energy payment
 
@@ -520,7 +528,7 @@ $\int_B\frac{n_+(r)}{r^2}\,dr
 
 Here the last inequality is the attained $Z'\le c Z^3$, not a further trajectory assumption. The signed passage count is exactly $n_+(r)-n_-(r)=\mathbf1_{\{Z(t)>r\}}-\mathbf1_{\{Z(s)>r\}}$ almost everywhere, by the same chain rule as the occupation inequality. Thus the positive passage measure $n_+(r)r^{-2}dr$ is dominated by the actual occupation energy measure $c\mu$ simultaneously on every set of levels. For any family of disjoint level sets the payments add; the total charge is at most $c(E(s)-E(t))/\nu$, rather than assigning the entire energy budget independently to every threshold. At a regular crossing level this says that each actual upward occurrence contributes at least $1/(c r^2)$ to the occupation density in the level coordinate. Stationary occurrences are not counted as crossings, but their occupation energy remains in $\mu$.
 
-For intervals with the same endpoint enstrophy, the endpoint term in the attained dissipation inequality vanishes for *every* level set, not merely after summing. This gives $\rho\le(c/\nu)r^2\mu$. The simultaneous transfer relation then yields $d\sigma/d\mu\le K_\Pi\sqrt{c/\nu}\,r^{5/4}$ almost everywhere (use the Cauchy–Schwarz inequality on each measurable set, or condition on the occupied value). The analogous dissipation density for $D$ is bounded by $\sqrt{c/\nu}\,r$. These statements include multiple returning time intervals by adding their actual measures. They refine the local expenditure and return relation without replacing a signed primitive by a count or inferring control of an unbounded higher moment.
+For intervals with the same endpoint enstrophy, the endpoint term in the attained dissipation inequality vanishes for *every* level set, not merely after summing. This gives $\rho\le(c/\nu)r^2\mu$. The simultaneous transfer relation then yields $d\sigma/d\mu\le K_\Pi\sqrt{c/\nu}\,r^{5/4}$ almost everywhere (use the Cauchy–Schwarz inequality on each measurable set, or condition on the occupied value). The strengthened simultaneous product yields in addition $d\sigma/d\mu\le K(c/\nu)^{1/4}r$ almost everywhere: restrict to a shrinking level interval, use $\rho\le(c/\nu)r^2\mu$ and the weighted Hölder bound, then differentiate measures on the real line. Equivalently apply conditional Hölder at the occupied value. This lowers the power of the flux cost from $5/4$ to $1$ for the actual returning intervals. The analogous dissipation density for $D$ is bounded by $\sqrt{c/\nu}\,r$. These statements include multiple returning time intervals by adding their actual measures. They refine the local expenditure and return relation without replacing a signed primitive by a count or inferring control of an unbounded higher moment.
 
 ## 7. What is closed, and what cannot honestly be inferred
 
@@ -536,4 +544,4 @@ Canonical earlier source: [Navier–Stokes manuscript](../../arxiv_submission/Na
 
 Related established methods: Chernyshenko, Constantin, Robinson & Titi, *A posteriori regularity of the three-dimensional Navier–Stokes equations from numerical computations*, J. Math. Phys. 48 (2007), [arXiv:math/0607181](https://arxiv.org/abs/math/0607181); Chemin & Gallagher, *On the global wellposedness of the 3-D Navier–Stokes equations with large initial data*, Ann. Sci. ENS 39 (2006), [arXiv:math/0508374](https://arxiv.org/abs/math/0508374); Chemin, Gallagher & Paicu, [Annals 173 (2011), 983–1012](https://annals.math.princeton.edu/2011/173-2/p09). Compare Fefferman's [official problem statement](https://www.claymath.org/wp-content/uploads/2022/06/navierstokes.pdf). This work does not claim to originate a-posteriori regularity, oscillatory large-data constructions, or eventual regularity.
 
-Run `python3 -OB explore/verification/verify_trajectory_return.py`. The verifier uses exact rational/integer arithmetic for the Fourier interaction, interface Schur test, forcing moments, signed-balance arithmetic, and both global certificates (32,997 exact checks, including all m=1..100 multi-packet budgets, independent nonlinear planar scenes, occupied-site swap involution, strict transport budgets, the moving-weight product rule and precise failing twins). The continuum estimates and standard embedding/continuation are supplied by the proofs above, not by finite checks.
+Run `python3 -OB explore/verification/verify_trajectory_return.py`. The verifier uses exact rational/integer arithmetic for the Fourier interaction, interface Schur test, forcing moments, signed-balance arithmetic, and both global certificates (including the exact chiral-product inequality, scalar half-power control, all m=1..100 multi-packet budgets, independent nonlinear planar scenes, occupied-site swap involution, strict transport budgets, the moving-weight product rule and precise failing twins). The continuum estimates and standard embedding/continuation are supplied by the proofs above, not by finite checks.

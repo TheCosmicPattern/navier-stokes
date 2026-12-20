@@ -313,6 +313,19 @@ def returned_scenes():
         check(D*D==Z*Y and Z*dt==1 and Y*dt/(1+Z)**2<=1 and D*dt/(1+Z)<=1,
               "scalar weighted-budget comparison")
         check(D*dt==n*n,"unweighted comparison fails without PDE return")
+    # Both actual chiral readings bound the same cubic flux.
+    # Squaring removes radicals without supplying an ordering of the two blocks.
+    from itertools import product
+    for zp,zm,dp,dm in product(range(8),repeat=4):
+        Z,D = zp+zm,dp+dm
+        check(16*zp*zm*dp*dm <= Z*Z*D*D,
+              "joint chiral gradient product")
+    for n in (2,3,10,100,1000):
+        Z,D,dt = n*n,n**4,F(1,n*n)
+        flux_scale = Z*n*n
+        check(flux_scale == n**4 and dt*dt*flux_scale == 1
+              and dt*dt*D == 1,
+              "half-power time cost in scalar weighted-budget control")
     print("exact scene return: nonlinear planes, reversible occupied-site swaps, all cross budgets, weight-derivative and nonconjugacy twins")
 
 
