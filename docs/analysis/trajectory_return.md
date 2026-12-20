@@ -133,7 +133,7 @@ Take ν=1,
     W=(sin z,sin x,sin y),   C=B(W,W)
       =(sin y cos z,sin z cos x,sin x cos y).
 
-C is already solenoidal, nonzero, with squared frequency 2 in all its modes. W uses all three spatial coordinates. Thus w₀=e^(−s)W, w₁=−s e^(−2s) C exactly. This is a truly interacting three-dimensional return, not a rebranding of a linear shear.
+C is solenoidal and nonzero. Each of its modes has squared frequency 2. For w₀=e^(−s)W the forcing is e^(−2s)C. Writing w₁=p(s)e^(−2s)C reduces the forced heat equation to p′=−1 with p(0)=0, so p(s)=−s. Replacing −s by −s+s² keeps the initial field and its derivative, yet leaves a residual 2s e^(−2s)C. The [Fourier calculation](../../explore/verification/verify_trajectory_return.py) checks both residuals on all their modes. W depends on all three spatial coordinates.
 
 Let ||f||_(A_j)=Σ_k |k|^j |f_k|; Euclidean magnitudes may be bounded by component absolute sums. W,C have A₀≤3, A₁≤3 and 6, respectively. A₀(V(t)) and A₁(V(t)) are ≤2e^(−t). The Fourier m bounds are m(W)≤6, m(C)≤15, m(V(t))≤4e^(−t). For 0<δ≤1 and N≥2, ε_N≤1:
 

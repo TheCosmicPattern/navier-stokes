@@ -86,9 +86,23 @@ def fourier():
     check(l2sq(W)==F(3,2) and l2sq(V)==1,"kinetic energy")
     check(all(sum(i*i for i in k)==1 for k in W),"W heat rate")
     check(all(sum(i*i for i in k)==2 for k in C),"C heat rate")
-    # Polynomial derivative: (d/ds+2)(-s exp(-2s))=-exp(-2s).
-    # Compare coefficients before exponential evaluation.
-    check((-1, 2-2)==(-1,0),"resonant heat correction")
+    # For w₁ = p(s) exp(-2s) C, remove the common exponential from
+    # (∂s + Λ²)w₁ + B(w₀,w₀). Keep each polynomial and Fourier coefficient.
+    forcing = adv(W,W)
+    def residual_coefficients(poly):
+        result = []
+        for j, coefficient in enumerate(poly):
+            derivative = (j+1)*poly[j+1] if j+1 < len(poly) else 0
+            term = {k: scalev(v, derivative + (sum(i*i for i in k)-2)*coefficient)
+                    for k, v in C.items()}
+            result.append(plus(term, forcing if j == 0 else {}))
+        return result
+
+    check(residual_coefficients((0,-1)) == [{},{}],"full resonant heat correction")
+    # A quadratic perturbation keeps both the initial value and derivative.
+    # The residual then has a nonzero linear term on the same Fourier modes.
+    check(residual_coefficients((0,-1,1)) == [{},{k:scalev(v,2) for k,v in C.items()},{}],
+          "agreement at the initial instant leaves an evolving residual")
     cross1=plus(adv(W,C),adv(C,W)); cross2=adv(C,C)
     check(cross1,"non-universal second-order cancellation")
     for N in (2,3,17,128,10**6):
