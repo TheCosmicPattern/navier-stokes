@@ -15,12 +15,12 @@ Verifies:
      the omitted-relation locus O_q (Energy + Helicity conservation):
        Phi'(phi) = lam * det([[1, 1, 1], [s1*k1, s2*k2, s3*k3], [phi(k1), phi(k2), phi(k3)]]).
   2. Homochiral critical annihilation (det_{k} = 0 identically across all homochiral triads)
-     and equal-chiral-pump lock (E'_{1/2,+} = E'_{1/2,-} on all 244 integer triads).
+     and equal-chiral-pump lock (E'_{1/2,+} = E'_{1/2,-} on all 244 signed length rows).
   3. Exact zero-free-parameter heterochiral cross-scale ratios:
        Z' / E'_{1/2} = (k1 + k3)(k2 + k3) / (2 k3) > (k1 + k2 + k3)/2,
        E'_{3/2} / E'_{1/2} = (k3*(k1^2 + k1*k2 + k2^2) + k1*k2*(k1 + k2) + k3^3) / (2 k3) > 0.
   4. Corollary 2G.1 harmonic packing-distance split S_V((-Delta)^{1/4} u) = ||P_- u||_{H^{1/2}}^2
-     = (||u||_{H^{1/2}}^2 - H(u)) / 2 (KEPT + LOST = ||r||^2).
+     = (||u||_{H^{1/2}}^2 - 2 H(u)) / 2 (KEPT + LOST = ||r||^2).
   5. Non-exponential Leray-coupled one-chirality enstrophy closure bound (Young absorption
      with min(Z_+, Z_-) * Z integrated against Leray's int Z dt <= E_0 / nu).
   6. Faithful 10-role minimal-packing auto-solver (Law 1 four-face balance, minimal forbidden
@@ -160,6 +160,16 @@ def main() -> int:
             reads["WITH"].append("TRIANGLE_OK")
             reads["WHETHER"].append(det_half != 0)
 
+    # Identical (3,4,5;++-) reading, two compatible transfers.
+    for e, flux in [((0,0,0),0), ((-9,8,1),10)]:
+        assert sum(e) == 3*e[0]+4*e[1]-5*e[2] == 0
+        assert 3*e[0]+4*e[1]+5*e[2] == flux
+    for e in [(1,-1,0), (0,1,-1)]:
+        assert sum(e) == sum(2*x for x in e) == sum(8*x for x in e) == 0
+    for dp, dm, zp, zm in product(range(6), repeat=4):
+        a, b = dp*zm, dm*zp
+        assert (dp+dm)*zp*zm-(zp+zm)*min(a,b) == zp*(a-min(a,b))+zm*(b-min(a,b)) >= 0
+        assert (zp+zm)*min(zp,zm)-zp*zm == min(zp,zm)**2
     # Corollary 2G.1 harmonic packing-distance split on helical state r = (3, 4, 2, 1), Vr = (3, 4, -2, -1)
     r = [Fraction(3), Fraction(4), Fraction(2), Fraction(1)]
     Vr = [Fraction(3), Fraction(4), Fraction(-2), Fraction(-1)]
@@ -171,6 +181,14 @@ def main() -> int:
     helicity = sum(r[i] * Vr[i] for i in range(4))
     assert norm_sq == 30 and kept == 25 and lost == 5 and helicity == 20
     assert kept + lost == norm_sq and 2 * lost == norm_sq - helicity
+
+    paper_H = helicity / 2
+    assert paper_H == 10 and (norm_sq - 2*paper_H)/2 == lost != (norm_sq - paper_H)/2
+    # If all signed lengths coincide, the conservation kernel is a plane.
+    # Both transfers annihilate every common radial weight.
+    for transfer in [(1, -1, 0), (0, 1, -1)]:
+        assert sum(transfer) == 0 and sum(7*x for x in transfer) == 0
+    assert _det3([[1]*3, [2]*3, [7]*3]) == 0
 
     # Law 1 four-face balance across all 10 interrogatives
     n = len(labels)
@@ -229,6 +247,25 @@ def main() -> int:
         assert len({tvals[i] for i in idxs}) == 1
     assert max(len(v) for v in pfibers.values()) > 1
 
+    # Change the target without changing the jointly attained rows.
+    assert n == 64 and sorted(map(len, pfibers.values())) == [12, 12, 20, 20]
+    def families(outputs):
+        return _minimal_transversals({
+            frozenset(k for k, c in enumerate(struct_cols) if reads[c][i] != reads[c][j])
+            for i, j in combinations(range(n), 2) if outputs[i] != outputs[j]
+        })
+
+    sign_set = frozenset(struct_cols.index(c) for c in ("WHERE", "WHICH", "WAY"))
+    assert families(reads["WHAT"]) == [sign_set]
+    values = [_det3([[1]*3, [a*x, b*y, c*z], [x, y, z]])
+              for x, y, z, a, b, c in labels]
+    assert not families(values)
+    i, j = (labels.index((1, k, k, 1, 1, -1)) for k in (2, 3))
+    assert all(reads[c][i] == reads[c][j] for c in struct_cols)
+    assert (values[i], values[j]) == (4, 12)
+    # The coefficient alone cannot decide whether a transfer is active.
+    assert len({a * values[i] for a in (0, 1, -1)}) == 3
+
     # Explicit failing twin: drop Helicity conservation on homochiral triad (1, 2, 3) with (-1, 0, +1)
     twin_e = (-1, 0, 1)
     assert sum(twin_e) == 0
@@ -262,7 +299,7 @@ def main() -> int:
     assert int_zmin_Z <= z_min_sup * (E0 / nu)
 
     print(
-        f"NS6 PASS: {len(triads)} triads exact 3x3 determinant eversion, equal chiral pump, "
+        f"NS6 PASS: {len(triads)} signed rows, {n} structural rows, 3 sign readers, magnitude twin 4/12, exact 3x3 determinant eversion, equal chiral pump, "
         f"S_V=5/30 packing, Leray-coupled one-chirality enstrophy closure, {len(forb)} minimal "
         f"forbidden relations, unique structural minimal packing {packings[0]} (L1c), and "
         f"helicity-dropping failing twin (+2 != 0)."

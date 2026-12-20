@@ -19,14 +19,15 @@
 \date{2026-12-14}
 \begin{document}
 \begin{abstract}
-On the periodic three-dimensional torus $\T^3=(\R/2\pi\Z)^3$, the operator $V=\Lambda^{-1}\curl$ is a self-adjoint unitary involution on mean-zero solenoidal fields whose orthogonal projectors $P_\pm=\tfrac12(I\pm V)$ decompose the critical energy $A=A_++A_-$ and dissipation $D=D_++D_-$ with helicity $H=A_+-A_-$. We prove four unconditional structural theorems directly from this involution. First, the critical-energy production factors exclusively through heterochiral cross-vorticity, $\Pi(u)=-2\int_{\T^3}(\Lambda u_+\times\Lambda u_-)\cdot(u_++u_-)\,dx$, while both chiral halves receive the identical flux $-\tfrac12\Pi(u)$ at every instant. Second, subtracting the twin equations yields the exact nonlinear-free conservation law $A_+(T)+\nu\int_0^T D_+ = H(0)+A_-(T)+\nu\int_0^T D_-$, ruling out single-chirality singularities and forcing equal asymptotic blowup rates across both chiralities. Third, the factorization yields the unconditional one-half closure bound $\sup_{[0,T]}A(t)\le A(0)\exp\bigl(\frac{4C_S^6}{\nu}\int_0^T\min(D_+,D_-)\,dt\bigr)$, so controlling the $\dot H^{3/2}$ dissipation (or $L^4_t\dot H^1$ enstrophy) of a single chirality suffices for global smoothness; this mechanism vanishes on helicity-breaking averaged bilinear models. Fourth, spatial parity $P_{\mathrm{par}}u(x)=-u(-x)$ anticommutes with $V$ ($P_{\mathrm{par}}V=-VP_{\mathrm{par}}$), locking $A_+\equiv A_-$ on the parity-fixed sector (which implies, but is not implied by, $H=0$), while thickened six-mode solenoidal frequency cubes achieve $-\Pi(u_K)/D(u_K)\ge c\sqrt{K}$, refuting static energy-sphere bounds and isolating the exact open regularity frontier to trajectory-coupled control of $\int_0^T\min(D_+,D_-)\,dt$.
+On the periodic three-dimensional torus $\T^3=(\R/2\pi\Z)^3$, the operator $V=\Lambda^{-1}\curl$ is a self-adjoint unitary involution on mean-zero solenoidal fields whose orthogonal projectors $P_\pm=\tfrac12(I\pm V)$ decompose the critical energy $A=A_++A_-$ and dissipation $D=D_++D_-$ with helicity $H=A_+-A_-$. We derive four structural consequences and a reduction for arbitrary data. First, the critical-energy production factors exclusively through heterochiral cross-vorticity, $\Pi(u)=-2\int_{\T^3}(\Lambda u_+\times\Lambda u_-)\cdot(u_++u_-)\,dx$, while both chiral halves receive the identical flux $-\tfrac12\Pi(u)$ at every instant. Second, subtracting the twin equations yields the exact nonlinear-free conservation law $A_+(T)+\nu\int_0^T D_+ = H(0)+A_-(T)+\nu\int_0^T D_-$, so the two accumulated totals diverge together with ratio one. Third, the factorization yields the unconditional one-half closure bound $\sup_{[0,T]}A(t)\le A(0)\exp\bigl(\frac{4C_S^6}{\nu}\int_0^T\min(D_+,D_-)\,dt\bigr)$, so controlling the $\dot H^{3/2}$ dissipation (or $L^4_t\dot H^1$ enstrophy) of a single chirality suffices for global smoothness; the proof uses the actual Lamb factorization. Fourth, spatial parity $P_{\mathrm{par}}u(x)=-u(-x)$ anticommutes with $V$ ($P_{\mathrm{par}}V=-VP_{\mathrm{par}}$), locking $A_+\equiv A_-$ on parity-fixed trajectories, while thickened six-mode solenoidal frequency cubes achieve $-\Pi(u_K)/D(u_K)\ge c\sqrt{K}$, refuting static energy-sphere bounds and isolating the exact open regularity frontier to trajectory-coupled control of $\int_0^T\min(D_+,D_-)\,dt$.
+ For arbitrary data we recover the complementary field by a linear evolution, prove a criterion allowing the center of reflection to change in time, and derive an exact dual formula for the least cost of covering the transfers that feed growth. At new records the kinetic energy identity pays for all transfers removed by a weighted incidence test. At those same times a three-point velocity difference measures production and dissipation. We bound the cost of restricting the remaining integral to simultaneous Fourier and spatial concentration. The directed pairs selected by the velocity determine a backward heat test. Kinetic energy bounds the weighted length of the preceding intervals. Retaining both increments at every center gives a second test by summing their directed loads before taking the gradient norm. Applying the removal test again to overlaps of these directed histories leaves a mass whose uniform boundedness is equivalent to continuation.
 \end{abstract}
 \maketitle
 
 \section*{What this note proves, and what remains open}
 The classical critical identity for three-dimensional periodic Navier--Stokes reads $\dot A+\nu D=-\Pi(u)$ with $A=\tfrac12\|\Lambda^{1/2}u\|_2^2$ and $D=\|\Lambda^{3/2}u\|_2^2$. Reading $\Pi(u)$ flat---using only kinetic energy cancellation $\langle u,(u\cdot\nabla)u\rangle=0$ and Sobolev scaling---cannot distinguish true three-dimensional Navier--Stokes from Tao's averaged blowup equations \cite{Tao}. Equipping the velocity field with its native helical involution $V=\Lambda^{-1}\curl$ splits the field into two orthogonal packing sectors $u=u_++u_-$ without introducing any external coordinate basis, and exposes exact identities invisible to averaged models.
 
-This note proves all four structural theorems above unconditionally, verifies the algebraic core in pure-\texttt{Init} Lean~4 and the thickened-cube lower bound in certified Arb ball arithmetic, and pairs every law with an explicit failing twin. It does \emph{not} establish unconditional global regularity for arbitrary large smooth data: closing $\int_0^T\min(D_+(t),D_-(t))\,dt<\infty$ for arbitrary smooth data from finite supercritical kinetic energy remains explicitly open (Section~\ref{sec:open}).
+The outstanding question is a time-integrated bound uniform in the cutoff for every smooth datum. On a parity-fixed trajectory $D_+=D_-$, but initial zero helicity alone does not enforce this. Section~\ref{sec:open} gives the general target. The finite algebra, interval calculations and evolution examples have separate roles in the proof.
 
 \section{The helical involution and Lamb-vector factorization}
 Let $\T^3=(\R/2\pi\Z)^3$ carry normalized Haar measure, $\Lambda=(-\Delta)^{1/2}$, and let $\mathcal H_{\mathrm{sol}}$ be the space of real mean-zero divergence-free fields on $\T^3$. On $\mathcal H_{\mathrm{sol}}$, $\curl^2=-\Delta=\Lambda^2$, so
@@ -78,7 +79,7 @@ Consequently: (i)~finiteness of $A_-(T)+\nu\int_0^T D_-$ implies finiteness of $
 \]
 \end{theorem}
 \begin{proof}
-Subtract the two equations of Theorem~\ref{thm:helical_factor}(b) to obtain $\frac{d}{dt}(A_+-A_-)+\nu(D_+-D_-)=0$, integrate over $[0,T]$, and rearrange. Since $H(0)$ is finite and constant, divergence of either nonnegative total $A_\pm+\nu\int D_\pm$ forces divergence of the other with ratio tending to~$1$.
+Subtract the two equations of Theorem~\ref{thm:helical_factor}(b) to obtain $\frac{d}{dt}(A_+-A_-)+\nu(D_+-D_-)=0$, integrate over $[0,T]$, and rearrange. If $\int_0^{T^*}D$ were finite then $\dot A\le C\sqrt A\,D$ by the three-factor estimate below, so $\sqrt A$ would remain bounded. Interpolation and Prodi--Serrin would continue the solution. Thus the sum of the two nonnegative totals tends to infinity, and their constant difference forces the ratio to one.
 \end{proof}
 
 % \uses{thm:helical_factor,thm:chiral_surplus}
@@ -107,7 +108,7 @@ Applying Young's inequality with the larger factor absorbed into $\tfrac{\nu}{2}
 \end{proof}
 
 \begin{inwords}
-You do not need to control the whole fluid to prevent a singularity: controlling the critical dissipation of whichever chirality is smaller at each moment---or the fourth-power enstrophy of one chirality alone---closes both halves at once. Averaged Navier--Stokes models that drop helicity conservation lose this bound completely.
+You do not need to control the whole fluid to prevent a singularity: controlling the critical dissipation of whichever chirality is smaller at each moment---or the fourth-power enstrophy of one chirality alone---closes both halves at once. An energy cancellation alone does not give the two chiral balance laws.
 \end{inwords}
 
 \section{Waleffe triad symbol, $D_4$ parity anticommutation, and the static-bound obstruction}
@@ -130,15 +131,19 @@ Direct expansion verifies $W_{\mathrm{crit}}=0$ for $s_k=s_p=s_q=\pm1$ and $W_{\
 
 % \uses{prop:waleffe_d4}
 \begin{proposition}[Instantaneous energy-sphere obstruction; Unconditional]\label{prop:cubes}
-For all sufficiently large integers $K$, there exist smooth mean-zero solenoidal data $u_K$ on $\T^3$ with $\|u_K\|_2=1$ and Fourier support in $2K<|k|<6K$ satisfying
+For all sufficiently large integers $K$, there exist smooth mean-zero solenoidal data $u_K$ on $\T^3$ fixed by $P_{\mathrm{par}}$ with $\|u_K\|_2=1$ and Fourier support in $2K<|k|<6K$ satisfying
 \[
  -\Pi(u_K)/D(u_K)\;\ge\;c\sqrt{K}
 \]
 with an absolute constant $c>0$ (and sharp annular supremum $\asymp K^{1/2-s}$ at every homogeneous Sobolev order~$s$).
 \end{proposition}
 \begin{proof}
-Place polarizations $e_2,e_3,ie_3$ at the base Pythagorean centers $p=(3,0,0)$, $q=(0,4,0)$, $r=p+q=(3,4,0)$ (and conjugates at $-p,-q,-r$). The energy flux vanishes identically while the critical flux is $2(5\cdot4-4\cdot4)=8$. Thicken each center $s$ to the cube $k/K\in s+[-d,d]^3$ with $d=1/100$, Leray-projecting each polarization onto $k^\perp$. Because $3d<1$, the only interacting triples are $(a,b,-a-b)$ with $a\in K(p+[-d,d]^3)$, $b\in K(q+[-d,d]^3)$. Certified Arb interval evaluation encloses every paired contribution strictly above $6K^2$. There are $\asymp K^6$ active pairs and $\asymp K^3$ occupied modes of bounded amplitude; normalizing $\|u_K\|_2=1$ and negating $u_K$ yields $-\Pi(u_K)\gtrsim K^{2+6-9/2}=K^{7/2}$ against $D(u_K)\le(6K)^3$, giving $-\Pi/D\gtrsim\sqrt{K}$. Rescaling to unit $\dot H^s$ norm divides by $K^s$, matching the upper bound $|\Pi|\le C\|u\|_3 D$.
+Place polarizations $e_2,e_3,ie_3$ at the base Pythagorean centers $p=(3,0,0)$, $q=(0,4,0)$, $r=p+q=(3,4,0)$ (and conjugates at $-p,-q,-r$). The energy flux vanishes identically while the critical flux is $2(5\cdot4-4\cdot4)=8$. Thicken each center $s$ to the cube $k/K\in s+[-d,d]^3$ with $d=1/100$, Leray-projecting each polarization onto $k^\perp$. Because $3d<1$, the only interacting triples are $(a,b,-a-b)$ with $a\in K(p+[-d,d]^3)$, $b\in K(q+[-d,d]^3)$. Certified Arb interval evaluation encloses every paired contribution strictly above $6K^2$. There are $\asymp K^6$ active pairs and $\asymp K^3$ occupied modes of bounded amplitude; indeed restricting $a,b$ to half-width cubes ensures $a+b$ lies in the third cube. Multiply the positive $p,q$ packets by $i$ and their negatives by $-i$, leaving the $r$ packets unchanged. Real Leray projection commutes with these phases. All coefficients are now imaginary and conjugate paired, hence the field is real and odd. Every interacting triple acquires $i^2=-1$ or its conjugate. Normalizing to $\|u_K\|_2=1$ yields $-\Pi(u_K)\gtrsim K^{2+6-9/2}=K^{7/2}$ against $D(u_K)\le(6K)^3$, giving $-\Pi/D\gtrsim\sqrt{K}$. Rescaling to unit $\dot H^s$ norm divides by $K^s$, matching the upper bound $|\Pi|\le C\|u\|_3 D$ by the annular Bernstein estimate $\|u\|_3\lesssim K^{1/2}\|u\|_2$.
 \end{proof}
+
+\begin{inwords}
+At the same cutoff, reverse all signs. Both data remain odd and agree on every chiral energy at every frequency, yet the cubic flux reverses. Starting instead with real coefficients in all three positive packets gives zero flux by parity of the integrand. Even the two odd data have different initial derivatives of $A$ by the energy equation. This is a comparison of initial states. Negating a nonlinear trajectory need not produce a solution.
+\end{inwords}
 
 \section{Curvature dissolution across Sobolev exponents and chiral excursions}
 Varying the homogeneous Sobolev exponent $s\ge0$ across the full family of triad transfer weights dissolves the apparent coincidence of the critical scale $s=\tfrac12$ and separates scene-coupled dynamics from diagonal-only projections.
@@ -156,15 +161,15 @@ For any triad $k+p+q=0$ with lengths $(x,y,z)=(|k|,|p|,|q|)$ and signs $(s_k,s_p
  W_{1/2}(+,+,-)=2z(x-y),\qquad W_1(+,+,-)=(x-y)(x+z)(y+z),
 \]
 so $W_1/W_{1/2}=(x+z)(y+z)/(2z)>0$ whenever $x\ne y$, while $x=y$ forces $W_s(+,+,-)=0$ identically for all $s\ge0$.
-\item[(c)] \emph{Chiral complementary excursion:} For any operators $A,B$ on $\mathcal H_{\mathrm{sol}}$ split by $P_+ + P_- = I$,
+\item[(c)] \emph{Chiral complementary excursion:} For any bounded operators $A,B$ on $\mathcal H_{\mathrm{sol}}$ split by $P_+ + P_- = I$,
 \[
  P_+[B,A]P_+ \;=\; [P_+BP_+,P_+AP_+] + P_+BP_-AP_+ - P_+AP_-BP_+,
 \]
-so commuting homochiral blocks ($[P_+BP_+,P_+AP_+]=0$) retain nonzero cross-chiral excursion through $P_-$.
+so commuting homochiral blocks ($[P_+BP_+,P_+AP_+]=0$) can retain a nonzero excursion through $P_-$. For example take $A$ mapping one positive unit vector to a negative unit vector and $B=A^*$, both zero away from their indicated input lines. The compressed commutator is the positive line projector.
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-(a) Expanding the $3\times3$ generalized Vandermonde determinant gives $W_s(+,+,+)$. By Rolle's theorem, for $0<x<y<z$ the function $t\mapsto c_0+c_1t+c_2t^{2s}$ has at most two positive zeros whenever $2s\notin\{0,1\}$, so the determinant vanishes strictly iff $s\in\{0,\tfrac12\}$; at $2s=2$ it is the classical Vandermonde product $-(x-y)(y-z)(z-x)$. (b) Direct expansion verifies $W_1(+,+,-)=(x-y)(x+z)(y+z)$, sharing factor $(x-y)$ with $W_{1/2}=2z(x-y)$ and positive quotient $(x+z)(y+z)/(2z)$; at $x=y$, $W_s(x,x,z;+,+,-)=x^{2s}(x+z)+x^{2s}(-z-x)+z^{2s}(x-x)=0$ for all $s\ge0$. (c) Insert $I=P_++P_-$ between $B$ and $A$ in $P_+(BA-AB)P_+$.
+(a) Expanding the $3\times3$ generalized Vandermonde determinant gives $W_s(+,+,+)$. By Rolle's theorem, for $0<x<y<z$ a nontrivial combination $t\mapsto c_0+c_1t+c_2t^{2s}$ has at most two positive zeros whenever $2s\notin\{0,1\}$, so the determinant vanishes strictly iff $s\in\{0,\tfrac12\}$; at $2s=2$ it is the classical Vandermonde product $-(x-y)(y-z)(z-x)$. (b) Direct expansion verifies $W_1(+,+,-)=(x-y)(x+z)(y+z)$, sharing factor $(x-y)$ with $W_{1/2}=2z(x-y)$ and positive quotient $(x+z)(y+z)/(2z)$; at $x=y$, $W_s(x,x,z;+,+,-)=x^{2s}(x+z)+x^{2s}(-z-x)+z^{2s}(x-x)=0$ for all $s\ge0$. (c) Insert $I=P_++P_-$ between $B$ and $A$ in $P_+(BA-AB)P_+$.
 \end{proof}
 
 \begin{inwords}
@@ -172,7 +177,7 @@ Varying the smoothness exponent $s$ shows why $\dot H^{1/2}$ is unique: it is th
 \end{inwords}
 
 \section{Everted triad determinant and minimal-packing classification}
-Rather than bounding individual Sobolev subparts, we invert the triad equations directly through their conserved omitted-relation kernel: energy conservation $\sum_{j=1}^3\dot E_j=0$ and helicity conservation $\sum_{j=1}^3 s_j k_j\dot E_j=0$ lock the entire transfer vector $(\dot E_1,\dot E_2,\dot E_3)$ into a one-dimensional cofactor line.
+Rather than bounding individual Sobolev subparts, we invert the triad equations directly through their conserved omitted-relation kernel: energy conservation $\sum_{j=1}^3\dot E_j=0$ and helicity conservation $\sum_{j=1}^3 s_j k_j\dot E_j=0$ constrain the transfer vector $(\dot E_1,\dot E_2,\dot E_3)$ to a cofactor line whenever the two rows are independent.
 
 % \uses{thm:helical_factor,thm:ns_vandermonde_excursion}
 \begin{theorem}[Everted $3\times3$ triad determinant, equal chiral pump, and minimal packing; Unconditional]\label{thm:ns_ten_interrogative_eversion}
@@ -185,20 +190,26 @@ Let $(k_1,k_2,k_3)$ be a resonant triad with positive wavenumbers and chiralitie
 In particular:
 \begin{enumerate}
 \item[(a)] \emph{Equal-chiral-pump law:} At $\phi(k)=k$, the positive- and negative-chirality critical fluxes agree identically on every triad, $\dot E_{1/2}^+=\dot E_{1/2}^-=\tfrac12\dot E_{1/2}$, and vanish identically on every homochiral triad ($s_1=s_2=s_3$).
-\item[(b)] \emph{Exact cross-scale dissipation ratio:} On every non-isosceles heterochiral triad ($s_1=s_2=-s_3$, $k_1\ne k_2$), the $\dot H^{3/2}$ dissipation weight ($\phi(k)=k^3$) and critical $\dot H^{1/2}$ weight ($\phi(k)=k$) obey the strictly positive exact ratio
+\item[(b)] \emph{Exact cross-scale dissipation ratio:} On every non-isosceles heterochiral triad ($s_1=s_2=-s_3$, $k_1\ne k_2$), the $\dot H^{3/2}$ dissipation weight ($\phi(k)=k^3$) and critical $\dot H^{1/2}$ weight ($\phi(k)=k$) obey the following proportionality, including zero transfer after clearing the denominator. At nonzero critical transfer the ratio is
 \[
  \frac{\dot\Phi_{\mathrm{triad}}(k^3)}{\dot\Phi_{\mathrm{triad}}(k)}
  \;=\;\frac{k_3(k_1^2+k_1k_2+k_2^2)+k_1k_2(k_1+k_2)+k_3^3}{2k_3} \;>\; 0.
 \]
-\item[(c)] \emph{Minimal-packing classification:} Motivated by typological minimal-packing inquiry paradigms---where natural languages achieve complete coverage via small generator sets, dualities, and relational offsets rather than exhaustive atomic lists \cite{Cysouw,Idiatov,Haspelmath}---and formalized algebraically by Reiter's minimal hitting sets \cite{Reiter} over Waleffe's helical triad variables \cite{Waleffe}, nonvanishing of the critical cofactor symbol across the finite triangle-length scene is determined by the unique two-reader minimal packing $\{\text{chirality class},\,\text{non-isosceles geometry}\}$ without reconstructing the full triad. Realized flux additionally requires nonzero interaction amplitude; dropping helicity conservation breaks homochiral vanishing immediately.
+\item[(c)] \emph{Minimal-packing classification:} Motivated by typological minimal-packing inquiry paradigms---where natural languages achieve complete coverage via small generator sets, dualities, and relational offsets rather than exhaustive atomic lists \cite{Cysouw,Idiatov,Haspelmath}---and formalized algebraically by Reiter's minimal hitting sets \cite{Reiter} over Waleffe's helical triad variables \cite{Waleffe}, nonvanishing of the critical determinant across the finite signed length table is determined by the unique two-reader minimal packing $\{\text{chirality class},\,\text{non-isosceles geometry}\}$ without reconstructing the full triad, while dropping helicity conservation breaks homochiral vanishing immediately.
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-The homogeneous $2\times3$ linear system $\sum\dot E_j=0$, $\sum s_j k_j\dot E_j=0$ has rank two under the signed-wavenumber hypothesis and a one-dimensional kernel spanned by the Row-$3$ cofactor vector $(s_3k_3-s_2k_2,\;s_1k_1-s_3k_3,\;s_2k_2-s_1k_1)$, giving the determinant formula for every $\phi$. In the excluded rank-one case, all signed wavenumbers coincide, the cofactor vanishes, and the two conservation rows do not determine a single transfer line. The scalar radial spectral flux nevertheless vanishes by energy conservation. Part~(a) follows because $\dot E_{1/2}^+-\dot E_{1/2}^-=\dot H=0$ and because rows~$2$ and~$3$ are proportional when $s_1=s_2=s_3$ and $\phi(k)=k$. Part~(b) follows by expanding the $(+,+,-)$ determinant at $\phi(k)=k^3$ and dividing by $2k_3(k_2-k_1)$. Part~(c) follows because $2s_1k_3(k_2-k_1)\ne0$ holds precisely on non-isosceles heterochiral triads (the guarantee coming strictly from the algebraic maps and conservation laws, not from headings).
+When the signed lengths are not all equal, the homogeneous $2\times3$ linear system $\sum\dot E_j=0$, $\sum s_j k_j\dot E_j=0$ has one-dimensional kernel spanned by the Row-$3$ cofactor vector $(s_3k_3-s_2k_2,\;s_1k_1-s_3k_3,\;s_2k_2-s_1k_1)$, giving the determinant formula for every $\phi$. If the signed lengths coincide the kernel is a plane, but all three values of every radial weight coincide too. The weighted sum and determinant both vanish, so one may take $\lambda=0$ even for nonzero transfer vectors. Part~(a) follows because $\dot E_{1/2}^+-\dot E_{1/2}^-=\dot H=0$ and because rows~$2$ and~$3$ are proportional when $s_1=s_2=s_3$ and $\phi(k)=k$. Part~(b) follows by expanding the $(+,+,-)$ determinant at $\phi(k)=k^3$ and dividing by $2k_3(k_2-k_1)$. The cleared identity also holds when $\lambda=0$. Part~(c) follows because $2s_1k_3(k_2-k_1)\ne0$ holds precisely on non-isosceles heterochiral triads (the guarantee coming strictly from the algebraic maps and conservation laws, not from headings).
+
+In the verifier the like signs occupy slots one and two. Of 244 signed length rows, 64 satisfy $k_1\le2,k_2\le3,k_3\le4$. Exclude the row identifier and both outputs. Apart from constant columns the available questions are equality $k_1=k_2$ (WHERE), homochirality (WHICH) and majority sign (WAY). Each of the eight answer triples occurs, with six lifts for equality and ten otherwise. The first two questions suffice and both are necessary for vanishing. Sign additionally requires WAY. At $(1,2,2)$ and $(1,3,3)$ with signs $(+,+,-)$ the same three answers leave determinants 4 and 12. Magnitude requires the factor $k_3|k_2-k_1|$ in the mixed case. These are algebraic rows. Actual nonzero flux requires an attained interaction and $\lambda\ne0$ as well.
 \end{proof}
 
 \begin{inwords}
-Energy and helicity conservation together leave only one free scalar per triad, so every spectral flux---critical norm, enstrophy, or $\dot H^{3/2}$ dissipation---is read off by a single $3\times3$ determinant with no bounding inequalities. Two structural questions decide whether the critical cofactor symbol can be nonzero. The actual amplitude and phase still determine whether transfer occurs; every realized critical transfer pumps both chiralities equally.
+At rank two the conservation laws leave one transfer amplitude. At rank one
+every radial weight is constant on the three slots, so its flux vanishes on
+the entire transfer plane. Chirality and length equality distinguish a
+vanishing cofactor. A nonzero cofactor still requires a nonzero amplitude
+for transfer to occur.
 \end{inwords}
 
 % \uses{thm:helical_factor,thm:one_half_closure}
@@ -207,6 +218,7 @@ Let $Z_\pm(t):=\|\Lambda u_\pm(t)\|_2^2$, $Z(t):=Z_+(t)+Z_-(t)$, and let $C_6$ b
 \[
 \begin{aligned}
  A(T)+\frac{\nu}{2}\int_0^T D(t)\,dt
+ &\;\le\; A(0)+\frac{2C_S^2C_6^2}{\nu}\int_0^T Z_+Z_-\,dt \\
  &\;\le\; A(0)+\frac{2C_S^2C_6^2}{\nu}\int_0^T \min\bigl(Z_+(t),Z_-(t)\bigr)\,Z(t)\,dt \\
  &\;\le\; A(0)+\frac{2C_S^2C_6^2E_0}{\nu^2}\sup_{0\le t\le T}\min\bigl(Z_+(t),Z_-(t)\bigr).
 \end{aligned}
@@ -219,16 +231,1068 @@ By Theorem~\ref{thm:helical_factor}(a), H\"older's inequality $(3,2,6)$, and Sob
  |\Pi(u)|\;\le\;2\|\Lambda u_+\|_3\|\Lambda u_-\|_2\|u\|_6
  \;\le\;2C_SC_6\,D_+^{1/2}Z_-^{1/2}Z^{1/2},
 \]
-and symmetrically $|\Pi(u)|\le 2C_SC_6\,D_-^{1/2}Z_+^{1/2}Z^{1/2}$. Applying Young's inequality $2ab\le\tfrac{\nu}{2}a^2+\tfrac{2}{\nu}b^2$ with $D_\pm\le D$ on the side achieving $\min(Z_+,Z_-)$ yields
+and symmetrically $|\Pi(u)|\le 2C_SC_6\,D_-^{1/2}Z_+^{1/2}Z^{1/2}$. Both estimates concern the same field at the same time. Set $a=D_+Z_-$ and $b=D_-Z_+$. Squaring and keeping both bounds gives
 \[
- |\Pi(u)|\;\le\;\frac{\nu}{2}D+\frac{2C_S^2C_6^2}{\nu}\min(Z_+,Z_-)\,Z.
+ |\Pi|^2\le 4 C_S^2 C_6^2 Z\min(a,b),\qquad
+ D Z_+ Z_- - Z\min(a,b)
+ = Z_+(a-\min(a,b))+Z_-(b-\min(a,b))\ge0 .
 \]
-Substituting into $\dot A+\nu D=-\Pi(u)$ and integrating over $[0,T]$ gives the first inequality; applying H\"older $(L^\infty_t,L^1_t)$ with Leray's energy inequality $\int_0^T Z(t)\,dt\le E_0/\nu$ \cite{Leray} gives the second inequality (which is exact critical scaling $\lambda^0$ and linear in $E_0$), yielding $u\in L^\infty(0,T;\dot H^{1/2})\cap L^2(0,T;\dot H^{3/2})\hookrightarrow L^4(0,T;L^6)$ and closing smoothness via Prodi--Serrin \cite{Prodi,Serrin}.
+No division by a vanishing sector is needed. Young's inequality now yields
+\[
+ |\Pi|\le\frac{\nu}{2}D+\frac{2C_S^2C_6^2}{\nu} Z_+Z_- .
+\]
+The previous cost $\min(Z_+,Z_-)Z$ exceeds this product by exactly $\min(Z_+,Z_-)^2$. On a parity-fixed trajectory the product is $Z^2/4$ instead of $Z^2/2$. The two integrability tests are equivalent since the old cost is at most twice the product.
+Substituting into $\dot A+\nu D=-\Pi(u)$ and integrating over $[0,T]$ gives the first inequality; applying H\"older $(L^\infty_t,L^1_t)$ with Leray's energy inequality $\int_0^T Z(t)\,dt\le E_0/\nu$ \cite{Leray} gives the second inequality (linear in $E_0$ for fixed enstrophy cap), yielding $u\in L^\infty(0,T;\dot H^{1/2})\cap L^2(0,T;\dot H^{3/2})\hookrightarrow L^4(0,T;L^6)$ and closing smoothness via Prodi--Serrin \cite{Prodi,Serrin}.
 \end{proof}
 
 \begin{inwords}
 Pairing the helical Lamb factorization directly with Leray's classical energy dissipation removes both exponential Gr\"onwall growth and $\dot H^{3/2}$ norms from the closure criterion: as long as the smaller of the two chiral enstrophies stays bounded in time, the critical $\dot H^{1/2}$ norm and total $\dot H^{3/2}$ dissipation stay linearly controlled by $E_0/\nu^2$.
 \end{inwords}
+
+\section{Recovering arbitrary data from the parity equation}
+
+Write $R_a u(x)=-u(2a-x)$, $v_a=(I+R_a)u/2$, $w_a=(I-R_a)u/2$.
+Thus $v_a$ is spatially odd about $a$ and fixed by polar reflection.
+The two fields are orthogonal at every Sobolev order. Throughout this
+section $u=u_N$ starts at $P_Nu_0$ and $B(f,g)=P_NP(f\cdot\nabla g)$.
+
+% \uses{prop:waleffe_d4,thm:one_half_closure}
+\begin{theorem}[Parity equation with memory and moving centers; Unconditional]\label{thm:parity_return}
+For each fixed center, arbitrary Galerkin data are equivalent to the following
+equation on the parity-fixed space, with the complementary initial field $w_0$
+retained. Suppress $a$ and put $L=\partial_t+\nu\Lambda^2$.
+\[
+ Lv+B(v,v)=-B(U_v w_0,U_v w_0),\qquad v(0)=v_0,
+\]
+where $U_v w_0=w$ solves $Lw+B(v,w)+B(w,v)=0$, $w(0)=w_0$.
+The return is $u=v+U_vw_0$. At each instant define
+\[
+ d_* = \min\{D_+,D_-,\min_{a\in\T^3}D(v_a)\},\qquad
+ z_* = \min\{Z_+,Z_-,\min_{a\in\T^3}Z(v_a)\},
+\]
+where $D(f)=\|\Lambda^{3/2}f\|_2^2$ and $Z(f)=\|\Lambda f\|_2^2$.
+There is a constant $C$ independent of the data, cutoff, time and center with
+\[
+ \dot A+\tfrac\nu2D\le (C/\nu)\min\{A d_*,\, Z z_*\}.
+\]
+In particular, controlling the dissipation of the parity-fixed output
+in time uniformly in $N$ suffices for arbitrary initial data. The best
+center and even the choice between parity and chirality may change at each time.
+\end{theorem}
+\begin{proof}
+Reflection commutes with both projections and $\Lambda$.
+The chain rule gives $R_aB(f,g)=B(R_af,R_ag)$. Expanding the two projections
+gives exactly the displayed system. The second equation is linear for
+given $v$. Conversely addition recovers the original equation and datum.
+For $w_0=0$ the feedback vanishes. It can be present even at $v_0=0$.
+Take $a=0$, $w_0=(\cos 2y,\cos x,0)$. The third curl component of
+$(w_0\cdot\nabla)w_0$ is $3\cos x\cos 2y$, which survives projection
+for $N\ge3$.
+
+Write the Fourier coefficients of a field $f$ as $f_p$. Pair the two
+advected slots by incompressibility, $f_p\cdot q=-f_p\cdot k$ when
+$p+q+k=0$. Thus $\Pi(u)$ is the sum over ordered triples of
+\[
+ T(u_p,u_q,u_k)=\tfrac12\re\{i(|k|-|q|)(u_p\cdot q)(u_q\cdot u_k)\}.
+\]
+Dots are bilinear here. For any three solenoidal inputs, twice the absolute
+value is bounded by their amplitude product times
+$|p|\min(|q|,|k|)$. Hence one derivative may be placed on \emph{any}
+marked slot and one on another. Expand each input into $v_a,w_a$.
+The all-$w_a$ terms vanish since in centered coordinates all three
+coefficients are real. Mark a $v_a$ in every remaining term.
+
+For clarity, replace each Fourier coefficient by its Euclidean norm
+to form scalar majorants. They have the same homogeneous Sobolev norms,
+zero mean, and nonnegative Fourier coefficients. A sum of the resulting
+triple products is an integral of three such functions with the indicated
+derivatives. H\"older with $(3,3,3)$ gives
+$C\sqrt{D(v_a)D A}$, using the half-derivative embedding on all three.
+With $(2,3,6)$, placing the marked derivative in $L^2$, it gives
+$C\sqrt{Z(v_a)D Z}$. These bounds hold for every center. In the enstrophy estimate we can also retain the product from Theorem~\ref{thm:ns_one_chirality_enstrophy_closure}. Thus $Zz_*$ can be replaced by
+$\min\{Z_+Z_-, Z\min_a Z(v_a)\}$ with a common constant. This keeps the complementary field inside $Z$ even when the optimal center changes. For chirality
+the same estimates follow from the Lamb factorization with the chosen
+helical derivative in $L^3$ or $L^2$, respectively.
+Young's inequality gives the assertion. All minima exist by continuity
+and compactness. Only the total $A$ is differentiated.
+\end{proof}
+
+% \uses{thm:parity_return,thm:ns_ten_interrogative_eversion}
+\begin{theorem}[Covering the transfers that feed growth; Unconditional]\label{thm:cover}
+At a fixed time retain the signed terms $T$ above, either unsplit or
+expanded at a common center. An occurrence is indexed by its three
+frequencies and any component labels. Set
+$G=\sum_{T<0}|T|$, $S=\sum_{T>0}T$, so $-\Pi=G-S$.
+Give each frequency and component $j$ a weight $0\le b_j\le1$
+equal at conjugate frequencies. Count repeated slots separately.
+Write $b(e)$ for the sum of the three weights on occurrence $e$ and set
+\[
+ R_b=\sum_{T_e<0}|T_e|(1-b(e))_+,\quad
+ d_b=\sum_j |k_j|^3 |u_j|^2 b_j^2,\quad
+ z_b=\sum_j |k_j|^2 |u_j|^2 b_j^2.
+\]
+Here $u_j$ is the actual coefficient in the chosen expansion.
+Whenever $R_b\le S+\nu D/4$,
+\[
+ \dot A+\tfrac\nu2 D\le(C/\nu)\min\{A d_b,Z z_b\}.
+\]
+\end{theorem}
+\begin{proof}
+Pay the uncovered part against $S$ and one quarter of dissipation.
+The rest is at most $\sum_{T_e<0}|T_e|b(e)$. Expand the three summands
+of $b(e)$ and mark the corresponding slot in the preceding proof.
+Its majorant now has coefficients $b_j|u_j|$ and hence the displayed
+squared norms. Young absorbs a further quarter of dissipation.
+Marking every parity-fixed component and nothing else recovers the
+parity estimate. Full covers require $b(e)\ge1$ on each growing term.
+Allowing fractional weights and the signed remainder may reduce the cost.
+When $G>0$, the constant weight $(G-S-\nu D/4)_+/(3G)$ is feasible.
+When $G=0$ use zero. No claim about the time integral follows merely
+from existence of a feasible cover.
+\end{proof}
+
+% \uses{thm:cover}
+\begin{corollary}[What the cheapest cover must pay; Unconditional]\label{cor:dual}
+Fix the expansion and take $B_0=S+\nu D/4$.
+Use vertices identifying conjugate frequencies and sum their costs.
+Let $c_j$ be the resulting coefficients in $d_b$ or $z_b$.
+Discard zero-cost vertices, which occur in no nonzero transfer.
+For each growing occurrence write $g_e=|T_e|$ and let $m_{ej}$
+count how often vertex $j$ occurs. The minimum cost is exactly
+\[
+ \min_{R_b\le B_0}\sum_j c_j b_j^2
+ =
+ \max_{0\le y_e\le g_e}
+ \frac{(\sum_e y_e-B_0)_+^2}
+ {\sum_j (\sum_e m_{ej}y_e)^2/c_j},
+\]
+with the zero vector valued at zero.
+\end{corollary}
+\begin{proof}
+Since $R_b=\max_{0\le y\le g}\sum_e y_e(1-b(e))$,
+Cauchy--Schwarz gives the lower bound on every feasible cost.
+If $G\le B_0$ both sides vanish. Otherwise take the finitely many box
+corners $y$ with $s_y=\sum_e y_e-B_0>0$. In coordinates
+$x_j=\sqrt{c_j}b_j$ the relevant constraints are $x\cdot n_y\ge1$,
+where $(n_y)_j=\sum_e m_{ej}y_e/(s_y\sqrt{c_j})$.
+Let $p$ be the nearest point to zero in their convex hull.
+It is nonzero and nonnegative. Differentiating along segments gives
+$p\cdot n_y\ge |p|^2$, so $x=p/|p|^2$ is feasible, including the
+omitted corners by nonnegativity. Clipping $b_j$ above one leaves
+the uncovered part unchanged. Finally if $p=\sum_y\alpha_y n_y$,
+choose the convex average of those corners with weights proportional
+to $\alpha_y/s_y$. Its normalized vector is $p$, so the quotient
+attains $1/|p|^2$, the cost before clipping. This proves equality.
+\end{proof}
+
+Thus an unbounded accumulated minimum cost would require actual
+collections of transfers with large net growth and small squared loads
+on shared modes. Counting triads separately loses the cross terms
+in the denominator. The minimum can be taken measurably for fixed
+cutoff. For example, approximate with rational grid weights rounded
+upwards, choosing the first minimizer on each grid. Feasibility survives
+rounding, and strict convexity on positive-cost vertices gives convergence
+there. Set zero-cost vertices to zero.
+
+% \uses{thm:parity_return,thm:cover,cor:dual}
+\begin{corollary}[Return to the full trajectory; Unconditional]\label{cor:return}
+For each smooth datum, uniform boundedness on every finite interval of
+$\int d_*\,dt$, or of $\int Z z_*\,dt$, is equivalent to global smoothness.
+Either integral may instead use measurable feasible weights in
+Theorem~\ref{thm:cover}, with existence of such choices for each cutoff.
+\end{corollary}
+\begin{proof}
+Gronwall in the first case and direct integration in the second bound
+$\sup A+\int D$ uniformly. In particular
+$Z^2\le 2AD$. On the lifespan of the smooth solution the spectral
+approximations converge on each compact subinterval, so the bound
+passes to $L^4_t L^6_x$ up to any candidate first singularity.
+Prodi--Serrin continues the solution.
+For the approximation step write $h=P_Nu$, $e=u_N-h$ with $u$ now the
+smooth solution. In the difference equation the forcing is
+$B(u,u)-B(h,h)$, tending uniformly to zero in $H^2$ by smoothness.
+The other products have $H^2$ norm at most
+$C(\|h\|_{H^3}+\|e\|_{H^3})\|e\|_{H^3}$ by the $H^2$ algebra estimate.
+Test in $H^3$, moving one derivative to $e$ and absorbing in viscosity.
+While $\|e\|_{H^3}\le1$, Gronwall from zero gives uniform convergence
+in $H^3$, closing the bootstrap. Conversely on any smooth compact
+interval this same argument bounds all large cutoffs, and finitely
+many smaller ones are global by the energy identity. Use $d_*\le D$,
+$z_*\le Z$, or the full weights $b_j=1$.
+\end{proof}
+
+% \uses{thm:helical_factor,prop:waleffe_d4,thm:one_half_closure}
+\begin{proposition}[Balancing helicity and testing its persistence; Unconditional]\label{prop:balance}
+Any truncated input $f=P_Nu_0$ is the exact projection of a smooth
+zero-helicity datum $g$ with $A(g)=A(f)+|H(f)|$ and
+$E(g)=E(f)+|H(f)|/m$ for any integer $m>N$, where
+$E(f)=\|f\|_2^2/2$. For fixed smooth $u_0$, such lifts $g_N$ can converge to $u_0$ in
+$\dot H^{1/2}$ exactly when $H(u_0)=0$. In that case they can converge
+in every Sobolev norm. No finite initial jet of helicity, even together
+with every unsigned frequency energy through time, certifies persistence
+of zero helicity uniformly over cutoffs.
+\end{proposition}
+\begin{proof}
+Add to $f$ a wave $a(\cos mz,-\sigma\sin mz,0)$ with
+$\sigma=-\operatorname{sgn}H(f)$, $a^2=2|H(f)|/m$.
+Omit the wave for zero helicity. Its curl eigenvalue is $\sigma m$,
+and orthogonality gives all three claims about $g$.
+For any lift put $w=g-f$. Its Fourier support above the cutoff
+gives $H(w)=-H(f)$ and $A(w)\ge |H(f)|$. The chosen wave attains
+equality. For $E(w)>0$ use the Fourier energies divided by $E(w)$
+as probabilities. The first and third moments of frequency magnitude
+are $A(w)/E(w)$ and $D(w)/(2E(w))$. Convexity gives the sharp cost
+\[
+ D(w) E(w)^2\ge 2 A(w)^3\ge 2|H(f)|^3.
+\]
+For nonzero imbalance equality throughout requires a single radius
+and a single chirality, and these conditions suffice. Thus even a
+vanishing energy correction can have diverging initial dissipation.
+
+More precisely, with $f=P_Nu_0$, the triangle inequality gives
+\[
+ \sqrt{2|H(f)|}-\|u_0-f\|_{\dot H^{1/2}}
+ \le \|g-u_0\|_{\dot H^{1/2}}.
+\]
+The constructed wave gives the reverse upper estimate with a plus
+in place of the minus. Hence the least distance tends to
+$\sqrt{2|H(u_0)|}$. Every strongly converging subsequence would have
+limit $u_0$ because each fixed mode eventually agrees. If $H(u_0)=0$,
+then $|H(f)|=|H(u_0-f)|\le A(u_0-f)$ decays faster than any power
+of $N$. Taking $m=N+1$, the added squared $\dot H^s$ norm is
+$2m^{2s-1}|H(f)|$, proving the simultaneous convergence.
+
+Thus a bound for the Galerkin runs from $P_Ng$, uniform over
+$H(g)=0$, $A(g)\le 2A(u_0)$ and $N$, returns the identical run
+from $P_Nu_0$. A bound depending arbitrarily on $g$, or requiring
+$H(P_Ng)=0$, would leave a gap here.
+
+For integer $r\ge1$ take frequencies $j=1,\ldots,r+1$,
+$\lambda_j=j^2$ and $c_j=1/\prod_{i\ne j}(\lambda_j-\lambda_i)$.
+Superpose the above waves with $m=j$, $\sigma=\operatorname{sgn}c_j$
+and $a^2=2|c_j|/j$. Advection vanishes. Heat evolution gives
+$H(t)=\sum_j c_j e^{-2\nu\lambda_jt}$. Comparing leading coefficients
+in Lagrange interpolation of $X^s$ gives
+$\sum_j c_j\lambda_j^s=0$ for $0\le s<r$ and $1$ for $s=r$.
+Thus the first nonzero derivative is $H^{(r)}(0)=(-2\nu)^r$.
+Replace each unit circular wave by $(\sqrt2\sin jz,0,0)$.
+This preserves the unsigned energy at each frequency for all time
+and gives a parity-fixed trajectory of identically zero helicity.
+There is a sharp converse for these shears on $d$ known distinct
+positive radii. Write $H(t)=\sum_{j=1}^d c_j e^{-2\nu\lambda_jt}$
+with $\lambda_j$ their squares. Group the signed contributions at
+each radius first. The $d$ readings $H^{(s)}(0)/(-2\nu)^s$,
+$0\le s<d$, are the moments of these grouped weights. Applying them
+linearly to the coefficients of
+$\prod_{i\ne j}(X-\lambda_i)/(\lambda_j-\lambda_i)$ returns $c_j$.
+Hence vanishing through order $d-1$ decides persistent zero.
+For $d\ge2$ the construction with $r=d-1$ shows why one fewer
+initial reading fails even with the unsigned energies given.
+The return uses fixed heat rates and recovers no phase.
+
+Even persistent zero need not imply parity. The shear
+$(\cos z+\cos 2z,0,0)$ has zero helicity throughout heat evolution,
+but oddness about any center would require $\cos a=\cos 2a=0$.
+\end{proof}
+
+\section{Which transfers can sustain a sequence of new records?}
+
+Use the unsplit ordered triples of Theorem~\ref{thm:parity_return}.
+Keep all positive transfers in $S$ and all viscous losses in $\nu D$.
+Only the negative transfers are candidates for removal. For each such
+occurrence $e=(p,q,k)$ put
+\[
+ a_e=\frac{2|T_e|}
+ {\min\{|p||q|,|q||k|,|k||p|\}\,|u_p||u_q||u_k|}.
+\]
+This is in $(0,1]$. Indeed the skew estimate gives the products
+involving $p$, and
+$\big||k|-|q|\big|\min\{|k|,|q|\}\le |q||k|$ gives the third.
+Write $E=\|u_N\|_2^2/2$, $E_0=\|u_0\|_2^2/2$.
+Let $L(s)>0$ be continuous with $\int_0^\infty ds/L(s)=\infty$.
+For example $L(s)=(e+s)\log(e+s)$ gives a double logarithm as primitive
+of $1/L$.
+
+At each instant remove a frequency if the sum of $a_e^2$ over remaining
+growing occurrences incident to it is at most $L(A)^2$. Remove those
+occurrences with it and repeat until no such frequency remains. Use the
+original coefficients throughout. Denote the remaining growth by $G_c$.
+This procedure changes the accounting only. The velocity still solves
+the full Galerkin equation.
+
+% \uses{thm:parity_return,thm:cover,cor:return}
+\begin{theorem}[Growth on record times after removing sparse interactions; Unconditional]\label{thm:records}
+Put $M(t)=\max_{0\le s\le t} A(s)$ and
+$\mathcal R=\{t:A(t)=M(t),\ \dot A(t)>0\}$. For every cutoff,
+\[
+ 0\le \int_{A(0)}^{M(T)}\frac{ds}{L(s)}
+ -\int_{\mathcal R\cap[0,T]}\frac{(G_c-S-\nu D)_+}{L(A)}\,dt
+ \le \frac{\sqrt3\,(2E_0)^{3/2}}{6\nu}.
+\]
+Thus a uniform bound on the second integral for every finite horizon
+is equivalent to global smoothness for the given smooth datum.
+Every frequency still contributing to $G_c$ must meet more than
+$L(A)^2$ growing occurrences \emph{within the remaining collection}.
+\end{theorem}
+\begin{proof}
+Any subcollection with weighted incidence strictly above threshold
+at every participating vertex survives each deletion, by induction.
+The terminal collection therefore contains every such subcollection
+and is independent of order. A fixed ordering gives measurable choices
+by finitely many comparisons.
+
+Assign each removed occurrence to the first frequency that removed it,
+choosing one slot in case of a tie. Cyclically rename the slots so the assigned frequency comes first,
+retaining the rotation as a label. The original $a_e$ gives
+$2|T_e|\le a_e |p||u_p|\,|q||u_q|\,|u_k|$
+in this order. By Cauchy--Schwarz the doubled total removed is at most
+\[
+ \Big(\sum_e a_e^2 |p|^2 |u_p|^2\Big)^{1/2}
+ \Big(\sum_e |q|^2 |u_q|^2 |u_k|^2\Big)^{1/2}
+ \le L(A)\sqrt Z\,\sqrt{6EZ}.
+\]
+Here the first sum uses the charge at deletion. In the second,
+each ordered pair $(q,k)$ fixes $p$ uniquely, with at most three
+rotation labels. Consequently
+$0\le G-G_c\le(\sqrt3/2)L(A)Z\sqrt{2E}$, even if the removed occurrences
+together touch every mode.
+
+The absolutely continuous running maximum has derivative
+$\mathbf1_{\mathcal R}\dot A$ almost everywhere. Off the contact set
+it is locally constant, and at differentiability points of contact
+in the interior its derivative agrees with that of $A$.
+On $\mathcal R$, $0<\dot A=G-S-\nu D$.
+Replacing this by $(G_c-S-\nu D)_+$ costs between zero and $G-G_c$.
+Integrate after division by $L(A)$, using
+$\dot E=-\nu Z$ and
+$3\nu\int_0^T Z\sqrt{2E}\,dt=(2E(0))^{3/2}-(2E(T))^{3/2}$.
+
+For the return from a uniform bound on $M$, note that this time
+we have no bound on $\int D$. On compact intervals before the first
+possible singularity the convergence argument of Corollary~\ref{cor:return}
+passes the $A$ bound to the smooth solution. The embedding
+$\dot H^{1/2}\subset L^3$ gives the endpoint $L^\infty_tL^3_x$
+bound. The local endpoint regularity theorem \cite[Thm.~1.4]{ESS} applies after scaling to unit viscosity in
+periodic coordinate balls up to the proposed singular time. Indeed
+the pressure with zero mean is bounded in $L^\infty_tL^{3/2}_x$ by
+the periodic double Riesz transforms of $u_i u_j$, and the energy
+inequality gives the local energy class. The smooth equations give
+the local energy inequality on the open cylinders. A finite covering
+then yields continuation. Conversely smoothness bounds $M$ uniformly
+by the same Galerkin convergence, hence bounds both integrals.
+\end{proof}
+
+In particular a failure of continuation would force a divergent
+contribution from times when the remaining interacting frequencies
+number more than $L(A)^2/3$. Indeed for a fixed vertex and a fixed
+slot, one other frequency determines the third. The other two slots
+give at most two more copies of that bound. Arbitrary values of $A$
+at isolated times do not supply this integrated growth.
+
+There is a stronger way to distribute the same allowance. Split each
+growth occurrence into fractions $\theta_{ej}\ge0$ assigned to its
+incident vertices, with total at most one. Choose one slot for each
+assigned vertex. If $\sum_e\theta_{ej}a_e^2\le L(A)^2$ at each vertex,
+the same proof, putting $\sqrt{\theta_{ej}}$ in both factors,
+pays for every assigned fraction. For a repeated vertex use just one
+of its slots. For each rotation the original ordered triple is still
+unique. Keep the unassigned fractions in $G_c$.
+
+In particular all growth can be paid for in this manner exactly when
+every subset $U$ of frequencies satisfies
+\[
+ \sum_{e\subset U}a_e^2\le L(A)^2\,\#U .
+\]
+Necessity follows by summing capacities. For sufficiency send demand
+$a_e^2$ from a source to each occurrence, then to its incident vertices
+with unrestricted capacity and from each vertex to the sink with
+capacity $L(A)^2$. For a cut with vertex set $U$ on the source side,
+only occurrences contained in $U$ can stay on that side at finite cost.
+The displayed inequality makes every cut at least the total demand.
+Max-flow min-cut gives the fractions by dividing the flows by $a_e^2$.
+Therefore the remaining integral can even be restricted to record times
+at which some subset violates the displayed inequality. On the other
+times the full growth obeys the same pointwise bound, with no choice of
+a time-dependent flow needed. The violating sets, when present, must
+be tested against the actual opposing transfers and viscosity.
+
+\paragraph{Recovering the exact unpaid growth.}
+One can include the transfer magnitudes in the cut calculation.
+Let $d_e=a_e^2$, $w_e=|T_e|/d_e$, $B=L(A)^2$, and define
+\[
+ F(s)=\max_{U}\left(\sum_{\substack{e\subset U\\ w_e>s}}d_e-B\,\#U\right).
+\]
+The empty set is allowed. The least possible remaining growth after
+fractional assignment is exactly $G_{\rm rem}=\int_0^\infty F(s)\,ds$.
+In the theorem one may replace $G_c$ by this quantity, still subtracting
+$S$ and $\nu D$ before taking the positive part.
+
+Indeed the minimum unassigned demand among edges with $w_e>s$ is
+$F(s)$ by the same cut calculation. These minima can be achieved
+simultaneously. Insert occurrences in decreasing order of $w_e$,
+maximizing the flow after each group of ties. In the residual network
+an augmenting path can reroute assignments but never needs to return
+to the source. Thus it cannot decrease any previously served amount.
+For real capacities, choose shortest augmenting paths, or take a
+maximum additional flow and decompose it into simple paths after
+discarding cycles. Previously maximal totals stay maximal.
+Integrating the unassigned demands over the thresholds multiplies
+each by its own $w_e$, proving the formula. At fixed cutoff this is
+a finite sum over intervals between distinct weights, hence measurable.
+A single cut at $s=0$ could lose the distinction between a few large
+transfers and many small ones.
+
+\section{Velocity differences on those same records}\label{sec:increments}
+
+At one time use the full field $u=u_N$. At a point $x$ compare its
+values at $x-h,x,x+h$. Here $x$ has normalized Haar measure and
+$h$ ranges over all of $\R^3$ with Lebesgue measure, using the periodic
+extension of $u$. Set $r=|h|$, $n=h/r$ for $h\ne0$ and
+\[
+ a=u(x+h)-u(x),\quad b=u(x)-u(x-h),\quad v=a+b,\quad d=a-b .
+\]
+Thus $v=2v_x(x+h)$ in the reflection notation, while
+$d=2(w_x(x+h)-w_x(x))$. Both readings refer to the same center.
+Write $P_d$ for projection onto the line through $d$, zero if $d=0$.
+Define
+\[
+ W=-n\cdot(I+2P_d)v,\quad C_2=\frac{16\pi\log 2}{3},\quad
+ C_3=\frac{2\pi^2}{3},\quad
+ c=\frac{C_2}{4\pi^2},\quad d\mu=\frac{|d|^2}{C_2 r^5}\,dx\,dh .
+\]
+
+% \uses{thm:helical_factor,thm:parity_return}
+\begin{theorem}[Critical production and dissipation at the same displacements; Unconditional]\label{thm:increments}
+The mass of $\mu$ is $Z$. At every time,
+\[
+ -\Pi=c\int W\,d\mu,\qquad D=6c\int\frac{d\mu}{r},
+ \qquad \dot A=c\int (W-6\nu/r)\,d\mu .
+\]
+\end{theorem}
+\begin{proof}
+For an even function $f$ with the indicated integrals convergent
+absolutely, polar integration for $\xi\ne0$ gives, for $s>0$,
+\[
+ \int_{\R^3}\frac{f(\xi\cdot h)}{r^{3+s}}\,dh
+ =\frac{4\pi|\xi|^s}{s+1}\int_0^\infty\frac{f(t)}{t^{1+s}}\,dt .
+\]
+For $1-\cos t$ and $s=1$ the last integral is $\pi/2$.
+For the squared second difference $f(t)=6-8\cos t+2\cos 2t$,
+integrate twice by parts. Since $f''=8(\cos t-\cos 2t)$ the last
+integrals for $s=2,3$ are $4\log 2,2\pi/3$, respectively.
+Indeed $\int_0^\infty e^{-\epsilon t}\sin(bt)\,dt/t
+=\arctan(b/\epsilon)$ by differentiation in $b$.
+The damped integral of $(\cos t-\cos 2t)/t$ is
+$\int_1^2 b/(\epsilon^2+b^2)\,db$. Dirichlet's test controls both
+tails uniformly as $\epsilon\downarrow0$, and integration by parts
+gives the stated values. Parseval now yields
+\[
+ \int\frac{|a|^2}{r^4}\,dx\,dh=4\pi^2 A,\qquad
+ \int\frac{|d|^2}{r^5}\,dx\,dh=C_2 Z,\qquad
+ \int\frac{|d|^2}{r^6}\,dx\,dh=C_3 D .
+\]
+
+Put $F(h)=\int |a|^2 a\,dx$. The nonlinear contribution to
+$\partial_t\int |a|^2\,dx$ is $-\dv_h F(h)$.
+Indeed the Leray and cutoff projections move onto the increment in
+the pairing and fix it. Before averaging, independent endpoints
+$x,y$ give the negative divergences of $|u(y)-u(x)|^2$ times the
+respective velocities. In coordinates $x,h=y-x$ the common translation
+derivative integrates to zero and the remaining velocity is $a$.
+Integrate by parts against $r^{-4}$ to obtain
+\[
+ -\Pi=-\frac1{\pi^2}\int_{\R^3}\frac{n\cdot F(h)}{r^5}\,dh .
+\]
+Here $F=O(r^3)$ at zero and is bounded at infinity, so both boundary
+terms vanish. All differentiations are valid for the finite sums,
+whose first differences and their time derivatives are $O(r)$ at zero.
+
+The vector identity
+\[
+ 4(|a|^2a+|b|^2b)-|v|^2v=|d|^2v+2(v\cdot d)d
+\]
+gives $8F(h)-F(2h)$ on averaging either side in $x$.
+Under the last integral the doubled argument contributes $4$ times
+the original integral. The remaining factor $8-4=4$ gives the sign
+and constant in $c\int W\,d\mu$. Finally $6c C_3/C_2=1$.
+\end{proof}
+
+Take the following modes together with their conjugate partners:
+\[
+ u_{(3,0,0)}=(0,1,0),\quad
+ u_{(0,4,0)}=(0,0,1),\quad
+ u_{(3,4,0)}=(0,0,-i).
+\]
+They give $A=12$, $Z=100$, $D=432$ and $\dot A=8-432\nu$.
+Reversing the velocity preserves the entire measure $\mu$ and sends
+$W$ to $-W$. The new rate is $-8-432\nu$.
+For a second finite calculation write $C(h)=8F(h)-F(2h)$.
+Integrating $n\cdot C/r^5$ by parts gives one quarter of the integral
+of $(\dv C)/r^4$. Since $\dv C(0)=0$, subtract the constant in each
+Fourier factor, pairing opposite frequencies. The first kernel above
+then yields $-\Pi=(i/16)\sum_\xi|\xi|\,\xi\cdot C_\xi$.
+
+\subsection*{Which points and scales have to contribute together?}
+With $K=64C_S^3$, for $D>0$ set
+\[
+ \rho=\frac{\nu}{4K\sqrt D},\quad
+ R=\left(\frac{4KA^{3/2}}{\nu D}\right)^{1/2},\quad
+ \beta=\frac{\nu}{4\sqrt3}\sqrt{\frac{D}{A}},\quad
+ B=\{(x,h):\rho\le r\le R,\ |d|>\beta\}.
+\]
+Use $s_\pm=\max(\pm s,0)$. Keep the full opposing contribution even
+outside $B$. Define the two remainders at each time by
+\[
+ J_X=\left(c\int_B(W-L(A))_+\,d\mu-c\int W_-\,d\mu
+              -\frac{\nu D}{4}\right)_+,\qquad
+ J_F=(G_{\rm rem}-S-\nu D)_+ .
+\]
+For $D=0$ the field is zero and both remainders are zero.
+
+% \uses{thm:records,thm:increments}
+\begin{theorem}[Simultaneous spatial and Fourier requirements at new records; Unconditional]\label{thm:joint_records}
+For every cutoff and horizon,
+\[
+ 0\le \int_{A(0)}^{M(T)}\frac{ds}{L(s)}
+ -\int_{\mathcal R\cap[0,T]}\frac{\min(J_F,J_X)}{L(A)}\,dt
+ \le \frac{\sqrt3(2E_0)^{3/2}}{6\nu}+\frac{cE_0}{\nu}.
+\]
+Thus a uniform bound on this last time integral for every finite horizon
+is equivalent to global smoothness. Its integrand can be positive only
+when some frequency subset exceeds its allowance and a set of positive
+$\mu$-measure in $B$ satisfies $W>L(A)+3\nu/(2r)$.
+\end{theorem}
+\begin{proof}
+Since $|W|\le3|v|$, three estimates suffice. At small separations,
+$\|a\|_3,\|b\|_3\le C_S r\sqrt D$ by the Fourier difference multiplier,
+so $\|d\|_3,\|v\|_3\le2C_S r\sqrt D$. At large separations the respective
+bounds for $d,v$ are $4C_S\sqrt{2A},2C_S\sqrt{2A}$. Hence
+\[
+ c\int_{r<\rho}|W|\,d\mu\le \frac{24C_S^3}{\pi}\rho D^{3/2},\qquad
+ c\int_{r>R}|W|\,d\mu\le \frac{48C_S^3}{\pi R^2}(2A)^{3/2}.
+\]
+Indeed the radial integrand is bounded by
+$3\|d\|_3^2\|v\|_3/(\pi r^3)$. Each bound costs at most $\nu D/4$.
+For small second differences use Cauchy--Schwarz across both variables,
+with $\int |v|^2 r^{-4}\,dx\,dh=8\pi^2 A$ by doubling.
+\[
+ c\int_{|d|\le\beta}|W|\,d\mu
+ \le \frac{3\beta}{4\pi^2}\sqrt{C_3D}\sqrt{8\pi^2 A}
+ =\sqrt3\,\beta\sqrt{AD}=\nu D/4 .
+\]
+These bounds cover the complement even for overlapping exclusions.
+On $B$ retain the excess above $L(A)$, paying at most $cL(A)Z$
+for the rest. The negative part everywhere stays in the formula.
+Thus $\dot A\le J_X+cL(A)Z$. On $\mathcal R$ one has
+$0\le J_F\le\dot A$, so replacing $J_F$ by the minimum costs at most
+$cL(A)Z$. Apply Theorem~\ref{thm:records} and $\nu\int_0^T Z\le E_0$.
+Finally $c\int 3\nu/(2r)\,d\mu=\nu D/4$, giving the spatial requirement.
+The subset requirement follows from the cut formula.
+\end{proof}
+
+In fact the large positive contribution can be localized to
+$B\cap\{W>L(A)+3\nu/(2r)\}$ by bounding $J_X$ above by
+$c\int_B(W-L(A)-3\nu/(2r))_+\,d\mu$.
+For each $h$ the allowed centers have Haar measure at most
+$72E/L(A)^2$, since $3|v|\ge W$ and $\|v\|_2^2\le8E$.
+Interpolation gives $D\ge 2A^3/E^2$, so
+$R\le\sqrt{2K/\nu}\,E A^{-3/4}$ and
+$\beta\ge\nu A/(2\sqrt6 E)$. For $L(s)=(e+s)\log(e+s)$ both
+the spatial fraction and the largest displacement shrink at high records.
+The equality between the two descriptions is for the integrated signed
+production. It makes no assignment of a particular Fourier triple to
+a particular point.
+
+\subsection*{How much gradient energy do these observations require?}
+On $U=B\cap\{W>L(A)\}$ take the larger of $a,b$ in norm,
+choosing $a$ on ties. Keep its ordered endpoints $y,z$ so it equals
+$u(y)-u(z)$. Denote its length by $m$ and its direction by $\eta$.
+The field selects the pairs, directions and demands. A single comparison
+field $q$ must meet them all. In the real mean-zero vector space
+$\mathcal H=\dot H^1(\T^3;\R^3)$ with norm $\|\nabla q\|_2$ set
+\[
+ Tq=\eta\cdot(q(y)-q(z)),\quad
+ Q=\min_{Tq\ge m}\|q\|_{\mathcal H}^2,\qquad
+ D_U=6c\int_U r^{-1}\,d\mu .
+\]
+Constraints hold almost everywhere for $\mu$ on $U$.
+The comparison field need not be solenoidal. At fixed time and cutoff,
+$T:\mathcal H\to L^2(U,\mu)$ is bounded by translation invariance,
+bounded density on the annulus and Poincar\'e's inequality. Thus
+representatives do not matter. The feasible set is closed, convex
+and contains $u$. For $D=0$ use empty observations and zero costs.
+
+% \uses{thm:increments,thm:joint_records,thm:ns_one_chirality_enstrophy_closure}
+\begin{theorem}[Gradient cost of the pairs selected by the flow; Unconditional]\label{thm:pairs}
+With $T^*$ the Hilbert adjoint and $C_*=4\sqrt6 C_S C_6$,
+\[
+ Q=\sup_{0\le f\in L^2(U,\mu)}
+       \left(2\int_U mf\,d\mu-\|T^* f\|_{\mathcal H}^2\right),
+ \qquad Q\le\min\left(Z,4\int_{|u-p|>\lambda}|\nabla u|^2\,dx\right)
+\]
+for every constant vector $p$, where
+$\lambda=\max(L(A)/24,\beta/8)$ for nonzero fields and $\lambda=0$ otherwise. Moreover
+\[
+ J_X\le\left(C_* Q\sqrt{D_U}-c\int W_-\,d\mu-\nu D/4\right)_+
+ \le \frac{C_*^2}{\nu}\frac{D_U}{D} Q^2 ,
+\]
+with zero quotient for zero fields. In particular, whenever $J_X>0$,
+\[
+ \frac{Q}{Z}\sqrt{\frac{D_U}{D}}>
+ \frac{\nu}{4C_*\sqrt{2A}} .
+\]
+\end{theorem}
+\begin{proof}
+Completing the square against any feasible field proves the weak dual
+bound. For the reverse take the unique minimizer $q_j$ of
+$\|q\|_{\mathcal H}^2+j\|(m-Tq)_+\|_2^2$ for integers $j\ge1$.
+Existence follows by weak lower semicontinuity and coercivity.
+Set $f_j=j(m-Tq_j)_+$. Differentiation gives $q_j=T^* f_j$.
+The minimum is at most $Q$ and equals
+$2\int mf_j\,d\mu-\|T^*f_j\|_{\mathcal H}^2-\|f_j\|_2^2/j$.
+These minima increase to $Q$: the violations tend to zero in $L^2$,
+any weak subsequential limit of the bounded minimizers is feasible
+by weak closedness of the positive cone, so its cost lies between $Q$
+and the limit of the minima by weak lower semicontinuity. This proves equality without requiring a maximizing load.
+
+On $U$, $6m\ge3|v|\ge W>L(A)$ and $2m\ge |d|>\beta$,
+so $m>4\lambda$. Subtract from $u-p$ its projection onto the closed
+ball of radius $\lambda$ and double the residual. The discarded
+difference has norm at most $2\lambda$ before doubling. Thus after
+removing its mean the doubled residual is feasible. The undoubled
+residual map is $1$-Lipschitz and zero inside the ball, with weak
+derivative of the composition zero almost everywhere on its zero set.
+This gives the asserted upper bound, also valid with $q=u$ for $Z$.
+
+For any feasible $q$ let $a_q,b_q$ be its two increments. On $U$,
+\[
+ |d|^2|v|^2\le (|a|^2+|b|^2)^2\le 4m^4
+ \le 4(|a_q|^4+|b_q|^4).
+\]
+To integrate this fourth power, put $\Psi(q)=|q|q$. The identity
+\[
+ 2(\Psi(s)-\Psi(t))\cdot(s-t)
+ =(|s|+|t|)\bigl(|s-t|^2+(|s|-|t|)^2\bigr)
+\]
+gives $|s-t|^4\le4|\Psi(s)-\Psi(t)|^2$. The first difference
+formula of Theorem~\ref{thm:increments} therefore yields
+\[
+ \int_U\frac{|d|^2|v|^2}{r^4}\,dx\,dh
+ \le 64\pi^2\|\Lambda^{1/2}\Psi(q)\|_2^2
+ \le 256\pi^2 C_S^2 C_6^2\|q\|_{\mathcal H}^4 .
+\]
+Here null sets for $\mu$ in $U$ are also null for $dx\,dh$.
+For the last inequality test against mean-zero unit $g$ in $L^2$,
+pairing $\nabla\Psi(q)$ with $\nabla\Lambda^{-3/2}g$.
+The latter has $L^3$ norm at most $C_S$ by the componentwise embedding
+and the triangle inequality in $L^{3/2}$. The former has $L^{3/2}$
+norm at most $2\|q\|_6\|\nabla q\|_2$. Smooth approximation gives the
+same inequalities on $\mathcal H$.
+
+Cauchy--Schwarz now bounds $c\int_U W\,d\mu$ by
+\[
+ \frac{3}{4\pi^2}\sqrt{C_3D_U}
+ \left(\int_U |d|^2|v|^2 r^{-4}\,dx\,dh\right)^{1/2}.
+\]
+Minimize in $q$, then complete the square in $\sqrt D$ to get the
+two bounds on $J_X$. Positivity forces $C_*Q\sqrt{D_U}>\nu D/4$.
+Use $Z^2\le 2AD$ to conclude.
+\end{proof}
+
+The adjoint sums the directed endpoint loads before taking their
+squared norm. For a finite illustration, put differences $s,t,-s-t$
+on a triangle, with cost $s^2+t^2+(s+t)^2$. The demands
+$s,t\ge1$ cost $6$, whereas $s,-t\ge1$ cost $2$. The respective
+optimal dual loads in the displayed convention are $(3,3)$ and $(1,1)$.
+Both problems have the same unoriented pairs and unit demands.
+
+For measurability use a countable family of nonnegative rational simple
+functions on rational boxes in $(x,h)$, allowing finite unions.
+Their restrictions are dense in the positive cone for each finite
+measure here. For each such load compute its adjoint norm by testing
+against a countable dense subset of the unit ball of $\mathcal H$
+made from trigonometric polynomials. All the resulting integrals are
+measurable in time. The two countable suprema therefore recover a
+measurable $Q$.
+
+Consequently one can test the time integral on records using only
+\[
+ \frac{D_U}{D}\,\frac{Q^2}{L(A)}
+\]
+restricted to $J_F>0$ and the strict product inequality above.
+Uniform boundedness suffices by Theorem~\ref{thm:joint_records}.
+Conversely smooth continuation bounds $Z$ uniformly on each compact
+time interval by Galerkin convergence, and $L$ has a positive minimum
+on the attained bounded range. The missing bound concerns the evolution
+of these joint observations over time.
+\paragraph{A record witnessed in both descriptions.}
+Use the three modes above, $N\ge5$, $\nu=1/108$ and $L\equiv1/10$.
+Initially $\dot A=4$. The four growing ordered occurrences each have
+$|T_e|=2$, $a_e^2=1/9$ and rate $18$. Indeed only the frequency
+of length three advects, with two choices of sign and two orders of
+the other slots. There are no opposing transfers. Each of the six
+vertices occurs twice. Assign $1/200$ units of demand per incidence,
+which saturates all six capacities while respecting the demands. Thus
+\[
+ J_F=8-18(6/100)-4=73/25,\qquad
+ J_X\ge4-10c>0 .
+\]
+These are strict tests on a time interval for each fixed cutoff.
+In detail, the four old terms have continuous demands and rates near
+zero time and at most $6/100$ of their combined demand can be assigned.
+The finitely many new transfers start at zero and their opposing
+contributions tend to zero. Also $J_X\ge\dot A-cL(A)Z$ and $\dot A$
+remains positive for short time. No common interval length is needed
+for this example.
+
+There is a direct spatial witness. The field at time zero is
+\[
+ u(x)=(0,2\cos(3x_1),2\cos(4x_2)+2\sin(3x_1+4x_2)).
+\]
+Take $h_0=(0,\pi/8,\pi/8)$ and the slab intersection
+$|3x_1-\pi|\le1/8$, $|4x_2|\le1/8$ modulo $2\pi$.
+At the central phases the third components at $x-h_0,x,x+h_0$
+are $2,2,-2$. Each varies by at most $2(1/8+1/4)=3/4$.
+The second component cancels in all increments. Hence
+$|a|\ge5/2$, $|b|\le3/2$, $|d|\ge1$, $W\ge15/(2\sqrt2)$.
+Here $\rho<|h_0|<R$ and $\beta<1$ (take $C_S\ge1$).
+The entire compact intersection thus lies strictly in $U$ with $a$
+selected, also for all nearby displacements. For each feasible $q$ and almost every such
+displacement,
+\[
+ 4\|\nabla q\|_2^2\ge\|q(\cdot+h)-q\|_2^2
+ \ge \int_{\rm intersection}|a|^2\,dx
+\]
+by Poincar\'e and the directional constraint. Pass to $h_0$ by continuity of translations in $L^2$ for each $q$.
+The normalized volume is $1/(64\pi^2)$, so $Q\ge25/(1024\pi^2)$.
+Reversal leaves $\mu$ unchanged yet removes these observations and
+gives $\dot A=-12$.
+
+
+\section{Which earlier transfers built the observed differences?}
+
+At a record $t$ with $J_F,J_X>0$, keep the minimizing field $q_t$
+of Theorem~\ref{thm:pairs} fixed while following the velocity backwards.
+Write $Q=Q(t)$ and $Z_0=\|\nabla u_0\|_2^2$.
+Assume $Q>16Z_0$, so $E_0>0$. Define
+\[
+ \kappa=\sqrt{Q/(32E_0)},\quad
+ \mathcal P=P P_N\mathbf1_{\{\Lambda>\kappa\}},\quad
+ \phi_t(s)=e^{-\nu(t-s)\Lambda^2}\mathcal P q_t/\sqrt Q,\quad
+ \ell_t(s)=\langle u_N(s),\phi_t(s)\rangle_{\mathcal H}.
+\]
+The heat evolution acts on the test selected at $t$.
+No reversal of the viscous velocity equation is required.
+
+% \uses{thm:records,thm:joint_records,thm:pairs}
+\begin{theorem}[Signed production over overlapping intervals preceding records; Unconditional]\label{thm:history}
+There is a last $\sigma_t<t$ with $\ell_t(\sigma_t)=\sqrt Q/2$.
+On $I_t=(\sigma_t,t]$ one has
+\[
+ \|\nabla \mathcal P u_N(s)\|_2^2> Q/4,\qquad
+ |I_t|\le\frac{4(E(\sigma_t)-E(t))}{\nu Q},\qquad
+ \int_{I_t}\!\!\int_{\T^3}
+ (u_N\otimes u_N):\nabla\Lambda^2\phi_t\,dx\,ds\ge\frac{\sqrt Q}{4}.
+\]
+For $j\in\Z$, let $O_j$ be the union of these intervals for records in
+$[0,T]$ with $2^j\le Q<2^{j+1}$. Then
+\[
+ \sum_j 2^j |O_j|
+ \le 8(E(0)-E(T))/\nu .
+\]
+\end{theorem}
+\begin{proof}
+The line $q_t+\theta(u_N(t)-q_t)$ is feasible for $\theta\le1$
+since $Tu_N(t)=m$ on every selected pair. Minimality at zero gives
+$\langle u_N(t),q_t\rangle_{\mathcal H}=Q$. The norm of the low
+frequencies of $u_N(t)$ in $\mathcal H$ is at most
+$\kappa\sqrt{2E_0}=\sqrt Q/4$. The other removed components are
+orthogonal to $u_N(t)$. Thus $\ell_t(t)\ge3\sqrt Q/4$.
+At zero, $\ell_t(0)\le\sqrt{Z_0}<\sqrt Q/4$ by contraction.
+Continuity gives the last crossing. Since $\|\phi_t(s)\|_{\mathcal H}\le1$,
+Cauchy--Schwarz gives the first inequality and integration of
+$\nu Z=-\dot E$ gives the second. Differentiating $\ell_t$ cancels the
+viscous terms exactly. The test is projected and solenoidal, so
+integration by parts gives the displayed signed integral as
+$\ell_t(t)-\ell_t(\sigma_t)$. Every contributing pair of input
+frequencies has at least one member of length greater than $\kappa/2$.
+The two inputs remain the full solution.
+
+Each union is measurable. Its interior is a countable union
+of disjoint intervals, with at most their right endpoints added.
+At a time $s\in O_j$ one has $2^j<4Z(s)$. Sum the geometric series over
+all such $j$ to obtain at most $8Z(s)$, then integrate. This charges
+all overlaps within a level once and retains the simultaneous levels.
+\end{proof}
+
+\paragraph{What still needs a time estimate.}
+Set $b=\min(J_F,J_X)/L(A)$ on records and zero elsewhere.
+For $Q\le16 Z_0$ its integral costs at most
+$16C_*^2 Z_0 E_0/\bigl(\nu^2\inf L\bigr)$ when $\inf L>0$, by
+Theorem~\ref{thm:pairs} and $Q\le Z$. Take for instance
+$L(s)=(e+s)\log(e+s)$. At higher costs, let $b_j$ restrict $b$ to
+$2^j\le Q<2^{j+1}$ and $Q>16Z_0$. On each connected component $I$
+of $O_j$ put $B_{j,I}=\int_I b_j\,dt$. For every fixed $K_0>0$,
+\[
+ 0\le\sum_{j,I}B_{j,I}
+ -\sum_{j,I}(B_{j,I}-K_0\,2^j|I|)_+
+ \le 8 K_0 E_0/\nu .
+\]
+Every positive high-cost record lies in its own interval, including
+its right endpoint. This proves the estimate even if many record
+intervals share most of their history. Together with
+Theorem~\ref{thm:joint_records}, a uniform bound on the sum of excesses
+for every horizon is equivalent to continuation. The interval estimate
+controls one power of the cost. The available upper bound for $b_j$
+still involves the second power times $D_U/(D L(A))$.
+
+\subsection*{Returning the removal test to the earlier intervals}
+
+Intervals may overlap even when their directed observations are
+orthogonal. The same removal argument that began with Fourier
+occurrences can now be applied to the histories selected by the flow.
+Keep only the records used in Theorem~\ref{thm:history}, with measure
+$d\gamma(t)=b(t)\,dt$. In $\mathcal Y=L^2([0,T];\mathcal H)$ set
+\[
+ F_t(s)=\frac{\mathbf1_{I_t}(s)\phi_t(s)}{|I_t|\sqrt{Q(t)}},
+ \qquad G(t,r)=\langle F_t,F_r\rangle_{\mathcal Y}.
+\]
+Extend by zero outside the interval. The sign is that of the integrated
+gradient pairing on the actual overlap. For instance disjoint intervals
+give zero regardless of the sizes of the two records.
+
+% \uses{thm:records,thm:history}
+\begin{theorem}[Removal of records with small total positive overlap; Unconditional]\label{thm:overlap}
+Start with the high-cost records $S_0$ just specified. For any $k>0$ set
+\[
+ S_{n+1}=\left\{t\in S_n:\int_{S_n}G(t,r)_+\,d\gamma(r)>k\right\},
+ \qquad S_\infty=\bigcap_{n\ge0}S_n .
+\]
+Then for every horizon and cutoff,
+\[
+ \gamma(S_0\setminus S_\infty)\le 8 k E_0/\nu .
+\]
+Thus for fixed $k$ and $L(s)=(e+s)\log(e+s)$ the remaining mass
+$\gamma(S_\infty)$ is uniformly bounded on every finite horizon
+exactly when the smooth solution continues globally. Each surviving
+record has positive overlap integral at least $k$ within the survivors.
+\end{theorem}
+\begin{proof}
+First check that the tests can be integrated. At fixed cutoff the
+minimizer $q_t$ is measurable as an $\mathcal H$-valued function.
+For each penalty in Theorem~\ref{thm:pairs} use a countable dense
+family and take the first field within $1/l$ of the infimum as
+$l\to\infty$. The objective is measurable in time for each field and
+continuous in the field. Strong convexity gives norm convergence to
+the penalized minimizer. As the penalty increases, the same proof
+as in Theorem~\ref{thm:pairs} gives weak convergence to the unique
+constrained minimizer and convergence of norms, hence strong convergence.
+The last crossing is measurable by taking the last $s$ with
+$\ell_t(s)\le\sqrt Q/2$, using minima of a continuous function on closed
+subintervals with endpoints given by rational times and $t$.
+At fixed cutoff $|\partial_s\ell_t|$ is uniformly bounded on these
+intervals by the maximum $\mathcal H$ norm of the projected nonlinear
+term. Hence the required rise $\sqrt Q/4>\sqrt{Z_0}$ bounds the lengths
+away from zero. If $Z_0=0$ or the maximum vanishes there are no such
+records. Thus $F_t$ is measurable and bounded in $\mathcal Y$ at each
+cutoff. No uniform bound on this maximum was used.
+
+For any measurable subset $S$ the last-crossing inequality gives
+$\langle u_N,F_t\rangle_{\mathcal Y}\ge1/2$. Consequently
+\[
+ \gamma(S)^2
+ \le \frac{4E_0}{\nu}
+       \left\|\int_S F_t\,d\gamma(t)\right\|_{\mathcal Y}^2
+ = \frac{4E_0}{\nu}\iint_{S\times S}G(t,r)\,d\gamma(t)d\gamma(r).
+\]
+Apply this to the union of the removed layers $A_n=S_n\setminus S_{n+1}$.
+The integral of $G_+$ on $A_n\times S_n$ is at most $k\gamma(A_n)$.
+By symmetry the sum of twice these bounds covers all ordered pairs
+of removed records, charging the earlier removal first. This proves
+the claim after division if the removed mass is positive. Continuity
+of the integrals along the decreasing sets gives the non-strict
+survival bound. The low-cost estimate above and
+Theorem~\ref{thm:joint_records} give the stated equivalence.
+\end{proof}
+
+In particular one can apply the signed inequality again on $S_\infty$.
+A uniform upper bound on its signed double integral divided by
+$1+\gamma(S_\infty)$ would suffice. The positive overlap used for
+removal alone discards cancellation between different histories.
+The integral includes all ordered pairs, with zero diagonal mass
+because $\gamma$ has a time density.
+
+
+\paragraph{Keeping cancellation during removal.}
+Start afresh from $R_0=S_0$, now using $G$ in place of $G_+$ at
+each step, with the same threshold. Write $R_\infty=\bigcap_n R_n$,
+$M_S=\int_S F_t\,d\gamma(t)$ and $C_n=R_n\setminus R_{n+1}$.
+Then
+\[
+ \|M_{R_n}\|^2-\|M_{R_{n+1}}\|^2
+ =2\langle M_{C_n},M_{R_n}\rangle-\|M_{C_n}\|^2
+ \le 2k\gamma(C_n).
+\]
+Telescoping and dominated convergence at each cutoff give
+\[
+ \gamma(S_0)^2\le\frac{4E_0}{\nu}
+ \left(2k\gamma(S_0)+\|M_{R_\infty}\|^2\right).
+\]
+Here it is the remaining squared norm that suffices. A bound on
+removed mass alone would have to account for the cross term with
+the survivors. Under smooth continuation, the projected nonlinear
+term is uniformly bounded in $\mathcal H$ by smooth Galerkin
+convergence, so the interval length argument gives uniformly bounded
+$\|F_t\|_{\mathcal Y}$. Thus the remaining squared norm is also
+uniformly bounded in that direction.
+
+For a finite check use seven groups of unit mass, with tests constant
+on each group. In eight orthogonal unit directions take $e_i+e_{i+1}$
+for $1\le i\le5$, then $e_7+3e_8$ and $e_7-3e_8$.
+A single vector with entries $1/4$ in the first six directions,
+$1/2$ in the seventh and zero in the eighth pairs to $1/2$ with every
+test. At $k=3$ the first five disappear from the ends in three rounds.
+The last two each have positive overlap integral $10$ and signed
+integral $10-8=2$. They survive the positive test together and leave
+in the first signed round. At threshold $12$ both rules remove them.
+Taking absolute values would give $18$ and falsely retain them.
+These groups illustrate the two removal
+rules independently of any assertion that a given collection of
+tests is realized by a fluid trajectory.
+
+\section{What changes when the velocity selects the entire observation?}
+
+Keep the same $U$, the same signed production and the same records.
+Theorem~\ref{thm:pairs} chose the larger increment before asking for
+a comparison field. We can let the simultaneous increments on the whole
+region determine one linear functional. Write
+\[
+ d\sigma=r^{-4}\,dx\,dh,\qquad s^4=|a|^4+|b|^4,\qquad
+ X=\int_U s^4\,d\sigma .
+\]
+In $\mathcal H$ let $g$ represent the functional
+\[
+ \langle g,q\rangle_{\mathcal H}
+ =\int_U (|a|^2a\cdot a_q+|b|^2b\cdot b_q)\,d\sigma .
+\]
+Here $a_q,b_q$ use the original three points. Thus all signs, lifts and
+repeated endpoints enter before the norm. For $X>0$ define
+\[
+ q^\circ=\frac{Xg}{\|g\|_{\mathcal H}^2},\quad
+ Q^\circ=\|q^\circ\|_{\mathcal H}^2,\qquad
+ \eta^\circ=\frac{(W-L(A))|d|}{3s^2},\qquad
+ D^\circ=6c\int_U(\eta^\circ)^2\,r^{-1}\,d\mu .
+\]
+Use zero costs and field for $X=0$. Only values on $U$ enter the last
+definition. In particular $\eta^\circ$ is a scalar.
+
+% \uses{thm:increments,thm:joint_records,thm:pairs,thm:history,thm:overlap}
+\begin{theorem}[One gradient test from the simultaneous increments; Unconditional]\label{thm:whole}
+The unique least gradient cost for $\langle g,q\rangle_{\mathcal H}\ge X$
+is $Q^\circ\le Z$, and $\langle u,q^\circ\rangle_{\mathcal H}=Q^\circ$.
+We have $0\le D^\circ\le D_U$ and
+\[
+ J_X\le\left(\frac{C_*}{2}Q^\circ\sqrt{D^\circ}
+             -c\int W_-\,d\mu-\frac{\nu D}4\right)_+
+ \le \frac{C_*^2}{4\nu}\frac{D^\circ}{D}(Q^\circ)^2 .
+\]
+The quotient is zero for zero fields. The interval and removal conclusions
+of Theorems~\ref{thm:history} and~\ref{thm:overlap} hold also with
+$q^\circ,Q^\circ$, recomputing the projected tests and intervals.
+One may use whichever of the two upper bounds on $J_X$ is smaller
+at each record, with its own minimizing field.
+\end{theorem}
+
+\begin{proof}
+Writing $A_1=|a|^2$, $A_2=|b|^2$, the unit direction $n$ gives
+\[
+ |d|^2 W^2\le |d|^2|v|^2+8(d\cdot v)^2
+ =9s^4-14A_1A_2-4(a\cdot b)^2 .
+\]
+Indeed $(I+2P_d)^2=I+8P_d$. This gives the bound on $D^\circ$.
+The coefficient nine is attained before subtracting $L$ when $b=0$
+and $a$ is opposite to $n$. At equal nonzero lengths the ratio to
+$s^4$ is at most two. Merely knowing the larger length loses this
+distinction and the sign of $W$.
+
+For $X(q)=\int_U(|a_q|^4+|b_q|^4)\,d\sigma$ the first difference
+estimate for $\Psi(q)$ in Theorem~\ref{thm:pairs} gives
+\[
+ X(q)\le 16\pi^2\|\Lambda^{1/2}\Psi(q)\|_2^2
+ \le 64\pi^2 C_S^2 C_6^2\|q\|_{\mathcal H}^4 .
+\]
+Indeed each increment contributes at most four times the first
+difference integral of $\Psi(q)$ after extending to all displacements.
+H\"older bounds the functional by $X^{3/4}X(q)^{1/4}$, proving boundedness.
+Its value at $u$ is $X$, so $g$ is nonzero when needed. Projection onto
+the half-space gives the stated field, cost and equality. Every feasible
+field satisfies $X(q)\ge X$. No pointwise constraint at any selected
+endpoint was used.
+
+Since $6c/C_2=1/C_3$, Cauchy--Schwarz on the original region gives
+\[
+ c\int_U(W-L(A))\,d\mu
+ =\frac3{4\pi^2}\int_U\frac{\eta^\circ |d|s^2}{r^5}\,dx\,dh
+ \le \frac3{4\pi^2}\sqrt{C_3D^\circ}\sqrt X .
+\]
+Substitute $X(q^\circ)$ for the upper bound on $X$. This yields
+$2\sqrt6 C_SC_6=C_*/2$. Retain the opposing contribution and
+complete the square in $\sqrt D$. The factor of four in the second
+estimate compares coefficients. The two gradient costs have different
+constraints, so we keep both estimates.
+
+For the time return, $g$ is measurable by expansion in a fixed
+countable orthonormal basis and measurability of the displayed
+integrals. Thus the field and either selection by the smaller bound
+are measurable, with ties resolved by the original choice. For example
+use $Q^\circ$ when $(Q^\circ)^2D^\circ<4Q^2D_U$.
+At every selected time the exact gradient pairing equals the selected
+cost $Q'$ and $Q'\le Z$. These are the two input facts needed for
+the high frequency projection, the last crossing and the low-cost
+estimate. At $Q'\le16Z_0$ the common bound
+$J_X\le C_*^2 (Q')^2/\nu$ suffices. At larger cost the heat derivative
+still acts against the full solenoidal nonlinear term. All active
+tests have the same lower pairing with the same velocity, so the
+overlap estimates include cross terms between the selections.
+\end{proof}
+
+\paragraph{What the neglected directions cost.}
+The nonnegative quantity $Z-Q^\circ$ equals
+$\|u-q^\circ\|_{\mathcal H}^2$. More information is available even
+at fixed $X$. On $X>0$ put
+\[
+ \alpha=\frac{\sqrt X}{8\pi C_SC_6 Q^\circ},\qquad
+ \tau=\frac{\int_U \eta^\circ |d|s^2 r^{-5}\,dx\,dh}
+             {\sqrt{C_3 D^\circ X}} .
+\]
+Both lie in $(0,1]$. The positive term before cancellation is exactly
+$(C_*/2)\alpha\tau Q^\circ\sqrt{D^\circ}$. Thus $J_X>0$ forces
+\[
+ \alpha\tau\,\frac{Q^\circ}{Z}\sqrt{\frac{D^\circ}{D}}
+ >\frac{\nu}{2C_*\sqrt{2A}}.
+\]
+Here $Z^2\le2AD$ as before. Also, on records with $J_F>0$
+and this strict inequality, it suffices to control the time integral of
+\[
+ \frac{(\alpha\tau)^2}{L(A)}\,\frac{D^\circ}{D}(Q^\circ)^2 .
+\]
+Use zero outside that set. This follows by completing the square
+with both factors retained. Smooth continuation bounds the same
+integral by the uniform bound on $Z$ on compact time intervals.
+This leaves the duration of simultaneous large contributions open.
+
+\paragraph{Why the addresses enter before the norm.}
+For a finite control take the mean-zero vector
+$(1,-5,3,1)/2$ with Euclidean cost. Write $a,b,c$ locally for
+the rows $e_1-e_2,e_2-e_3,e_3-e_1$ and use the three observations
+$(a,b),(c,a),(b,c)$ with masses $1,3/2,2$. In the first observation
+alone replace $a$ by $e_4-e_2$. Every slot value is unchanged.
+In both cases $X=974$ and the sum of separately squared loads agrees.
+Summing the loads first gives costs $1897352/219313$ and
+$1897352/215317$, respectively (NS11). The first and fourth
+entries coincide in value but act at different addresses.
+This finite geometry tests the calculation independently of
+realizability by a periodic flow.
 
 \section{Cutoff-uniform trajectory return}
 The detailed proof, explicit Fourier construction, and independent replay are in
@@ -559,16 +1623,42 @@ and each unit of demand pays $2/d=18$ units of production. After this
 assignment and viscosity the growing field has $8-18(6/100)-4=73/25$
 left. These are initial rates for the specified field.
 
-\section{Open unforced periodic regularity frontier}\label{sec:open}
-Proposition~\ref{prop:cubes} proves that no static or short-interval ($h\downarrow0$) estimate on the unit kinetic sphere can control $-\Pi/\nu D$ uniformly. Together with Theorems~\ref{thm:one_half_closure}, \ref{thm:ns_vandermonde_excursion}, \ref{thm:ns_ten_interrogative_eversion}, and \ref{thm:ns_one_chirality_enstrophy_closure} and Proposition~\ref{prop:waleffe_d4}, the exact open regularity problem is sharpened cleanly:
+\section{Open regularity frontier}\label{sec:open}
+The thickened cubes obstruct a static absorption bound at unit kinetic energy.
+The parity return asks for a time estimate with the feedback present.
+On the invariant subspace the feedback vanishes and the original target
+is exactly half the total dissipation. Theorem~\ref{thm:records} leaves the integral over record
+times of $(G_{\rm rem}-S-\nu D)_+/L(A)$, with the full complement
+present in every Fourier coefficient. Theorem~\ref{thm:joint_records}
+allows the smaller of this rate and $J_X/L(A)$ on each such record.
+Theorem~\ref{thm:pairs} gives a test using the gradient cost of the
+observed pairs and the fraction of dissipation they carry.
+Theorem~\ref{thm:history} bounds the total weighted length of the
+preceding intervals and leaves the summed excess on their components.
+Theorem~\ref{thm:overlap} instead returns the removal test to the
+directed histories themselves, leaving the mass supported by their
+mutual positive overlaps. Retaining the signs gives the alternative
+of controlling the squared norm of the surviving sum. Theorem~\ref{thm:whole} keeps both increments and all their
+addresses. It gives the same interval and overlap returns with a new
+gradient test, still requiring a bound on its growth over time.
+The balancing construction gives
+a second route via uniformity over zero-helicity lifts.
 
-% \uses{thm:ns_trajectory_return,thm:ns_returned_family,thm:ns_multi_reference,thm:ns_many_packets,thm:ns_late_return,thm:ns_one_chirality_enstrophy_closure,prop:cubes}
-\begin{remark}[Exact Open Frontier; Open]\label{open:ns_endpoint}
 Establish a cutoff-uniform trajectory bound on the early interval $[0,T_0]$ of Theorem~\ref{thm:ns_late_return} for arbitrary smooth data, for example by guaranteeing a passing finite certificate in Theorem~\ref{thm:ns_trajectory_return}. Either the earlier one-chirality criteria or the signed high/high primitive bound of the supplement suffices. The separated nonlinear families pass. The reversible regular carrier and the weighted chiral bound for every original datum do not establish the unweighted original-data estimate. A general passage is not proved. Parity-fixed data form only a proper subscene and $H(0)=0$ alone is not dynamically preserved.
+
+% \uses{thm:one_half_closure,prop:waleffe_d4,prop:cubes,thm:ns_vandermonde_excursion,thm:ns_ten_interrogative_eversion,thm:ns_one_chirality_enstrophy_closure,cor:return,prop:balance,thm:records,thm:joint_records,thm:pairs,thm:history,thm:overlap,thm:whole,thm:ns_trajectory_return,thm:ns_returned_family,thm:ns_multi_reference,thm:ns_many_packets,thm:ns_late_return}
+\begin{remark}[Exact Open Frontier; Open]\label{open:ns_endpoint}
+For every smooth mean-zero divergence-free datum on the periodic three-torus, every positive viscosity and every finite time horizon, bound the time integral of the least chiral or reflected dissipation uniformly in the Galerkin cutoff.
+
+With $u_N(0)=P_Nu_0$, $D(f)=\|\Lambda^{3/2}f\|_2^2$ and $v_a(x)=(u_N(x)-u_N(2a-x))/2$, prove
+\[\sup_N\int_0^T\min\{D(u_{N,+}),D(u_{N,-}),\min_a D(v_a)\}\,dt<\infty.\]
+The bound may depend on the datum, viscosity and horizon. Equivalently bound the integrated minimum dissipation cost of the unsplit signed transfer cover. The known uniform late-time bound reduces the outstanding estimate to the early interval. The feedback from the complementary field must be retained.
+
+This would give global periodic smoothness and uniqueness. An estimate only for parity-fixed initial data would still require a return controlling that feedback.
 \end{remark}
 
 \section*{Verification}
-The newer trajectory-return results are analytic proofs with independent arithmetic replay, not Lean PDE proofs. The pure-\texttt{Init} Lean~4 kernel (\path{lean/NavierStokesKernel/HelicalInvolution.lean}, zero \texttt{sorry}, zero external dependencies) verifies the 3D Lamb-helical identity, helicity-flux vanishing, Waleffe homochiral zero and heterochiral triangle bound, all-exponent Vandermonde/enstrophy sign-lock and isosceles annihilation, everted $3\times3$ determinant and $\dot H^{3/2}$ dissipation-ratio identities, Young-absorption and Leray-coupled one-chirality enstrophy closure, chiral-surplus conservation, one-half closure bound, and $D_4$ parity-helicity anticommutation. The standalone verifiers (\path{explore/verification/verify_helical_involution.py} and \path{explore/verification/verify_ten_interrogative_eversion.py}) check `NS1`--`NS6`: exact rational identities, Arb enclosures for $d=1/100$, live 3D Galerkin chiral-surplus conservation, energy-preserving helicity-breaking failing twin, all-exponent Vandermonde/excursion separation, Leray-coupled enstrophy closure, and the $244$-triad minimal-packing auto-solver.
+The pure-\texttt{Init} Lean kernel verifies integer identities and inequality steps, including cleared triad ratios, the componentwise cubic identity and the comparison of remainders. The companion programs check exact finite algebra, interval bounds for the cubes, sampled Galerkin evolution, signed transfer accounting, the distinction between initial and persistent helicity, cubic shift coefficients, radial integrals, a spatial region, two finite directed costs, the stress sign and both overlap rules. The Sobolev, compactness and continuation arguments are given in the text. The cofactor determinant uses the opposite orientation to $W_s$. In the packing test $\langle r,Vr\rangle=2H$, with $r=\Lambda^{1/2}u$.
 
 \begin{thebibliography}{15}
 \bibitem{FGT} C.~Foias, C.~Guillop\'e and R.~Temam, \emph{New a priori estimates for Navier--Stokes equations in dimension 3}, Comm. Partial Differential Equations \textbf{6} (1981), 329--359.

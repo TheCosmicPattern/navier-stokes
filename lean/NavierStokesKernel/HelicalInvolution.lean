@@ -8,7 +8,7 @@ exact algebraic core of the helical involution `V = Lambda^{-1} curl` on
 1. Exact Waleffe critical-flux symbol `W_crit(k, p, q; s_k, s_p, s_q)`:
    - vanishes identically on both homochiral triples `(+,+,+)` and `(-,-,-)`;
    - factors as `2 * q * (p - k)` (up to permutation and sign) on every
-     heterochiral triple, strictly bounded by `2 * q^2` via the triangle
+     heterochiral triple, bounded by `2 * q^2` via the triangle
      inequality `|p - k| <= q`.
 2. Exact helical energy / helicity splitting (`A = A_+ + A_-`, `H = A_+ - A_-`)
    and chiral-surplus conservation (`A_+(T) + intD_+ = H(0) + A_-(T) + intD_-`),
@@ -280,5 +280,87 @@ theorem one_chirality_enstrophy_closure_step
   have h2 : intZminZ ≤ M * E0_over_nu := Int.le_trans hHold h1
   have h3 : K * intZminZ ≤ K * (M * E0_over_nu) := Int.mul_le_mul_of_nonneg_left h2 hK
   omega
+
+/-- Interchanging the two advected Fourier slots replaces a derivative
+by a difference of lengths, after clearing the factor two in the average. -/
+theorem skew_transfer_pair (k q a b : Int) (h : a + b = 0) :
+    k * a + q * b = (k - q) * a := by
+  have hb : b = -a := by omega
+  rw [hb]
+  grind
+
+/-- Two growing transfers sharing a mode. Integer coordinates include
+rational covers after scaling the right hand side by their denominator. -/
+theorem shared_mode_dual (a b c d e scale : Int)
+    (h₁ : scale ≤ a + b + c) (h₂ : scale ≤ a + d + e) (hs : 0 ≤ scale) :
+    scale * scale ≤ 2 * (a*a + b*b + c*c + d*d + e*e) := by
+  have sq (x : Int) : 0 ≤ x*x := by
+    by_cases h : 0 ≤ x
+    · exact Int.mul_nonneg h h
+    · have hx : 0 ≤ -x := by omega
+      have hid : x*x = (-x)*(-x) := by grind
+      rw [hid]
+      exact Int.mul_nonneg hx hx
+  have hlin := Int.mul_le_mul_of_nonneg_left
+    (show 2*scale ≤ 2*a + b + c + d + e by omega) hs
+  have cert :
+      8 * (2*(a*a+b*b+c*c+d*d+e*e)-scale*scale) =
+      4*(2*a-scale)*(2*a-scale) + (4*b-scale)*(4*b-scale) +
+      (4*c-scale)*(4*c-scale) + (4*d-scale)*(4*d-scale) +
+      (4*e-scale)*(4*e-scale) +
+      8*(scale*(2*a+b+c+d+e) - scale*(2*scale)) := by grind
+  have h1 := sq (2*a-scale)
+  have h2 := sq (4*b-scale)
+  have h3 := sq (4*c-scale)
+  have h4 := sq (4*d-scale)
+  have h5 := sq (4*e-scale)
+  rw [Int.mul_assoc 4 (2*a-scale) (2*a-scale)] at cert
+  omega
+
+/-- Removing paid growth cannot change the positive net growth by more
+than the amount removed. Applies to scaled rational transfers. -/
+theorem record_remainder (growth removed losses : Int) (h : 0 ≤ removed) :
+    0 ≤ max (growth-losses) 0 - max (growth-removed-losses) 0 ∧
+    max (growth-losses) 0 - max (growth-removed-losses) 0 ≤ removed := by
+  omega
+
+/-- Weighted minimum on the joint scene without division. -/
+theorem chiral_product (dp dm zp zm : Int) (hp : 0 ≤ zp) (hm : 0 ≤ zm) :
+    (zp + zm) * min (dp * zm) (dm * zp) ≤ (dp + dm) * zp * zm := by
+  have h1 := Int.mul_le_mul_of_nonneg_left (Int.min_le_left (dp * zm) (dm * zp)) hp
+  have h2 := Int.mul_le_mul_of_nonneg_left (Int.min_le_right (dp * zm) (dm * zp)) hm
+  rw [Int.add_mul]
+  exact Int.le_trans (Int.add_le_add h1 h2) (Int.le_of_eq (by grind))
+
+theorem chiral_product_saving (p m : Int) :
+    min p m * (p + m) - p*m = min p m * min p m := by
+  by_cases h : p ≤ m
+  · rw [Int.min_eq_left h]
+    grind
+  · rw [Int.min_eq_right (by omega : m ≤ p)]
+    grind
+
+/-- One coordinate in the squared norm, tested against one component
+of the increment. Summing over coordinates gives the vector identity. -/
+theorem increment_polarization (a b x y : Int) :
+    4*(a*a*x + b*b*y) - (a+b)*(a+b)*(x+y) =
+    (a-b)*(a-b)*(x+y) + 2*(a+b)*(a-b)*(x-y) := by grind
+
+/-- Signed remainder on record times, for cleared rational costs. -/
+theorem record_intersection (rate fourier physical paid : Int)
+    (hf : 0 ≤ fourier) (hp : 0 ≤ physical) (h : fourier ≤ rate)
+    (hb : rate ≤ physical + paid) (hc : 0 ≤ paid) :
+    0 ≤ min fourier physical ∧ 0 ≤ rate - min fourier physical ∧
+    rate - min fourier physical ≤ rate - fourier + paid := by omega
+
+/-- One coordinate of the signed removal identity. -/
+theorem signed_layer (before removed : Int) :
+    before*before - (before-removed)*(before-removed) =
+    2*removed*before - removed*removed := by grind
+
+/-- The heat terms cancel in each projected Fourier component. -/
+theorem adjoint_heat (state test rate forcing : Int) :
+    (forcing - rate*state)*test + state*(rate*test) =
+    forcing*test := by grind
 
 end NavierStokesKernel

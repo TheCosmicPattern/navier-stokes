@@ -1,14 +1,22 @@
 # Navier–Stokes — chiral balance and nonlinear trajectory bounds
 
-**The two helical halves of a 3D incompressible flow receive exactly the same nonlinear critical-energy transfer, even when their magnitudes differ.** The signed energy-plus-dissipation difference is conserved. This makes the native interactions—not merely a scalar energy balance—available for further inference.
+**The two helical halves of a 3D incompressible flow receive exactly the same nonlinear critical-energy transfer, even when their magnitudes differ.** Their signed energy-plus-dissipation difference is conserved. Helicity itself can start at zero with $H'(0)=-6\nu$. Two smooth periodic flows can even agree in every frequency's energy for all time and in any prescribed finite number of initial helicity derivatives, yet disagree later in helicity.
 
 Keep every nonlinear interaction, not merely the individual wave packets. Arbitrary-amplitude profiles in different planes admit a global critical bound; every smooth datum has a reversible, norm-preserving regular carrier; even the original arbitrary-data flow admits an all-time weighted chiral budget. Universal unweighted regularity of the original unforced periodic flow remains unproved here.
+
+In the [three-mode example](arxiv_submission/NavierStokes_Residual.tex#L928), reversing the velocity preserves every mode’s energy and every squared second difference. At viscosity $1/108$ the rate of change of critical energy goes from $4$ to $-12$. The first field selects pairs of points whose velocities differ by at least $5/2$ in a specified direction. The reversed field drops those observations.
+
+[The uniform time estimate remains open](OPEN_STATEMENTS.md). The paper follows a possible singularity back through the flow in three steps.
+
+1. **Which interactions drive a new record?** Two Fourier triples sharing one mode can cost $1/2$ to cover. Counting the shared loads separately gives a false lower bound of $2/3$. At new records, assigning growing transfers to modes within their allowances costs at most $\sqrt{3}(2E_0)^{3/2}/(6\nu)$ in the transformed record integral. Finite cuts give the exact remainder before opposing transfers and viscosity.
+2. **Where do the differences occur?** Reflect the flow about each center. Its odd part determines a linear evolution for the even part given the initial field. Returning the even part retains the feedback that disappears on symmetric inputs. A bound on the integrated dissipation of the odd part would suffice even with a different center at each time. [Theorems 15–17](arxiv_submission/NavierStokes_Residual.tex#L645) measure how much gradient energy one field needs to satisfy all the selected pairs together. [Theorem 20](arxiv_submission/NavierStokes_Residual.tex#L1163) keeps both increments at every selected center. The angular factor and the joint load give a second cost. Compare the complete bounds before choosing the history to follow.
+3. **When were they built?** Each sufficiently costly record selects a test of the preceding flow. [Theorems 18–19](arxiv_submission/NavierStokes_Residual.tex#L972) follow those tests through overlapping intervals. At threshold $k$, kinetic energy bounds the record mass removed over **all rounds together** by $8kE_0/\nu$. The remaining question is how much growth the mutually supporting histories can sustain.
+
+Run `./verify_all.sh` with Python 3, NumPy, python-flint, the Lean toolchain in `lean/lean-toolchain` and Tectonic. The run checks the manifest, numerical and exact examples, Lean, companion copies and open statement, then builds the PDF and dependency graph in `_site/`.
 
 On an exact unforced shear, [energy readings determine the occupied-shell count](docs/analysis/trajectory_return.md#let-the-energy-readings-discern-how-many-shells-are-occupied) whenever their sum-time Gram rank is deficient, even without an assumed finite support bound. Energy and helicity together then recover the occupied frequencies and chiral energies.
 
 [Full nonlinear trajectory theorem](docs/analysis/trajectory_return.md) · [Work a small example](examples/worked_run.py) · [Review and verification](FOR_REVIEWERS.md) · [Open statements](OPEN_STATEMENTS.md)
-
-Verify: `./verify_all.sh` (Lean 4 algebra, exact arithmetic and Galerkin checks, manifest, PDF and theorem ledger).
 
 ## Start here: three ways to return the trajectory
 
@@ -38,8 +46,8 @@ Split any mean-zero divergence-free velocity field $u$ on $\mathbb{T}^3 = (\math
    No single-chirality singularity can occur: any finite-time blowup at $T^*$ forces both chiral totals to diverge at the exact same rate with difference locked to $H(0)$.
 3. **One-half helical dissipation closure (`Theorem 3`):**
    $$\sup_{0 \le t \le T} A(t) \;\le\; A(0)\exp\!\left(\frac{4 C_S^6}{\nu}\int_0^T \min\bigl(D_+(t), D_-(t)\bigr)\,dt\right).$$
-   Controlling only $\min(D_+, D_-)$ in $L^1_t$ (or only one chirality in $L^4_t\dot{H}^1$) bounds **both** halves and closes Prodi–Serrin $(4, 6)$ smoothness and uniqueness. Every helicity-breaking averaged model fails this mechanism.
-4. **$D_4$ parity lock & instantaneous obstruction (`Propositions 4–5`):** Spatial parity $P_{\mathrm{par}}u(x) = -u(-x)$ anticommutes with $V$ ($P_{\mathrm{par}}V = -V P_{\mathrm{par}}$), locking $A_+ \equiv A_-$ on the parity-fixed sector (strictly stronger than instantaneous $H=0$), while thickened 6-mode solenoidal frequency cubes prove $-\Pi(u_K)/D(u_K) \ge c\sqrt{K}$ (certified in Arb ball arithmetic), ruling out static energy-sphere bounds and isolating the exact open regularity frontier.
+   Controlling only $\min(D_+, D_-)$ in $L^1_t$ (or only one chirality in $L^4_t\dot{H}^1$) bounds **both** halves and closes Prodi–Serrin $(4, 6)$ smoothness and uniqueness. The explicit helicity-breaking control in NS4 loses the chiral balance.
+4. **$D_4$ parity lock & instantaneous obstruction (`Propositions 4–5`):** Spatial parity $P_{\mathrm{par}}u(x) = -u(-x)$ anticommutes with $V$ ($P_{\mathrm{par}}V = -V P_{\mathrm{par}}$), locking $A_+ \equiv A_-$ along parity-fixed trajectories, while thickened 6-mode solenoidal frequency cubes prove $-\Pi(u_K)/D(u_K) \ge c\sqrt{K}$ (certified in Arb ball arithmetic), ruling out static energy-sphere bounds and isolating the exact open regularity frontier.
 
 ```bash
 python3 -B examples/worked_run.py    # < 0.1s concrete tour + failing twin
@@ -47,6 +55,12 @@ python3 -B examples/worked_run.py    # < 0.1s concrete tour + failing twin
 ```
 
 ---
+
+## What stays the same when the phase changes?
+
+In Proposition 5, multiplying the first two positive frequency packets by $i$ and using conjugates at negative frequencies makes the field odd. Reversing the resulting field keeps spatial parity and every modal energy, but reverses the cubic flux. The same scalar data therefore allow opposite fluxes and different initial rates of change of $A$. [Theorem 2C(4)](https://github.com/TheCosmicPattern/relational-distinction/blob/main/RH_UNIFIED_MANUSCRIPT.md) asks which target these readings determine.
+
+Theorem 8 uses both estimates on **the same trajectory**. The integral cost $Z_+Z_-$ saves exactly $\min(Z_+,Z_-)^2$ pointwise over the earlier integrand. This halves the cost on parity-fixed trajectories. Both tests require the same integrability. [The open estimate](OPEN_STATEMENTS.md) still needs control over time for each datum.
 
 ## 2. Theorem Ledger & Standing
 
@@ -68,17 +82,30 @@ python3 -B examples/worked_run.py    # < 0.1s concrete tour + failing twin
 | `thm:ns_planar_packets` | Globally interacting nonlinear planes of arbitrary individual amplitude | **unconditional stated family** | [Proof and exact replay](docs/analysis/trajectory_return.md#arbitrary-amplitude-nonlinear-scenes-in-different-planes) |
 | `thm:ns_regular_carrier` | Every smooth datum has a norm-preserving involutive regular carrier | **unconditional carrier theorem** | [Proof and heat-generator failing twin](docs/analysis/trajectory_return.md#every-datum-has-a-lossless-regular-carrier) |
 | `thm:ns_weighted_return` | Original-data weighted chiral total variation, uniform in time and cutoff | **unconditional** | [Proof and exact moving-coordinate identity](docs/analysis/trajectory_return.md#6-an-all-data-signed-trajectory-bound-on-the-original-scene) |
-| `open:ns_endpoint` | Trajectory-coupled bound on $\sup_t \min(Z_+, Z_-)$ or $\int_0^T \min(D_+, D_-)\,dt$ for arbitrary smooth data on the early interval | **open** | Explicitly isolated (`LTX-0` enforced) |
+| `thm:parity_return` | Recover arbitrary data via the parity equation with memory. Centers may change in the estimate. | **unconditional** | NS7 checks feedback and 16 translations. |
+| `thm:cover` | Signed transfer cover with a viscous allowance | **unconditional** | NS7 and Lean `skew_transfer_pair` |
+| `cor:dual` | Least cost equals the largest normalized squared load certificate | **unconditional** | NS7 and Lean `shared_mode_dual` for two triples |
+| `cor:return` | Equivalence with continuation through each finite horizon | **unconditional** | Analytic proof in the paper |
+| `prop:balance` | Sharp cost and limiting distance of zero-helicity lifts. With $d$ known shear radii the first $d$ moments decide persistent zero | **unconditional** | NS7 tests equality, strict gaps and moment inversion on 2–17 radii |
+| `thm:records` | Growth at new records, energy allowance and the exact remaining integral | **unconditional** | Analytic proof, NS7 checks a physical triad and 48 finite assignment problems |
+| `thm:increments` | The second difference weights both signed production and viscous loss | **unconditional** | NS8 checks 24 triads, NS9 encloses two radial integrals. Lean checks the cubic identity. |
+| `thm:joint_records` | Kinetic energy pays for restricting the record integral to simultaneous spatial and Fourier requirements | **unconditional** | Lean checks the comparison of remainders. The proof integrates the energy identity. |
+| `thm:pairs` | Minimum gradient cost of the directed pairs, its dual and the required dissipation fraction | **unconditional** | NS9 checks the phase region and two finite dual certificates. The continuum proof is analytic. |
+| `thm:history` | Signed production before high-cost records and a bound on overlapping intervals | **unconditional** | NS10 and Lean check the heat cancellation. The interval argument is analytic. |
+| `thm:overlap` | Remove records by their positive overlaps or retain signs in the squared norm | **unconditional** | NS10 compares both rules on seven groups. Lean checks the signed identity. |
+| `thm:whole` | Sum both increment loads over the full region and return the resulting field to the earlier intervals | **unconditional** | NS11 checks the angular identity and two finite configurations with identical slot values. The time bound remains open. |
+| `open:ns_endpoint` | Bound the integrated minimum cost uniformly in the cutoff for every smooth datum | **open** | LTX-0 checks agreement of the statement across files |
 
 ---
 
 ## 3. Navigation
 
 - **Manuscript:** [`arxiv_submission/NavierStokes_Residual.tex`](arxiv_submission/NavierStokes_Residual.tex)
-- **Reviewer Guide (10-minute audit):** [`FOR_REVIEWERS.md`](FOR_REVIEWERS.md)
+- **Reviewer Guide:** [`FOR_REVIEWERS.md`](FOR_REVIEWERS.md)
 - **Scene-as-Carrier Audit & Failing Twins:** [`SCENE.md`](SCENE.md)
 - **Pure-`Init` Lean 4 Kernel:** [`lean/NavierStokesKernel/HelicalInvolution.lean`](lean/NavierStokesKernel/HelicalInvolution.lean)
 - **Exact + Arb + Galerkin Verifier:** [`explore/verification/verify_helical_involution.py`](explore/verification/verify_helical_involution.py)
+- **Moving centers, dual certificates and velocity differences:** [NS7–NS11](explore/verification/verify_parity_return.py)
 - **Governance & Open Frontier:** [`OPEN_STATEMENTS.md`](OPEN_STATEMENTS.md) · [`docs/governance/THEOREM_DAG.json`](docs/governance/THEOREM_DAG.json) · [`NOTATION.md`](NOTATION.md) · [`ERRATA.md`](ERRATA.md) · [`OUTSIDE_REPORTS.md`](OUTSIDE_REPORTS.md)
 
 Part of the [Relational Distinction](https://github.com/TheCosmicPattern/relational-distinction) & [Collatz](https://github.com/TheCosmicPattern/collatz) verified mathematical repository architecture.

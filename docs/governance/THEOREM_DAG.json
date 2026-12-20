@@ -30,7 +30,7 @@
       ]
     },
     "prop:cubes": {
-      "name": "Instantaneous energy-sphere obstruction (thickened cubes)",
+      "name": "Instantaneous parity-fixed energy-sphere obstruction (thickened cubes)",
       "standing": "unconditional",
       "deps": [
         "prop:waleffe_d4"
@@ -53,7 +53,7 @@
       ]
     },
     "thm:ns_one_chirality_enstrophy_closure": {
-      "name": "Non-exponential Leray-coupled one-chirality enstrophy closure (sup_t min(Z_+, Z_-) < inf)",
+      "name": "Product estimate and non-exponential Leray-coupled one-chirality enstrophy closure (sup_t min(Z_+, Z_-) < inf)",
       "standing": "unconditional",
       "deps": [
         "thm:helical_factor",
@@ -117,20 +117,137 @@
         "thm:helical_factor",
         "thm:chiral_surplus"
       ]
+    },
+    "thm:parity_return": {
+      "name": "Arbitrary data via parity with memory and moving centers",
+      "standing": "unconditional",
+      "deps": [
+        "prop:waleffe_d4",
+        "thm:one_half_closure"
+      ]
+    },
+    "thm:cover": {
+      "name": "Weighted cover of growing transfers with signed remainder",
+      "standing": "unconditional",
+      "deps": [
+        "thm:parity_return",
+        "thm:ns_ten_interrogative_eversion"
+      ]
+    },
+    "cor:dual": {
+      "name": "Exact dual cost including repeated incidences",
+      "standing": "unconditional",
+      "deps": [
+        "thm:cover"
+      ]
+    },
+    "cor:return": {
+      "name": "Equivalence with continuation on arbitrary smooth data",
+      "standing": "unconditional",
+      "deps": [
+        "thm:parity_return",
+        "thm:cover",
+        "cor:dual"
+      ]
+    },
+    "prop:balance": {
+      "name": "Zero-helicity lifts and arbitrary-order separation",
+      "standing": "unconditional",
+      "deps": [
+        "thm:helical_factor",
+        "prop:waleffe_d4",
+        "thm:one_half_closure"
+      ]
+    },
+    "thm:records": {
+      "name": "Uniform energy allowance for removed transfers at new records",
+      "standing": "unconditional",
+      "deps": [
+        "thm:parity_return",
+        "thm:cover",
+        "cor:return"
+      ]
+    },
+    "thm:increments": {
+      "name": "Critical production and dissipation at the same displacements",
+      "standing": "unconditional",
+      "deps": [
+        "thm:helical_factor",
+        "thm:parity_return"
+      ]
+    },
+    "thm:joint_records": {
+      "name": "Simultaneous spatial and Fourier requirements at new records",
+      "standing": "unconditional",
+      "deps": [
+        "thm:records",
+        "thm:increments"
+      ]
+    },
+    "thm:pairs": {
+      "name": "Gradient cost of the pairs selected by the flow",
+      "standing": "unconditional",
+      "deps": [
+        "thm:increments",
+        "thm:joint_records",
+        "thm:ns_one_chirality_enstrophy_closure"
+      ]
+    },
+    "thm:history": {
+      "name": "Signed production over overlapping intervals preceding records",
+      "standing": "unconditional",
+      "deps": [
+        "thm:records",
+        "thm:joint_records",
+        "thm:pairs"
+      ]
+    },
+    "thm:overlap": {
+      "name": "Removal of records with small total positive overlap",
+      "standing": "unconditional",
+      "deps": [
+        "thm:records",
+        "thm:history"
+      ]
+    },
+    "thm:whole": {
+      "name": "One gradient test from the simultaneous increments",
+      "standing": "unconditional",
+      "deps": [
+        "thm:increments",
+        "thm:joint_records",
+        "thm:pairs",
+        "thm:history",
+        "thm:overlap"
+      ]
     }
   },
   "open": {
     "open:ns_endpoint": {
-      "statement": "Unweighted critical trajectory bound for arbitrary original smooth unforced periodic data on [0,T0]. Weighted signed budgets, reversible regular carriers and arbitrary-amplitude separated nonlinear planes are closed under their stated scenes; removing the weight or transporting dynamics back has not been justified.",
+      "statement": "For every smooth mean-zero divergence-free datum on the periodic three-torus, every positive viscosity and every finite time horizon, bound the time integral of the least chiral or reflected dissipation uniformly in the Galerkin cutoff.",
       "deps": [
+        "thm:one_half_closure",
+        "prop:waleffe_d4",
+        "prop:cubes",
+        "thm:ns_vandermonde_excursion",
+        "thm:ns_ten_interrogative_eversion",
+        "thm:ns_one_chirality_enstrophy_closure",
+        "cor:return",
+        "prop:balance",
+        "thm:records",
+        "thm:joint_records",
+        "thm:pairs",
+        "thm:history",
+        "thm:overlap",
+        "thm:whole",
         "thm:ns_trajectory_return",
         "thm:ns_returned_family",
-        "thm:ns_late_return",
-        "thm:ns_one_chirality_enstrophy_closure",
-        "prop:cubes",
         "thm:ns_multi_reference",
-        "thm:ns_many_packets"
-      ]
+        "thm:ns_many_packets",
+        "thm:ns_late_return"
+      ],
+      "target": "With $u_N(0)=P_Nu_0$, $D(f)=\\|\\Lambda^{3/2}f\\|_2^2$ and $v_a(x)=(u_N(x)-u_N(2a-x))/2$, prove\n$$\\sup_N\\int_0^T\\min\\{D(u_{N,+}),D(u_{N,-}),\\min_a D(v_a)\\}\\,dt<\\infty.$$\nThe bound may depend on the datum, viscosity and horizon. Equivalently bound the integrated minimum dissipation cost of the unsplit signed transfer cover. The known uniform late-time bound reduces the outstanding estimate to the early interval. The feedback from the complementary field must be retained.",
+      "consequence": "This would give global periodic smoothness and uniqueness. An estimate only for parity-fixed initial data would still require a return controlling that feedback."
     }
   }
 }

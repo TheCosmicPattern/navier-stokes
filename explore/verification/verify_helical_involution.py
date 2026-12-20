@@ -21,6 +21,10 @@ Every positive assertion is paired with an explicit failing twin:
 """
 from __future__ import annotations
 
+if not __debug__:
+    raise SystemExit("Refuse optimized Python: all checks must remain active.")
+
+
 from fractions import Fraction
 import math
 import sys
@@ -101,10 +105,7 @@ def check_ns2_waleffe_exact_pythagorean_triad():
 
 def check_ns3_thickened_cubes_arb():
     """NS3: Rigorous Arb interval certification of thickened 6-mode cubes (d=1/100)."""
-    try:
-        from flint import arb
-    except ImportError:
-        return "NS3 SKIP: python-flint unavailable"
+    from flint import arb
 
     # Base centers p=(3,0,0), q=(0,4,0), r=(3,4,0), polarizations e2, e3, i*e3.
     # For a in p + [-d,d]^3, b in q + [-d,d]^3, c = a + b in r + [-2d,2d]^3,
@@ -165,6 +166,13 @@ def check_ns3_thickened_cubes_arb():
     energy_box = arb(2) * (e_c + e_b + e_a)
     assert energy_box.contains(0), f"NS3 energy cancellation failed: {energy_box}"
     # Failing twin: negating u_c flips flux sign to strictly < -6!
+    # At (a,b,-c) use positive packet phase multipliers (i,i,1).
+    from itertools import permutations
+    for sign in (1,-1):
+        phases = (sign*1j,sign*1j,1)
+        assert all((old*new).real == 0 for old,new in zip((1,1,sign*1j), phases))
+        for x,y,z in permutations(phases):
+            assert x*y*z == -1
     neg_flux = -flux_box
     assert neg_flux < arb(-6)
     return f"NS3 PASS: Arb thickened-cube enclosure (d=1/100): Pi_pair in {flux_box} (> 6), flipped twin in {neg_flux}"
@@ -172,10 +180,7 @@ def check_ns3_thickened_cubes_arb():
 
 def check_ns4_galerkin_chiral_surplus_vs_tao_twin():
     """NS4: Live 3D Galerkin trajectory conservation vs. helicity-breaking averaged twin."""
-    try:
-        import numpy as np
-    except ImportError:
-        return "NS4 SKIP: numpy unavailable"
+    import numpy as np
 
     N = 12
     ks = np.fft.fftfreq(N) * N
