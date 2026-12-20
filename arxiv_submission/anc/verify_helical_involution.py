@@ -233,15 +233,16 @@ def check_ns4_galerkin_chiral_surplus_vs_tao_twin():
     set_m((1, 0, 0), np.array([0.0, 1.0, 1.0j]))   # pure + helicity on (1,0,0)!
     set_m((0, 2, 0), np.array([1.0, 0.0, 0.5j]))   # mixed helicity on (0,2,0)
     set_m((1, 2, 0), np.array([0.0, 0.0, 0.8]))    # mixed helicity on (1,2,0)
-    u0 = leray(u0)
-    u0 /= math.sqrt(float(np.sum(np.abs(u0)**2)))
+    planar = leray(u0)
+    set_m((0, 0, 1), np.array([1.0, 0.0, 0.0]))
+    spatial = leray(u0)
 
     nu = 0.03
     dt = 0.002
     steps = 100
 
-    def run_sim(rhs_fn):
-        u = u0.copy()
+    def run_sim(rhs_fn, initial):
+        u = initial / np.linalg.norm(initial)
         E0, Ap0, Am0, _, _ = stats(u)
         H0 = Ap0 - Am0
         int_Dp = 0.0
@@ -263,14 +264,24 @@ def check_ns4_galerkin_chiral_surplus_vs_tao_twin():
         ET, ApT, AmT, _, _ = stats(u)
         energy_defect = abs((ET + nu * int_en) - E0)
         chiral_defect = abs((ApT + nu * int_Dp) - (H0 + AmT + nu * int_Dm))
-        return energy_defect, chiral_defect
+        return energy_defect, chiral_defect, np.linalg.norm(u[1, 0, 1])
 
-    e_true, c_true = run_sim(rhs_true)
-    e_twin, c_twin = run_sim(rhs_helicity_breaking_twin)
-    assert e_true < 1e-6 and c_true < 1e-6, f"NS4 true NS conservation failed: E={e_true}, C={c_true}"
-    assert e_twin < 1e-5 and c_twin > 0.1, f"NS4 failing twin must preserve energy ({e_twin}) and break chiral surplus ({c_twin})"
-    return (f"NS4 PASS: 3D Galerkin chiral-surplus defect = {c_true:.2e} "
-            f"(energy-preserving failing twin defect = {c_twin:.4f} >> 0)")
+    reports = []
+    for name, initial in (("planar", planar), ("spatial", spatial)):
+        assert np.linalg.norm(initial[1, 0, 1]) == 0
+        e_true, c_true, mixed_mode = run_sim(rhs_true, initial)
+        e_twin, c_twin, _ = run_sim(rhs_helicity_breaking_twin, initial)
+        assert e_true < 1e-6 and c_true < 1e-6, f"{name} balance: E={e_true}, C={c_true}"
+        assert e_twin < 1e-5 and c_twin > 0.1, f"{name} control: E={e_twin}, C={c_twin}"
+        # Plane-supported modes cannot produce a nonzero vertical frequency.
+        # With the vertical wave present, the same empty mode receives transfer.
+        if name == "planar":
+            assert mixed_mode < 1e-12, f"Unexpected out-of-plane transfer: {mixed_mode}"
+        else:
+            assert mixed_mode > 1e-3, f"Missing transfer into (1,0,1): {mixed_mode}"
+        reports.append(f"{name}: surplus defect {c_true:.2e}, control {c_twin:.4f}, "
+                       f"|(1,0,1)| {mixed_mode:.5f}")
+    return "NS4 PASS: " + " / ".join(reports)
 
 
 def check_ns5_all_exponent_vandermonde_and_excursion():

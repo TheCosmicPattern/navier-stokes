@@ -4,13 +4,13 @@ The manuscript proves criteria for arbitrary data. The estimate needed to apply 
 
 ## Evidence by method
 1. **Pure-`Init` Lean 4 Kernel (`12` build jobs, `Init`, zero Mathlib, zero `sorry`, `warningAsError = true`):**
-   - Run `(cd lean && lake build && lake exe check)`.
+   - Run `(cd lean && lake build && lake exe check)`. The build checks the Lean declarations. The executable evaluates the critical weight at lengths $(3,4,5)$. The sign choices `+++`, `++−` and `−−+` give $0,-10,10$, respectively. NS2 below computes all eight choices independently.
    - Inspect [`lean/NavierStokesKernel/HelicalInvolution.lean`](lean/NavierStokesKernel/HelicalInvolution.lean): verifies `lamb_helical_factorization`, `helicity_flux_vanishes`, `waleffe_homochiral_plus_zero`, `waleffe_homochiral_minus_zero`, `waleffe_heterochiral_ppm`, `waleffe_heterochiral_mmp`, `waleffe_heterochiral_triangle_bound`, `chiral_surplus_conservation`, `one_half_closure_bound`, `parity_helicity_anticommute`, and `parity_symmetric_zero_helicity`.
 2. **Exact Arithmetic + Arb Ball Enclosure + 3D Galerkin Conservation (`explore/verification/verify_helical_involution.py`):**
    - `NS1`: exact integer Lamb-helical identity + wrong-sign failing twin.
    - `NS2`: exact `(3, 4, 5)` Pythagorean Waleffe symbol (`0` homochiral, `±6, ±10, ±16` heterochiral) + unsigned averaged failing twin (`94 != 0`).
    - `NS3`: Keep the three frequency packets and their magnitudes fixed. The positive-frequency phases `(1,1,i)` give critical flux 8 at the central triad and greater than 6 throughout the tested box. With phases `(i,i,i)` the field is odd and the flux is below −6. Reversing that field gives flux above 6. All-real coefficients give zero. The verifier evaluates the twelve Fourier terms afresh for each choice. In Proposition 5 these signs concern the initial field.
-   - `NS4`: live aliasing-free 3D Galerkin RK4 evolution measuring chiral-surplus defect `< 1e-6` on true 3D NS vs. `> 0.1` on an explicit energy-preserving, helicity-breaking averaged failing twin.
+   - `NS4`: The original waves all have zero vertical frequency. The mode $(1,0,1)$ stays empty throughout their Galerkin evolution because sums of those frequencies stay in the same plane. Add a wave at $(0,0,1)$ and the initially empty mode acquires amplitude. The verifier compares its amplitude at time $0.2$ in both runs. In each, the chiral balance defect stays below $10^{-6}$ at that time. The energy-preserving control breaks the balance by more than $0.1$.
 
 3. **Return from the tests to the paper**
    - NS5 checks particular exponents and a nonzero complementary excursion. The general exponent argument uses Rolle's theorem.
