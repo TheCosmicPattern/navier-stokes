@@ -510,6 +510,18 @@ $$\sigma(B)^2\le K_\Pi^2\left(\int_B \sqrt r\,d\mu(r)\right)\rho(B).$$
 
 The same measures yield $\int_s^t\mathbf1_B(Z)D\le\sqrt{\mu(B)\rho(B)}$. Thus each set of occupied enstrophy values, even a disconnected one, carries a certified simultaneous energy expenditure, dissipation and transfer relation. For bounded $B$ all these estimates are uniform in cutoff using the kinetic budget; for unbounded $B$ the corresponding moment may be infinite. Disjoint sets add their actual energies and endpoint integrals, rather than each being charged the entire initial budget. The threshold and weighted bounds above are particular readings of this measure inequality. For $B$ spanning the entire attained range, controlling its second moment uniformly is not supplied by the kinetic balance alone. This is an unweighted distribution of the original production, rather than an assertion of a uniform unweighted time integral.
 
+### All upward occurrences share the actual energy payment
+
+The excursion counts at separate levels are not independent. On any finite original trajectory interval let $n_+(r)$ and $n_-(r)$ count the upward and downward passages through the level $r>0$ (for almost every level). The one-dimensional area formula applied to positive and negative variation gives, for every Borel $B\subset(0,\infty)$,
+
+$\int_B\frac{n_+(r)}{r^2}\,dr
+=\int_s^t\mathbf1_B(Z)\frac{(Z')_+}{Z^2}\,d\tau
+\le c\mu(B).$
+
+Here the last inequality is the attained $Z'\le c Z^3$, not a further trajectory assumption. The signed passage count is exactly $n_+(r)-n_-(r)=\mathbf1_{\{Z(t)>r\}}-\mathbf1_{\{Z(s)>r\}}$ almost everywhere, by the same chain rule as the occupation inequality. Thus the positive passage measure $n_+(r)r^{-2}dr$ is dominated by the actual occupation energy measure $c\mu$ simultaneously on every set of levels. For any family of disjoint level sets the payments add; the total charge is at most $c(E(s)-E(t))/\nu$, rather than assigning the entire energy budget independently to every threshold. At a regular crossing level this says that each actual upward occurrence contributes at least $1/(c r^2)$ to the occupation density in the level coordinate. Stationary occurrences are not counted as crossings, but their occupation energy remains in $\mu$.
+
+For intervals with the same endpoint enstrophy, the endpoint term in the attained dissipation inequality vanishes for *every* level set, not merely after summing. This gives $\rho\le(c/\nu)r^2\mu$. The simultaneous transfer relation then yields $d\sigma/d\mu\le K_\Pi\sqrt{c/\nu}\,r^{5/4}$ almost everywhere (use the Cauchy–Schwarz inequality on each measurable set, or condition on the occupied value). The analogous dissipation density for $D$ is bounded by $\sqrt{c/\nu}\,r$. These statements include multiple returning time intervals by adding their actual measures. They refine the local expenditure and return relation without replacing a signed primitive by a count or inferring control of an unbounded higher moment.
+
 ## 7. What is closed, and what cannot honestly be inferred
 
 - The signed primitive is **uniformly bounded** on all passing finite trajectories, and globally on both explicitly constructed large-data classes; the full multi-reference return also controls arbitrarily many separated full nonlinear packets with critical amplification independent of dilation. The actual finite-space residual, cross interactions, time derivative, and initial tail enter independently of the resolution being certified.

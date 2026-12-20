@@ -351,8 +351,44 @@ def shell_readings():
                   [(a-b/m)/2 for m,a,b in zip(shells,e,h)]==negative,
                   "recover both physical chiral energies")
 
+def crossing_payments():
+    # Scalar exact controls of the level-area identity, not PDE solutions.
+    # Rising segments have slope u**3, hence Z' <= Z**3 everywhere.
+    from itertools import product
+    levels = (F(1,2), F(1), F(2), F(3))
+    breaks = (F(1,4), *levels, F(4))
+    for values in product(levels, repeat=5):
+        legs = [(u,v, (v-u)/u**3 if v>u else F(1))
+                for u,v in zip(values,values[1:])]
+        charge = F(0)
+        occupation = sum((u+v)*dt/2 for u,v,dt in legs)
+        for a,b in zip(breaks,breaks[1:]):
+            r=(a+b)/2
+            up=sum(u<r<v for u,v,dt in legs)
+            down=sum(v<r<u for u,v,dt in legs)
+            payment=F(0)
+            direct=F(0)
+            for u,v,dt in legs:
+                if u==v:
+                    if a<u<=b:
+                        payment+=u*dt
+                    continue
+                x,y=sorted((u,v))
+                x=max(x,a); y=min(y,b)
+                if x<y:
+                    payment+=(y*y-x*x)*dt/(2*abs(v-u))
+                    if u<v:
+                        direct+=1/x-1/y
+            check(up-down==int(values[-1]>r)-int(values[0]>r),
+                  "signed passages retain actual endpoints")
+            check(up*(1/a-1/b)==direct<=payment,
+                  "simultaneous level-set payment of all rising passages")
+            charge+=direct
+        check(charge<=occupation,"whole passage payment uses the occupied energy once")
+
+
 def main():
-    fourier(); scalar(); interface(); multi_reference(); returned_scenes(); shell_readings()
+    fourier(); scalar(); interface(); multi_reference(); returned_scenes(); shell_readings(); crossing_payments()
     print(f"PASS: {checks} exact checks, including the explicit global certificate")
 if __name__=="__main__":main()
 
