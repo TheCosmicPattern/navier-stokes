@@ -245,16 +245,16 @@ def check_ns4_galerkin_chiral_surplus_vs_tao_twin():
         nl = np.stack([np.fft.fftn(uxw[..., c]) / (N**3) for c in range(3)], axis=-1)
         return leray(nl) - nu * K2[..., None] * u_hat
 
-    def rhs_helicity_breaking_twin(u_hat, nu):
+    def rhs_helicity_breaking_twin(u_hat, nu, strength=2.0):
         """Add a cubic perturbation whose energy pairing vanishes."""
         base = rhs_true(u_hat, nu)
         up, um = chiral_split(u_hat)
         # Orthogonality makes the two energy contributions equal and
         # opposite. In the helicity pairing the minus sector changes sign,
-        # so both contributions are positive when both sectors are occupied.
+        # so both contributions have the sign of strength when both sectors are occupied.
         nup2 = float(np.sum(np.abs(up)**2))
         num2 = float(np.sum(np.abs(um)**2))
-        skew = 2.0 * (num2 * up - nup2 * um)
+        skew = strength * (num2 * up - nup2 * um)
         return base + skew
 
     # Construct non-zero-helicity initial datum (asymmetric chiral mix so H(0) != 0)
@@ -282,13 +282,25 @@ def check_ns4_galerkin_chiral_surplus_vs_tao_twin():
     dt = 0.002
     steps = 100
 
-    def run_sim(rhs_fn, initial):
+    def surplus_rate(u, strength):
+        if strength == 0:
+            return 0.0
+        up, um = chiral_split(u)
+        p, m = np.abs(up)**2, np.abs(um)**2
+        # Pair the perturbation with each weighted sector. The minus sign
+        # in helicity reverses its sign again for the negative sector.
+        return strength * (m.sum() * (K1[..., None]*p).sum() +
+                           p.sum() * (K1[..., None]*m).sum())
+
+    def run_sim(rhs_fn, initial, strength=0.0):
         u = initial / np.linalg.norm(initial)
         E0, Ap0, Am0, _, _ = stats(u)
         H0 = Ap0 - Am0
         int_Dp = 0.0
         int_Dm = 0.0
         int_en = 0.0
+        predicted_surplus = 0.0
+        rate = surplus_rate(u, strength)
         for _ in range(steps):
             _, _, _, Dp1, Dm1 = stats(u)
             en1 = float(np.sum(K2[..., None] * np.abs(u)**2))
@@ -302,17 +314,24 @@ def check_ns4_galerkin_chiral_surplus_vs_tao_twin():
             int_Dp += 0.5 * (Dp1 + Dp2) * dt
             int_Dm += 0.5 * (Dm1 + Dm2) * dt
             int_en += 0.5 * (en1 + en2) * dt
+            next_rate = surplus_rate(u, strength)
+            predicted_surplus += 0.5 * (rate + next_rate) * dt
+            rate = next_rate
         ET, ApT, AmT, _, _ = stats(u)
         energy_defect = abs((ET + nu * int_en) - E0)
-        chiral_defect = abs((ApT + nu * int_Dp) - (H0 + AmT + nu * int_Dm))
+        chiral_defect = (ApT + nu * int_Dp) - (H0 + AmT + nu * int_Dm)
+        assert abs(chiral_defect - predicted_surplus) < 1e-5, (chiral_defect, predicted_surplus)
         return energy_defect, chiral_defect, np.linalg.norm(u[1, 0, 1])
 
     reports = []
     for name, initial in (("planar", planar), ("spatial", spatial)):
         assert np.linalg.norm(initial[1, 0, 1]) == 0
         e_true, c_true, mixed_mode = run_sim(rhs_true, initial)
-        e_twin, c_twin, _ = run_sim(rhs_helicity_breaking_twin, initial)
-        assert e_true < 1e-6 and c_true < 1e-6, f"{name} balance: E={e_true}, C={c_true}"
+        e_twin, c_twin, _ = run_sim(rhs_helicity_breaking_twin, initial, 2.0)
+        e_reverse, c_reverse, _ = run_sim(
+            lambda u, viscosity: rhs_helicity_breaking_twin(u, viscosity, -2.0), initial, -2.0)
+        assert e_reverse < 1e-5 and c_reverse < -0.1, (e_reverse, c_reverse)
+        assert e_true < 1e-6 and abs(c_true) < 1e-6, f"{name} balance: E={e_true}, C={c_true}"
         assert e_twin < 1e-5 and c_twin > 0.1, f"{name} control: E={e_twin}, C={c_twin}"
         # Plane-supported modes cannot produce a nonzero vertical frequency.
         # With the vertical wave present, the same empty mode receives transfer.
@@ -320,7 +339,7 @@ def check_ns4_galerkin_chiral_surplus_vs_tao_twin():
             assert mixed_mode < 1e-12, f"Unexpected out-of-plane transfer: {mixed_mode}"
         else:
             assert mixed_mode > 1e-3, f"Missing transfer into (1,0,1): {mixed_mode}"
-        reports.append(f"{name}: surplus defect {c_true:.2e}, control {c_twin:.4f}, "
+        reports.append(f"{name}: surplus defect {c_true:.2e}, signed controls {c_twin:.4f}/{c_reverse:.4f}, "
                        f"|(1,0,1)| {mixed_mode:.5f}")
     return "NS4 PASS: " + " / ".join(reports)
 

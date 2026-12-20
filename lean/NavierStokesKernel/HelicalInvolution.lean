@@ -10,9 +10,10 @@ exact algebraic core of the helical involution `V = Lambda^{-1} curl` on
    - factors as `2 * q * (p - k)` (up to permutation and sign) on every
      heterochiral triple, bounded by `2 * q^2` via the triangle
      inequality `|p - k| <= q`.
-2. Exact helical energy / helicity splitting (`A = A_+ + A_-`, `H = A_+ - A_-`)
-   and chiral-surplus conservation (`A_+(T) + intD_+ = H(0) + A_-(T) + intD_-`),
-   forcing twin-chirality blowup lock and one-half closure.
+2. Integer budget identities: the change in completed chiral surplus equals
+   the difference in the two accumulated fluxes. Equal fluxes preserve the
+   surplus. The paper supplies the differential balances and the analytic
+   continuation criterion used in the finite-time blowup implication.
 3. Exact 3D vector-algebraic identity proving `<omega_+ - omega_-, (omega_+ + omega_-) x u>
    = 2 <omega_+ x omega_-, u>` (the Lamb-vector helical factorization of `Pi(u)`).
 4. Exact dihedral anticommutation (`P_par * V = - V * P_par`) on the 2-channel
@@ -90,6 +91,14 @@ theorem waleffe_heterochiral_triangle_bound (k p q : Int)
   · have := Int.mul_le_mul_of_nonneg_left h1 h2q
     grind
 
+/-- The excess over the initial surplus measures precisely the flux mismatch.
+The two accumulated dissipations may differ even at equal final energies. -/
+theorem chiral_surplus_defect (Ap0 Am0 ApT AmT intDp intDm Fp Fm : Int)
+    (hPlus : ApT - Ap0 + intDp = Fp)
+    (hMinus : AmT - Am0 + intDm = Fm) :
+    (ApT + intDp - (AmT + intDm)) - (Ap0 - Am0) = Fp - Fm := by
+  omega
+
 /-- Exact chiral-surplus conservation law from twin equal-flux helical equations:
 if `ApT - Ap0 + intDp = F` and `AmT - Am0 + intDm = F`, then
 `ApT + intDp = (Ap0 - Am0) + AmT + intDm`. -/
@@ -98,6 +107,7 @@ theorem chiral_surplus_conservation
     (hPlus : ApT - Ap0 + intDp = F)
     (hMinus : AmT - Am0 + intDm = F) :
     ApT + intDp = (Ap0 - Am0) + AmT + intDm := by
+  have h := chiral_surplus_defect Ap0 Am0 ApT AmT intDp intDm F F hPlus hMinus
   omega
 
 /-- One-half closure bound: controlling only the negative-chirality budget
