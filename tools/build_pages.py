@@ -6,9 +6,11 @@ if not __debug__:
     raise SystemExit("Refuse optimized Python: all checks must remain active.")
 
 import argparse
+from collections import Counter
 import html
 import json
 from pathlib import Path
+from xml.etree import ElementTree
 
 if __package__:
     from . import sop_gate
@@ -108,6 +110,30 @@ def _render_svg(dag: dict) -> str:
     )
 
 
+def check_drawn_prerequisites(svg_text: str, dag: dict) -> None:
+    """Read each rendered line from the right edge of one linked box to the left of another."""
+    svg = ElementTree.fromstring(svg_text)
+    ns = {"s": "http://www.w3.org/2000/svg"}
+    starts, ends = {}, {}
+    for link in svg.findall("s:a", ns):
+        rect = link.find("s:rect", ns)
+        x, y, width, height = (float(rect.attrib[key]) for key in ("x", "y", "width", "height"))
+        claim = link.attrib["href"].removeprefix("#")
+        starts[x + width, y + height / 2] = claim
+        ends[x, y + height / 2] = claim
+    drawn = Counter()
+    for line in svg.findall("s:line", ns):
+        x1, y1, x2, y2 = (float(line.attrib[key]) for key in ("x1", "y1", "x2", "y2"))
+        edge = starts.get((x1, y1)), ends.get((x2, y2)), bool(line.get("stroke-dasharray"))
+        drawn[edge] += 1
+    claims = {**dag["nodes"], **dag["open"]}
+    expected = Counter((dep, claim, claim in dag["open"])
+                       for claim, meta in claims.items() for dep in meta["deps"])
+    if drawn != expected:
+        raise ValueError(f"Diagram prerequisites differ: missing {list((expected - drawn).elements())}, "
+                         f"unexpected {list((drawn - expected).elements())}")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--outdir", default="_site")
@@ -140,6 +166,8 @@ def main() -> int:
             f"<td><strong>{html.escape(standing)}</strong></td></tr>"
         )
 
+    diagram = _render_svg(dag)
+    check_drawn_prerequisites(diagram, dag)
     page = f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <title>{html.escape(dag['problem'])}</title>
@@ -159,7 +187,7 @@ a.btn{{display:inline-block;padding:0.5rem 0.9rem;background:#0f172a;color:#fff;
 <p>For unforced periodic flow, the paper bounds dissipation after a time common to every Galerkin cutoff. The open question concerns the earlier evolution from arbitrary smooth initial data.</p>
 <p><a class="btn" href="{html.escape(pdf_name)}">Read the paper (PDF)</a> <a href="OPEN_STATEMENTS.txt">Read the open estimate (plain text with formulas)</a></p>
 <h2>Theorem Dependency Graph</h2>
-<figure><figcaption>Follow a line from a prerequisite on the left to a claim on the right. Select a label to read its statement and dependencies in the table. Dashed lines show which results help formulate the open estimate.</figcaption>{_render_svg(dag)}</figure>
+<figure><figcaption>Follow a line from a prerequisite on the left to a claim on the right. Select a label to read its statement and dependencies in the table. Dashed lines show which results help formulate the open estimate.</figcaption>{diagram}</figure>
 <h2>Claim Standing Table</h2>
 <table><thead><tr><th>Label</th><th>Statement</th><th>Standing</th></tr></thead>
 <tbody>{''.join(rows)}</tbody></table>
