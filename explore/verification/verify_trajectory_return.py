@@ -262,6 +262,12 @@ def returned_scenes():
             s={k:scalev(v,N) for k,v in dilate(W,N).items()}
             check(adv(s,s)=={k:scalev(v,N**3) for k,v in dilate(C,N).items()},
                   "exact nonlinear parabolic scaling")
+            fixed_amplitude=dilate(W,N)
+            reference=dilate(C,N)
+            defect=plus(adv(fixed_amplitude,fixed_amplitude),
+                        {k:scalev(v,-N**2) for k,v in reference.items()})
+            check(bool(defect) and defect=={k:scalev(v,N*(1-N)) for k,v in reference.items()},
+                  "holding velocity amplitude fixed changes the projected equation")
     h=[dilate(W,N) for W,N in zip(planes,(2,11,101))]
     check(all(plus(adv(h[i],h[j]),adv(h[j],h[i])) for i,j in ((0,1),(0,2),(1,2))),
           "distinct planes interact")

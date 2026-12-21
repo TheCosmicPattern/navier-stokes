@@ -76,7 +76,16 @@ def main() -> None:
     helicity = sum(Fraction(k*m, 2) for k, m in shears)
     slope = -sum(k**3*m for k, m in shears)
     assert (helicity, slope) == (0, -6)
-    print("4. Equal initial chiral energies, different decay rates: H(0)=0, H'(0)=-6 nu.")
+    # At either radius, a linearly polarized wave splits its energy equally
+    # between the two curl signs. Each sign has the same heat decay there.
+    balanced = [(sign * abs(k), Fraction(m, 2))
+                for k, m in shears for sign in (-1, 1)]
+    for k, m in shears:
+        at_radius = [(j, energy) for j, energy in balanced if abs(j) == abs(k)]
+        assert sum(energy for j, energy in at_radius) == m
+        assert sum(j*energy for j, energy in at_radius) == 0
+    print("4. Both shears start at zero helicity with the same energy at each radius.")
+    print("   Circular polarization gives H'(0) = -6 nu. With linear polarization H stays zero.")
 
     edges = [(0, 1, 2), (0, 3, 4)]
     incidence = [sum(i in e for e in edges) for i in range(5)]
@@ -97,7 +106,10 @@ def main() -> None:
     load = {k: sum(d/3 for edge, d in demand.items() if k in edge) for k in modes}
     assert len(load) == 6 and set(load.values()) == {Fraction(2, 27)}
     assert sum(demand.values()) == 6*max(load.values())
-    print("6. Each ordered transfer exceeds one frequency's capacity. Equal sharing pays all four.")
+    capacity = max(load.values())
+    assert all(d > capacity for d in demand.values())
+    print("6. Four transfers each need 1/9. Splitting each across its three frequencies")
+    print(f"   uses {capacity} at each of six frequencies. Six smaller allowances sum to less than {sum(demand.values())}.")
 
     assert dissipation == other_dissipation == 432
     viscous_loss = Fraction(dissipation, 108)
