@@ -279,6 +279,16 @@ def check_ns4_galerkin_chiral_surplus_vs_tao_twin():
     spatial = leray(u0)
 
     nu = 0.03
+    # The exact shear in Theorem 2 has two conjugate modes at k_z = ±1.
+    wave = np.zeros_like(u0)
+    wave[0, 0, 1] = (0.5, 0.5j, 0)
+    wave[0, 0, -1] = wave[0, 0, 1].conj()
+    assert np.allclose(rhs_true(wave, nu), -nu * wave, rtol=0, atol=1e-14)
+    _, initial_plus, initial_minus, dp, dm = stats(wave)
+    _, half_plus, half_minus, _, _ = stats(wave / 2)
+    # At exp(-nu*t)=1/2 the viscous integral adds (1-1/4)*D(0)/2.
+    assert initial_plus > 0 and half_plus + 3 * dp / 8 == initial_plus
+    assert initial_minus == half_minus == dm == 0
     dt = 0.002
     steps = 100
 

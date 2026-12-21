@@ -20,7 +20,7 @@
 \date{2026-12-14}
 \begin{document}
 \begin{abstract}
-On the periodic three-dimensional torus $\T^3=(\R/2\pi\Z)^3$, the operator $V=\Lambda^{-1}\curl$ is a self-adjoint unitary involution on mean-zero solenoidal fields whose orthogonal projectors $P_\pm=\tfrac12(I\pm V)$ decompose the critical energy $A=A_++A_-$ and dissipation $D=D_++D_-$ with helicity $H=A_+-A_-$. We derive four structural consequences and a reduction for arbitrary data. First, the critical-energy production factors exclusively through heterochiral cross-vorticity, $\Pi(u)=-2\int_{\T^3}(\Lambda u_+\times\Lambda u_-)\cdot(u_++u_-)\,dx$, while both chiral halves receive the identical flux $-\tfrac12\Pi(u)$ at every instant. Second, subtracting the twin equations yields the exact nonlinear-free conservation law $A_+(T)+\nu\int_0^T D_+ = H(0)+A_-(T)+\nu\int_0^T D_-$, so the two accumulated totals diverge together with ratio one. Third, the factorization yields the unconditional one-half closure bound $\sup_{[0,T]}A(t)\le A(0)\exp\bigl(\frac{4C_S^6}{\nu}\int_0^T\min(D_+,D_-)\,dt\bigr)$, so controlling the $\dot H^{3/2}$ dissipation (or $L^4_t\dot H^1$ enstrophy) of a single chirality suffices for global smoothness; the proof uses the actual Lamb factorization. Fourth, spatial parity $P_{\mathrm{par}}u(x)=-u(-x)$ anticommutes with $V$ ($P_{\mathrm{par}}V=-VP_{\mathrm{par}}$), locking $A_+\equiv A_-$ on parity-fixed trajectories, while thickened six-mode solenoidal frequency cubes achieve $-\Pi(u_K)/D(u_K)\ge c\sqrt{K}$, refuting static energy-sphere bounds and isolating the exact open regularity frontier to trajectory-coupled control of $\int_0^T\min(D_+,D_-)\,dt$.
+On the periodic three-dimensional torus $\T^3=(\R/2\pi\Z)^3$, the operator $V=\Lambda^{-1}\curl$ is a self-adjoint unitary involution on mean-zero solenoidal fields whose orthogonal projectors $P_\pm=\tfrac12(I\pm V)$ decompose the critical energy $A=A_++A_-$ and dissipation $D=D_++D_-$ with helicity $H=A_+-A_-$. We derive four structural consequences and a reduction for arbitrary data. First, the critical-energy production factors exclusively through heterochiral cross-vorticity, $\Pi(u)=-2\int_{\T^3}(\Lambda u_+\times\Lambda u_-)\cdot(u_++u_-)\,dx$, while both chiral halves receive the identical flux $-\tfrac12\Pi(u)$ at every instant. Second, subtracting the twin equations yields the exact nonlinear-free conservation law $A_+(T)+\nu\int_0^T D_+ = H(0)+A_-(T)+\nu\int_0^T D_-$, so at any finite-time critical blowup both accumulated totals must diverge and their ratio must tend to one. Third, the factorization yields the unconditional one-half closure bound $\sup_{[0,T]}A(t)\le A(0)\exp\bigl(\frac{4C_S^6}{\nu}\int_0^T\min(D_+,D_-)\,dt\bigr)$, so controlling the $\dot H^{3/2}$ dissipation (or $L^4_t\dot H^1$ enstrophy) of a single chirality suffices for global smoothness; the proof uses the actual Lamb factorization. Fourth, spatial parity $P_{\mathrm{par}}u(x)=-u(-x)$ anticommutes with $V$ ($P_{\mathrm{par}}V=-VP_{\mathrm{par}}$), locking $A_+\equiv A_-$ on parity-fixed trajectories, while thickened six-mode solenoidal frequency cubes achieve $-\Pi(u_K)/D(u_K)\ge c\sqrt{K}$, refuting static energy-sphere bounds and isolating the exact open regularity frontier to trajectory-coupled control of $\int_0^T\min(D_+,D_-)\,dt$.
  For arbitrary data we recover the complementary field by a linear evolution, prove a criterion allowing the center of reflection to change in time, and derive an exact dual formula for the least cost of covering the transfers that feed growth. At new records the kinetic energy identity pays for all transfers removed by a weighted incidence test. At those same times a three-point velocity difference measures production and dissipation. We bound the cost of restricting the remaining integral to simultaneous Fourier and spatial concentration. The directed pairs selected by the velocity determine a backward heat test. Kinetic energy bounds the weighted length of the preceding intervals. Retaining both increments at every center gives a second test by summing their directed loads before taking the gradient norm. Applying the removal test again to overlaps of these directed histories leaves a mass whose uniform boundedness is equivalent to continuation.
 \end{abstract}
 \maketitle
@@ -69,8 +69,8 @@ Splitting a fluid into right-handed and left-handed helical waves turns the vort
 \section{Chiral-surplus conservation and one-half closure}
 
 % \uses{thm:helical_factor}
-\begin{theorem}[Chiral-surplus conservation and forced twin-blowup lock; Unconditional]\label{thm:chiral_surplus}
-Every smooth (or Galerkin) solution of three-dimensional periodic Navier--Stokes satisfies, for every $T\ge0$,
+\begin{theorem}[Constant difference of the two helical budgets; Unconditional]\label{thm:chiral_surplus}
+Every smooth (or Galerkin) solution of three-dimensional periodic Navier--Stokes satisfies, for every $T$ in its interval of existence starting at zero,
 \[
  A_+(T)+\nu\int_0^T D_+(t)\,dt \;=\; H(0)+A_-(T)+\nu\int_0^T D_-(t)\,dt.
 \]
@@ -82,6 +82,16 @@ Consequently: (i)~finiteness of $A_-(T)+\nu\int_0^T D_-$ implies finiteness of $
 \begin{proof}
 Subtract the two equations of Theorem~\ref{thm:helical_factor}(b) to obtain $\frac{d}{dt}(A_+-A_-)+\nu(D_+-D_-)=0$, integrate over $[0,T]$, and rearrange. If $\int_0^{T^*}D$ were finite then $\dot A\le C\sqrt A\,D$ by the three-factor estimate below, so $\sqrt A$ would remain bounded. Interpolation and Prodi--Serrin would continue the solution. Thus the sum of the two nonnegative totals tends to infinity, and their constant difference forces the ratio to one.
 \end{proof}
+
+\begin{inwords}
+For example, $u(t,x,y,z)=e^{-\nu t}(\cos z,-\sin z,0)$ solves the unforced equation:
+its curl equals $u$, its Laplacian is $-u$, and $(u\cdot\nabla)u=0$.
+Only the positive helical component is occupied. Its critical energy decays,
+but its energy plus accumulated dissipation stays at $A_+(0)$. The negative
+total is zero for all time. The budget identity holds even here, where the
+ratio has no value. At a finite-time critical blowup the divergent sum
+supplies the additional condition for the ratio limit.
+\end{inwords}
 
 % \uses{thm:helical_factor,thm:chiral_surplus}
 \begin{theorem}[One-half helical dissipation closure; Unconditional]\label{thm:one_half_closure}

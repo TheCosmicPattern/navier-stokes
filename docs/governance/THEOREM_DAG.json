@@ -8,7 +8,7 @@
       "deps": []
     },
     "thm:chiral_surplus": {
-      "name": "Chiral-surplus conservation and twin-blowup lock",
+      "name": "The two helical budgets differ by the initial helicity",
       "standing": "unconditional",
       "deps": [
         "thm:helical_factor"
