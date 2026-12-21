@@ -2,6 +2,8 @@
 
 Two velocity fields can have the same energy at every frequency and opposite instantaneous critical flux. The difference lies in the relative phases of modes that interact. Proposition 5 constructs such fields. NS3 checks the signs of the interactions. This matters when trying to bound growth from an energy measurement alone.
 
+How much does knowing every transfer settle? In the [worked example](examples/worked_run.py), each of four transfers contributes 8 in two fields with equal total kinetic energy. Moving the largest coefficient from frequency length 3 to length 5 increases viscous loss. At the same viscosity one field's critical energy is increasing and the other's is decreasing.
+
 - **Native Scene:** Real mean-zero solenoidal velocity fields on $\mathbb{T}^3 = (\mathbb{R}/2\pi\mathbb{Z})^3$ equipped with the Leray projector $P$, fractional Laplacian $\Lambda = (-\Delta)^{1/2}$, unitary helical involution $V = \Lambda^{-1}\operatorname{curl}$ ($V^2 = I$), and spatial parity $P_{\mathrm{par}}u(x) = -u(-x)$ ($P_{\mathrm{par}}V = -VP_{\mathrm{par}}$).
 - **Packing-Distance Functional:** $\mathcal{S}_V(\Lambda^{1/2}u) = \|P_-\Lambda^{1/2}u\|_2^2 = 2A_-$, measuring squared distance from the homochiral packing subspace $\mathrm{Fix}(V)$ where instantaneous critical flux vanishes identically.
 - **Retired Carriers (Explicitly Rejected):**

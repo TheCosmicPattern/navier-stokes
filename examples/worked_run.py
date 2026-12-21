@@ -16,10 +16,12 @@ def waleffe_crit(k: int, p: int, q: int, sk: int, sp: int, sq: int) -> int:
     return k * (sp * p - sq * q) + p * (sq * q - sk * k) + q * (sk * k - sp * p)
 
 
-def wave_transfers(sign):
-    """Ordered Fourier transfers in the real 3-4-5 field of the paper."""
-    modes = {(3, 0): (0, sign, 0), (0, 4): (0, 0, sign),
-             (3, 4): (0, 0, -1j * sign)}
+def wave_transfers(sign, amplitudes=(1, 1, 1)):
+    """Ordered transfers and viscous weight with real amplitudes at radii 3, 4, 5."""
+    modes = {(3, 0): (0, 1, 0), (0, 4): (0, 0, 1),
+             (3, 4): (0, 0, -1j)}
+    a, b, c = amplitudes
+    amplitude = {3: sign*a, 4: sign*b, 5: sign*c}
     modes.update({(-x, -y): tuple(v.conjugate() for v in row)
                   for (x, y), row in list(modes.items())})
     radius = {p: isqrt(p[0]**2 + p[1]**2) for p in modes}
@@ -33,12 +35,13 @@ def wave_transfers(sign):
         pairing = sum(v*w for v, w in zip(modes[q], modes[k]))
         term = (1j*advect*pairing).real
         assert term.is_integer()
-        direct -= radius[k]*int(term)
-        production = Fraction(radius[q]-radius[k], 2)*int(term)
+        contraction = int(term) * amplitude[radius[p]] * amplitude[radius[q]] * amplitude[radius[k]]
+        direct -= radius[k]*contraction
+        production = Fraction(radius[q]-radius[k], 2)*contraction
         if production:
             transfers[p, q, k] = production
     assert sum(transfers.values()) == direct
-    return transfers, sum(r**3 for r in radius.values())
+    return transfers, sum(r**3 * amplitude[r]**2 for r in radius.values())
 
 
 def main() -> None:
@@ -122,7 +125,15 @@ def main() -> None:
     residual = sum(v*(1-3*share/demand[e]) for e, v in forward.items()) - viscous_loss
     assert residual == Fraction(73, 25)
     print(f"7. Reversing the field changes the initial rate from 4 to -12. "
-          f"At capacity 1/100 the growing field leaves {residual} after viscosity.")
+          f"At capacity 1/100 the allocation leaves a residual of {residual}.")
+    at_three, d_three = wave_transfers(1, (4, 1, 1))
+    at_five, d_five = wave_transfers(1, (1, 1, 4))
+    assert at_three == at_five == {edge: 4*v for edge, v in forward.items()}
+    assert (d_three, d_five) == (1242, 4182)
+    rates = tuple(sum(at_three.values()) - Fraction(d, 108) for d in (d_three, d_five))
+    assert rates == (Fraction(41, 2), Fraction(-121, 18))
+    print(f"8. Moving amplitude 4 from radius 3 to radius 5 preserves all four transfers. "
+          f"The initial rate changes from {rates[0]} to {rates[1]}.")
     print("WORKED RUN PASSED.")
 
 

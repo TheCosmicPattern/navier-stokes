@@ -24,6 +24,12 @@ def magnitude(k):
     return n
 
 
+def dissipation(field):
+    """Sum |k|^3 times the squared norm of each Fourier coefficient."""
+    return sum(magnitude(k)**3 * sum(Q(c.real)**2 + Q(c.imag)**2 for c in row)
+               for k, row in field.items())
+
+
 def real_field(u):
     """Complete the Fourier coefficients of a real field at opposite frequencies."""
     field = dict(u)
@@ -149,11 +155,21 @@ def check_increments():
                         tuple(sign*c*phase**(k[0]+k[1]) for c in row)
                         for k,row in base.items()})
         assert cubic_return(u) == -transfers(u)[0] == 8*sign*scale**2
-        D = sum(magnitude(k)**3 for k in u)
+        D = dissipation(u)
         assert D == 432*scale**3
         assert cubic_return(u)-Q(D,54*scale) == (sign-1)*8*scale**2
         verified.add((scale, phase, sign))
     assert verified == set(product((1, 2, 5), (1, 1j, -1, -1j), (-1, 1)))
+    # Same real velocity energy and ordered transfers; unequal viscous weights.
+    records_by_radius = []
+    for shell, expected_D in ((3, 1242), (5, 4182)):
+        u = real_field({k: tuple((4 if magnitude(k) == shell else 1)*v for v in row)
+                        for k, row in base.items()})
+        flux, records = transfers(u)
+        assert flux == -32 and dissipation(u) == expected_D
+        assert sum(sum(abs(v)**2 for v in row) for row in u.values()) == 36
+        records_by_radius.append(records)
+    assert records_by_radius[0] == records_by_radius[1]
     print(f"NS8 PASS: full cubic shift coefficients, {len(verified)} signed triads, viscous thresholds.")
 
 
