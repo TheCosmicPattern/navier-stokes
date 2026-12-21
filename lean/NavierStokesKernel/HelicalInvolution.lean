@@ -373,4 +373,24 @@ theorem adjoint_heat (state test rate forcing : Int) :
     (forcing - rate*state)*test + state*(rate*test) =
     forcing*test := by grind
 
+/-- Joint chiral triad summary: homochiral `(+,+,+)` and `(-,-,-)` triads annihilate
+    critical flux identically, opposite heterochiral triads `(+,+,-)` and `(-,-,+)`
+    have opposite critical weights, energy transfer vanishes across all chirality
+    assignments, and critical `H^{1/2}` and enstrophy `H^1` weights obey the exact
+    cross-scale ratio lock `2*q*W_1 = (k+q)*(p+q)*W_{1/2}`. -/
+theorem helical_chirality_sign_and_lock (k p q : Int) :
+    waleffeCritWeight k p q 1 1 1 = 0 ∧
+    waleffeCritWeight k p q (-1) (-1) (-1) = 0 ∧
+    waleffeCritWeight k p q 1 1 (-1) + waleffeCritWeight k p q (-1) (-1) 1 = 0 ∧
+    waleffeEnergyWeight k p q 1 1 (-1) = 0 ∧
+    2 * q * waleffeEnstrophyWeight k p q 1 1 (-1) =
+      (k + q) * (p + q) * waleffeCritWeight k p q 1 1 (-1) := by
+  refine ⟨waleffe_homochiral_plus_zero k p q,
+          waleffe_homochiral_minus_zero k p q,
+          ?_,
+          waleffe_energy_zero k p q 1 1 (-1),
+          waleffe_heterochiral_sign_lock k p q⟩
+  rw [waleffe_heterochiral_ppm, waleffe_heterochiral_mmp]
+  grind
+
 end NavierStokesKernel
