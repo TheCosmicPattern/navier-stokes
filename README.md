@@ -33,10 +33,10 @@ python3 -B examples/worked_run.py    # < 0.1s concrete tour + failing twin
 
 ### A. Instantaneous Helical Balance & Phase Ambiguity (`Theorems 1–3, 8; Propositions 4–5`)
 
-Split any mean-zero divergence-free velocity field $u$ on $\mathbb{T}^3 = (\mathbb{R}/2\pi\mathbb{Z})^3$ into right-handed and left-handed helical halves $u = u_+ + u_-$ ($\operatorname{curl} u_\pm = \pm\Lambda u_\pm$).
+Split any mean-zero divergence-free velocity field $u$ on $\mathbb{T}^3 = (\mathbb{R}/2\pi\mathbb{Z})^3$ into right-handed and left-handed helical halves $u = u_+ + u_-$ ($\mathrm{curl}\, u_\pm = \pm\Lambda u_\pm$).
 
 1. **Pure heterochiral stretching (`Theorem 1`):**
-   $$\Pi(u) \;=\; \operatorname{Re}\langle \Lambda u, (u\cdot\nabla)u\rangle \;=\; -2\int_{\mathbb{T}^3} (\Lambda u_+ \times \Lambda u_-) \cdot (u_+ + u_-)\,dx.$$
+   $$\Pi(u) \;=\; \mathrm{Re}\langle \Lambda u, (u\cdot\nabla)u\rangle \;=\; -2\int_{\mathbb{T}^3} (\Lambda u_+ \times \Lambda u_-) \cdot (u_+ + u_-)\,dx.$$
 2. **Exact chiral-surplus conservation (`Theorem 2`):** Subtracting $\dot{A}_+ + \nu D_+ = -\frac{1}{2}\Pi$ and $\dot{A}_- + \nu D_- = -\frac{1}{2}\Pi$ cancels the nonlinearity identically:
    $$A_+(T) + \nu\int_0^T D_+(t)\,dt \;=\; H(0) + A_-(T) + \nu\int_0^T D_-(t)\,dt.$$
    At any finite-time critical blowup, continuation forces the sum to diverge so the accumulated ratio tends to `1`, even while instantaneous energies differ.
@@ -108,4 +108,4 @@ Tracking a hypothetical singularity backward proceeds in three coupled steps (wh
 - **Governance & Open Frontier:** [`OPEN_STATEMENTS.md`](OPEN_STATEMENTS.md) · [`docs/governance/THEOREM_DAG.json`](docs/governance/THEOREM_DAG.json) · [`NOTATION.md`](NOTATION.md) · [Corrections](FOR_REVIEWERS.md#errata) · [Outside reports](FOR_REVIEWERS.md#outside-reports)
 - **Peers across [`TheCosmicPattern`](https://github.com/TheCosmicPattern):** Shares changing-carrier returns, shear Gram-rank observations, and the `190`-theorem bare-`Init` Lean 4 core (pinned via [`lean/lakefile.toml`](lean/lakefile.toml) and verified in [`lean/Main.lean`](lean/Main.lean), including `stereoscopic_sum_diff_coboundary_and_local_shift_separation` and `mask61_visible_zero_full_carry_and_five_component_involution` — the exact evaluation-order parallel where recording collapsed modal energies without signed chiral flux mirrors recording reduced digits without carries — mapped in [`CROSS_KERNEL_MAP.md`](https://github.com/TheCosmicPattern/relational-distinction/blob/main/lean/CROSS_KERNEL_MAP.md)) with [`relational-distinction`](https://github.com/TheCosmicPattern/relational-distinction) and [`axioms`](https://github.com/TheCosmicPattern/axioms), alongside [`collatz`](https://github.com/TheCosmicPattern/collatz) and [`yang-mills`](https://github.com/TheCosmicPattern/yang-mills).
 
-[Explore connected scenes](https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/ATLAS.md#when-the-missing-relation-becomes-the-next-calculation) · [Workshop Root (`TheCosmicPattern`)](https://github.com/TheCosmicPattern/TheCosmicPattern)
+[Explore connected scenes](https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/ATLAS.md#when-the-missing-relation-becomes-the-next-calculation) · [Precipitated Offset Differential Relations](https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/ATLAS.md#precipitated-offset-differential-relations-across-the-seven-kernels) · [Workshop Root (`TheCosmicPattern`)](https://github.com/TheCosmicPattern/TheCosmicPattern)

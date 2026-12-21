@@ -315,7 +315,7 @@ for every nonzero integer relation supported where $w_k>0$. Indeed the absolute 
 
 The same shear permits countably many shells with summable nonnegative energies. Write $E(t)=\sum_j e_j e^{-\lambda_j t}$, where $\lambda_j=2\nu m_j^2$ and only genuinely occupied shells have $e_j>0$. At any $n$ distinct nonnegative times $t_i$, form the simultaneous readings $G_{ij}=E(t_i+t_j)$. Then
 
-$$G=\sum_j e_j v_jv_j^*,\qquad (v_j)_i=e^{-\lambda_j t_i},\qquad \operatorname{rank} G=\min(n,\#\{j:e_j>0\}).$$
+$$G=\sum_j e_j v_jv_j^*,\qquad (v_j)_i=e^{-\lambda_j t_i},\qquad \mathrm{rank}\, G=\min(n,\#\{j:e_j>0\}).$$
 
 The sums converge since $e_j$ are summable. For any vector $a$, $a^*Ga=\sum_j e_j|v_j^*a|^2$ vanishes precisely when it is orthogonal to every occupied vector. Any $k\le n$ vectors at distinct frequencies are independent by the preceding Rolle argument restricted to $k$ observation times. Thus rank less than $n$ determines the **entire** finite support size, without assuming a support bound in advance; full rank certifies at least $n$ occupied shells, including the possibility of infinitely many.
 
