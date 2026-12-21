@@ -4,8 +4,8 @@
 NS1 and NS2 evaluate the Lamb-vector and triad identities on integer inputs.
 NS3 encloses the critical flux for thickened frequency packets with Arb.
 NS4 compares energy and helicity budgets on two numerical trajectories.
-NS5 checks the exponent identities on selected triads and a complementary
-projection term on integer matrices. The paper gives the general proofs.
+NS5 checks the exponent identities on selected triads and the complementary
+projection term for real and complex matrices. The paper gives the general proofs.
 """
 from __future__ import annotations
 
@@ -393,8 +393,21 @@ def check_ns5_all_exponent_vandermonde_and_excursion():
     # Failing twin: diagonal-only commuting blocks ([P_+BP_+, P_+AP_+] = 0) miss nonzero cross-chiral excursion!
     assert np.array_equal(diag_comm, np.zeros((4, 4), dtype=int))
     assert not np.array_equal(excursion, np.zeros((4, 4), dtype=int))
+    # The theorem's rank-one example: A takes the positive basis vector
+    # to a unit vector in the negative sector. Changing its phase leaves
+    # the return through A* unchanged. A plain transpose loses that property.
+    positive = np.diag([1, 0])
+    for phase in (1, 1j, -1j):
+        forward = np.array([[0, 0], [phase, 0]])
+        adjoint = forward.conj().T
+        returned = positive @ (adjoint @ forward - forward @ adjoint) @ positive
+        assert np.array_equal(returned, positive)
+        transpose = forward.T
+        transpose_return = positive @ (transpose @ forward - forward @ transpose) @ positive
+        assert np.array_equal(transpose_return, phase**2 * positive)
     return ("NS5 PASS: four distinct-length triads at 2s=0,1,2; mixed-sign ratios at s=1/2 and 1; "
-            "one isosceles triad at 2s=0 through 6; nonzero cross terms with commuting diagonal blocks")
+            "one isosceles triad at 2s=0 through 6; nonzero cross terms with commuting diagonal blocks; "
+            "adjoint returns the positive projector at phases 1, i and -i")
 
 
 def main() -> int:
