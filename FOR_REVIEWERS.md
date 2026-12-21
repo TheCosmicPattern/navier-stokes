@@ -38,7 +38,7 @@ The trajectory verifier evaluates the signed commutator with nonzero triad flux,
 ## Which flows satisfy the estimate?
 
 - [Arbitrary-amplitude planar scenes](docs/analysis/trajectory_return.md#arbitrary-amplitude-nonlinear-scenes-in-different-planes): test rank-two Fourier embeddings, planar vorticity cancellation, parabolic scaling and all ordered cross-return budgets.
-- [Every datum's regular carrier](docs/analysis/trajectory_return.md#every-datum-has-a-lossless-regular-carrier): check the swap on occupied as well as empty destinations, conjugacy failure already for the heat generator, and the exact cross heat integrals.
+- [Fourier coefficient swaps](docs/analysis/trajectory_return.md#every-datum-has-a-lossless-regular-carrier). Exchange two occupied modes and check that the sum of their normalized amplitudes is unchanged. Compare their heat decay rates. For a common dilation by 2 at fixed viscosity, doubling velocity and multiplying elapsed time by 4 preserves the equation. Keeping velocity amplitude fixed leaves a residual wherever projected advection is nonzero. The theorem bounds the rearranged flow.
 - [Original-data changing coordinate](docs/analysis/trajectory_return.md#6-an-all-data-signed-trajectory-bound-on-the-original-scene): test the weighted enstrophy derivative, the chiral product rule and total-variation estimate, and the scalar failing twin for stripping denominators. The failing twin is not a Navier–Stokes solution.
 
 The finite verifier replays the algebra and checks the sufficient margins. The [early-time regularity question](#open-target-arbitrary-data-early-trajectory) explains why results for a forced flow leave the unforced question open.

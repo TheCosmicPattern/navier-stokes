@@ -104,7 +104,7 @@
       ]
     },
     "thm:ns_regular_carrier": {
-      "name": "Every smooth datum has a reversible critical-norm-preserving regular carrier",
+      "name": "Swapping normalized Fourier coefficients preserves their norm and gives a uniform bound for the rearranged flow",
       "standing": "unconditional",
       "deps": [
         "thm:ns_multi_reference"
