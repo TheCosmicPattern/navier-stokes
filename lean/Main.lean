@@ -1,4 +1,8 @@
 import NavierStokesKernel
+import ResidualObstruction.SceneClosureCommon
+
+#check @ResidualObstruction.chiral_surplus_one_half_closure
+#check @ResidualObstruction.ns_equal_length_sign_placement_dichotomy
 
 def main : IO Unit := do
   let weight := NavierStokesKernel.waleffeCritWeight 3 4 5
