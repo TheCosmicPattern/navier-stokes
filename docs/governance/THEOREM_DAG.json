@@ -37,7 +37,7 @@
       ]
     },
     "thm:ns_vandermonde_excursion": {
-      "name": "All-exponent Vandermonde uniqueness, heterochiral sign-lock, and chiral excursion",
+      "name": "When the triad weight vanishes, when its sign persists, and how the opposite sector enters the commutator",
       "standing": "unconditional",
       "deps": [
         "thm:helical_factor",
