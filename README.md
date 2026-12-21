@@ -1,12 +1,12 @@
 # Navier–Stokes — Chiral Balance, Exact Helical Flux & Nonlinear Trajectory Bounds
 
-> **Location:** [`TheCosmicPattern`](https://github.com/TheCosmicPattern/TheCosmicPattern) › Scale IV (Infinite Frontiers) › **`navier-stokes`** · **Resolution:** Lean 4 Kernel, Arb Enclosures & `amsart` Manuscript · **Mode:** Attack Open Frontiers · **Peers:** [`relational-distinction`](https://github.com/TheCosmicPattern/relational-distinction) (`Theorem 2C(4)` & moving carriers) · [`axioms`](https://github.com/TheCosmicPattern/axioms) (reversible reading ≠ evolution) · [`collatz`](https://github.com/TheCosmicPattern/collatz) · [`yang-mills`](https://github.com/TheCosmicPattern/yang-mills)
+> **Navigation:** [`TheCosmicPattern`](https://github.com/TheCosmicPattern/TheCosmicPattern) › [Scene Atlas: Missing relation becomes next calculation](https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/ATLAS.md#when-the-missing-relation-becomes-the-next-calculation) › **`navier-stokes`** · [Trajectory Return](docs/analysis/trajectory_return.md) · [Worked Example](examples/worked_run.py) · [Open Statements](OPEN_STATEMENTS.md) · Peers: [`relational-distinction`](https://github.com/TheCosmicPattern/relational-distinction) · [`axioms`](https://github.com/TheCosmicPattern/axioms) · [`collatz`](https://github.com/TheCosmicPattern/collatz) · [`yang-mills`](https://github.com/TheCosmicPattern/yang-mills)
 
-**Retaining the exact heterochiral interaction and nonlinear residual exposes exact symmetries invisible to modal energy alone — homochiral stretching vanishes identically, both helical halves receive exact flux `−Π/2`, and explicit unbounded-energy 3D families stay globally regular.** Inside [`TheCosmicPattern`](https://github.com/TheCosmicPattern/TheCosmicPattern)'s 16-repository loop, this Scale IV frontier pairs a pure-`Init` Lean 4 kernel, Arb ball enclosures, exact spectral verifiers, and an `amsart` manuscript while keeping arbitrary-data unweighted regularity explicitly isolated in [`OPEN_STATEMENTS.md`](OPEN_STATEMENTS.md).
+**The two helical halves of a 3D incompressible flow receive exactly the same nonlinear critical-energy transfer (`−Π/2`), even when their magnitudes differ.** Their signed energy-plus-dissipation difference is conserved, controlling only `min(D_+, D_-)` closes Prodi–Serrin smoothness, and keeping every nonlinear cross-interaction yields explicit unbounded-energy globally regular 3D families alongside unweighted square-root flux bounds uniform across every Galerkin cutoff. Pairs a pure-`Init` Lean 4 kernel, Arb ball enclosures, exact spectral verifiers, and an `amsart` manuscript while keeping arbitrary-data unweighted regularity explicitly isolated in [`OPEN_STATEMENTS.md`](OPEN_STATEMENTS.md).
 
 ---
 
-## Headline Findings
+## Outstanding Findings
 
 Every theorem below carries a Lean 4 proof, Arb enclosure, or exact verifier (`./verify_all.sh`); uniform unweighted regularity for arbitrary smooth periodic data remains explicitly open:
 
@@ -29,7 +29,7 @@ python3 -B examples/worked_run.py    # < 0.1s concrete tour + failing twin
 
 ---
 
-## 1. Three Scales of Trajectory Return
+## 1. Three Aspects of Trajectory Return
 
 ### A. Instantaneous Helical Balance & Phase Ambiguity (`Theorems 1–3, 8; Propositions 4–5`)
 
@@ -101,11 +101,11 @@ Tracking a hypothetical singularity backward proceeds in three coupled steps (wh
 
 ---
 
-## 3. Navigation & Workshop Synergy
+## 3. Navigation & Peer Repositories
 
 - **Manuscript & Review:** [`arxiv_submission/NavierStokes_Residual.tex`](arxiv_submission/NavierStokes_Residual.tex) · [`FOR_REVIEWERS.md`](FOR_REVIEWERS.md) · [Which measurements distinguish two flows with the same energy?](SCENE.md)
 - **Lean 4 & Verifiers:** [`lean/NavierStokesKernel/HelicalInvolution.lean`](lean/NavierStokesKernel/HelicalInvolution.lean) · [`verify_helical_involution.py`](explore/verification/verify_helical_involution.py) · [NS7–NS11 (`verify_parity_return.py`)](explore/verification/verify_parity_return.py)
 - **Governance & Open Frontier:** [`OPEN_STATEMENTS.md`](OPEN_STATEMENTS.md) · [`docs/governance/THEOREM_DAG.json`](docs/governance/THEOREM_DAG.json) · [`NOTATION.md`](NOTATION.md) · [Corrections](FOR_REVIEWERS.md#errata) · [Outside reports](FOR_REVIEWERS.md#outside-reports)
-- **Workshop Loop:** Extends moving-carrier returns from [`relational-distinction`](https://github.com/TheCosmicPattern/relational-distinction) and [`axioms`](https://github.com/TheCosmicPattern/axioms) alongside [`collatz`](https://github.com/TheCosmicPattern/collatz) and [`yang-mills`](https://github.com/TheCosmicPattern/yang-mills).
+- **Peers across [`TheCosmicPattern`](https://github.com/TheCosmicPattern):** Shares changing-carrier returns and shear Gram-rank observations with [`relational-distinction`](https://github.com/TheCosmicPattern/relational-distinction) and [`axioms`](https://github.com/TheCosmicPattern/axioms), alongside [`collatz`](https://github.com/TheCosmicPattern/collatz) and [`yang-mills`](https://github.com/TheCosmicPattern/yang-mills).
 
 [Explore connected scenes](https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/ATLAS.md#when-the-missing-relation-becomes-the-next-calculation) · [Workshop Root (`TheCosmicPattern`)](https://github.com/TheCosmicPattern/TheCosmicPattern)
