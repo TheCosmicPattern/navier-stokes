@@ -367,7 +367,8 @@ def check_ns5_all_exponent_vandermonde_and_excursion():
         assert w_one == (x - y) * (x + z) * (y + z)
         assert Fraction(w_one, w_half) == Fraction((x + z) * (y + z), 2 * z) > 0
 
-    # Isosceles same-chirality annihilation across ALL exponents 2s = 0..6:
+    # When x=y and the first two signs agree the first two terms cancel;
+    # exercise that identity at seven integer values of the exponent 2s.
     for s2 in range(7):
         assert W(5, 5, 8, s2, 1, 1, -1) == 0
 
@@ -383,8 +384,8 @@ def check_ns5_all_exponent_vandermonde_and_excursion():
     # Failing twin: diagonal-only commuting blocks ([P_+BP_+, P_+AP_+] = 0) miss nonzero cross-chiral excursion!
     assert np.array_equal(diag_comm, np.zeros((4, 4), dtype=int))
     assert not np.array_equal(excursion, np.zeros((4, 4), dtype=int))
-    return ("NS5 PASS: all-exponent Vandermonde uniqueness (s=1/2 flat vs s=1 nonzero), "
-            "heterochiral sign-lock, and nonzero chiral excursion despite commuting diagonal blocks")
+    return ("NS5 PASS: four distinct-length triads at 2s=0,1,2; mixed-sign ratios at s=1/2 and 1; "
+            "one isosceles triad at 2s=0 through 6; nonzero cross terms with commuting diagonal blocks")
 
 
 def main() -> int:
