@@ -380,6 +380,10 @@ def check_ns5_all_exponent_vandermonde_and_excursion():
     # exercise that identity at seven integer values of the exponent 2s.
     for s2 in range(7):
         assert W(5, 5, 8, s2, 1, 1, -1) == 0
+    # The same Fourier triad (4,3,0), (4,-3,0), (-8,0,0) has a
+    # different transfer when the negative sign is on a length-five mode.
+    assert W(5, 5, 8, 1, 1, -1, 1) == 30
+    assert W(5, 5, 8, 2, 1, -1, 1) == 390
 
     # Face IV Law 2: chiral complementary excursion P_+[B,A]P_+ = [P_+BP_+, P_+AP_+] + P_+BP_-AP_+ - P_+AP_-BP_+
     P = np.diag([1, 1, 0, 0])
@@ -406,7 +410,7 @@ def check_ns5_all_exponent_vandermonde_and_excursion():
         transpose_return = positive @ (transpose @ forward - forward @ transpose) @ positive
         assert np.array_equal(transpose_return, phase**2 * positive)
     return ("NS5 PASS: four distinct-length triads at 2s=0,1,2; mixed-sign ratios at s=1/2 and 1; "
-            "one isosceles triad at 2s=0 through 6; nonzero cross terms with commuting diagonal blocks; "
+            "same lengths (5,5,8): (++-) vanishes and (+-+) gives 30 and 390; nonzero cross terms with commuting diagonal blocks; "
             "adjoint returns the positive projector at phases 1, i and -i")
 
 
