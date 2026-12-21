@@ -3,6 +3,8 @@ import ResidualObstruction.SceneClosureCommon
 
 #check @ResidualObstruction.chiral_surplus_one_half_closure
 #check @ResidualObstruction.ns_equal_length_sign_placement_dichotomy
+#check @ResidualObstruction.stereoscopic_sum_diff_coboundary_and_local_shift_separation
+#check @ResidualObstruction.mask61_visible_zero_full_carry_and_five_component_involution
 
 def main : IO Unit := do
   let weight := NavierStokesKernel.waleffeCritWeight 3 4 5
