@@ -104,7 +104,7 @@ Theorem 8 uses both estimates on **the same trajectory**. The integral cost $Z_+
 
 - **Manuscript:** [`arxiv_submission/NavierStokes_Residual.tex`](arxiv_submission/NavierStokes_Residual.tex)
 - **Reviewer Guide:** [`FOR_REVIEWERS.md`](FOR_REVIEWERS.md)
-- **Scene-as-Carrier Audit & Failing Twins:** [`SCENE.md`](SCENE.md)
+- [Which measurements distinguish two flows with the same energy?](SCENE.md)
 - **Pure-`Init` Lean 4 Kernel:** [`lean/NavierStokesKernel/HelicalInvolution.lean`](lean/NavierStokesKernel/HelicalInvolution.lean)
 - **Exact + Arb + Galerkin Verifier:** [`explore/verification/verify_helical_involution.py`](explore/verification/verify_helical_involution.py)
 - **Moving centers, dual certificates and velocity differences:** [NS7–NS11](explore/verification/verify_parity_return.py)

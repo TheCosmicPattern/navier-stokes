@@ -1,6 +1,6 @@
-# Scene-as-Carrier Audit — 3D Periodic Navier–Stokes
+# What a measurement can establish about periodic Navier–Stokes flow
 
-Following the **Scene-Quantification (Scene-as-Carrier) Principle** ([`collatz/CARRIER_BIAS.md`](https://github.com/TheCosmicPattern/collatz/blob/main/CARRIER_BIAS.md)) and the **Packing-Distance Calculus** ([`relational-distinction`](https://github.com/TheCosmicPattern/relational-distinction), Corollary 2G.1):
+Two velocity fields can have the same energy at every frequency and opposite instantaneous critical flux. The difference lies in the relative phases of modes that interact. Proposition 5 constructs such fields. NS3 checks the signs of the interactions. This matters when trying to bound growth from an energy measurement alone.
 
 - **Native Scene:** Real mean-zero solenoidal velocity fields on $\mathbb{T}^3 = (\mathbb{R}/2\pi\mathbb{Z})^3$ equipped with the Leray projector $P$, fractional Laplacian $\Lambda = (-\Delta)^{1/2}$, unitary helical involution $V = \Lambda^{-1}\operatorname{curl}$ ($V^2 = I$), and spatial parity $P_{\mathrm{par}}u(x) = -u(-x)$ ($P_{\mathrm{par}}V = -VP_{\mathrm{par}}$).
 - **Packing-Distance Functional:** $\mathcal{S}_V(\Lambda^{1/2}u) = \|P_-\Lambda^{1/2}u\|_2^2 = 2A_-$, measuring squared distance from the homochiral packing subspace $\mathrm{Fix}(V)$ where instantaneous critical flux vanishes identically.
@@ -10,13 +10,13 @@ Following the **Scene-Quantification (Scene-as-Carrier) Principle** ([`collatz/C
   3. Flat energy-only readings ignoring helicity (blind to the difference between true 3D Navier–Stokes and Tao's averaged blowup equations);
   4. Arbitrary-subinterval $h \downarrow 0$ unit-energy-sphere bounds (refuted unconditionally by `Proposition 5` thickened cubes).
 
-## Scene–Reading–Target–Offset–Failing-Twin Map
+## Which measurements distinguish the flows?
 
-| Admissible Scene | Reading / Operator | Target | Preserved Offset / Law | Explicit Failing Twin |
+| Fields or observations | Measurement | Question | What the calculation establishes | What changes the conclusion |
 | :--- | :--- | :--- | :--- | :--- |
 | $\mathcal{H}_{\mathrm{sol}}(\mathbb{T}^3)$ | Helical involution $V = \Lambda^{-1}\operatorname{curl}$ | Critical flux $\Pi(u)$ | $\Pi = -2\int(\Lambda u_+ \times \Lambda u_-)\cdot u$; equal flux $-\Pi/2$ | Wrong sign ($\omega_+ + \omega_-$) collapses LHS to $0 \neq$ RHS (`NS1`) |
 | Solenoidal Fourier triads with frequency lengths $x,y,z$ | Waleffe signs $(s_k,s_p,s_q)$ | Critical triad weight $W$ | Equal signs give zero. For $(+,+,-)$, $W=2z(x-y)$ and $\lvert W\rvert\le 2z^2$. Reversing the signs negates $W$. In the bound, $z$ is the length carrying the minority sign. For signs $(+,-,+)$ use $2y^2$. | At lengths $(3,4,5)$, the unsigned calculation gives 94 where equal signs give zero. [NS2 checks all eight sign assignments](explore/verification/verify_helical_involution.py). |
-| Unit kinetic sphere $\lVert u\rVert_2=1$ | Static $t=0$ flux ratio $-\Pi/D$ | Uniform tail absorption | Sharp annular scaling $K^{1/2-s}$ (`Prop. 5`) | Thickened 6-mode cubes certified $> 6K^2$ in Arb (`NS3`) |
+| Velocity fields supported at frequencies $2K<\lvert k\rvert<6K$ | Initial flux ratio $-\Pi/D$ | Can unit kinetic energy uniformly bound this ratio? | At unit $L^2$ norm the supremum grows as $\sqrt K$. At unit homogeneous Sobolev norm of order $s$, it grows as $K^{1/2-s}$ (Prop. 5). | NS3 bounds the paired contribution for the original phases above $6K^2$. Changing phases preserves the modal energies and can reverse the sign or make that contribution zero. |
 | Galerkin flow on the periodic cube, with plane-supported and spatial initial data | Chiral totals $A_\pm + \nu\int D_\pm$ and the initially empty Fourier mode $(1,0,1)$ | Compare transfer at the same time as the chiral balance | $A_+ + \nu\int D_+ = H(0) + A_- + \nu\int D_-$. At $t=0.2$ the mode has amplitude below $10^{-12}$ for the plane-supported datum and about $0.02036$ after including the vertical wave. | The energy-preserving control breaks the balance by more than $0.1$ in both runs ([NS4](explore/verification/verify_helical_involution.py)). |
 | Triads with distinct lengths and equal signs; mixed signs with like-signed lengths $x,y$ | Sobolev weight $W_s$, $s\ge0$ | Which scales cancel transfer? | With equal signs and three distinct lengths, the only positive zero is $s=1/2$. With mixed signs, $x=y$ gives zero at every scale. For $x\ne y$, $W_1/W_{1/2}=(x+z)(y+z)/(2z)>0$. | At lengths $(5,5,6)$, signs $(+,+,-)$ give weights $(0,0)$ at $s=1/2,1$. Signs $(+,-,+)$ give $(10,110)$. The separate block example in NS5 shows how commuting diagonal blocks can miss a cross-chiral contribution to $P_+[B,A]P_+$. |
 | Finite reference in the actual 3D Fourier scene | Full residual, signed mixed form and initial omitted tail | Uniform critical error at every larger cutoff | [Strict residual budget, Schur interface and signed high/high primitive](docs/analysis/trajectory_return.md) | Restricting the equation residual to the reference support can invent zero; a failed certificate is not a PDE counterexample |
@@ -42,3 +42,5 @@ Following the **Scene-Quantification (Scene-as-Carrier) Principle** ([`collatz/C
 | All Galerkin cutoffs | Choose the least instantaneous charge | [Uniform integrated cost](OPEN_STATEMENTS.md) | The differentiated energy belongs to the entire field | A finite collection of successful cutoff runs gives no uniform estimate |
 
 The structural rows in NS6 record equality of the first two lengths, chirality class and majority sign. The first two settle vanishing, all three settle sign, and the same answers still permit 4 and 12. The determinant describes an available coefficient. The actual pump retains the amplitude and the attained wavevectors.
+
+For the underlying comparison of measurements, see [the account's work on the choice of mathematical setting](https://github.com/TheCosmicPattern/collatz/blob/main/CARRIER_BIAS.md) and [Relational Distinction, Corollary 2G.1](https://github.com/TheCosmicPattern/relational-distinction).
