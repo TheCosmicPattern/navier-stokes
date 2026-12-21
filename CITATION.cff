@@ -7,3 +7,10 @@ authors:
   - name: "TheCosmicPattern"
 license: Apache-2.0
 date-released: 2026-12-14
+preferred-citation:
+  type: article
+  title: "Helical Involution, Chiral-Surplus Conservation, and One-Half Dissipation Closure for 3D Navier-Stokes"
+  authors:
+    - name: "TheCosmicPattern"
+  year: 2026
+  url: "https://thecosmicpattern.github.io/navier-stokes/NavierStokes_Residual.pdf"
