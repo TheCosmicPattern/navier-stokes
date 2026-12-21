@@ -86,8 +86,7 @@ def check_ns2_waleffe_exact_pythagorean_triad():
     # Triangle bound |W(+,+,-)| <= 2*q^2:
     assert abs(table[(1, 1, -1)]) <= 2 * q * q
 
-    # Failing twin: replace signed coupling (sp*p - sq*q) with unsigned (p + q)
-    # as in an averaged/non-helical bilinear shell model -> destroys homochiral zero!
+    # Replacing each signed length difference with a sum removes its cancellation.
     W_twin = k * (p + q) + p * (q + k) + q * (k + p)
     assert W_twin == 2 * (k * p + p * q + q * k) == 94 != 0
     return "NS2 PASS: exact (3,4,5) Waleffe symbol (homochiral=0, heterochiral={±6,±10,±16}, unsigned twin=94)"
@@ -196,8 +195,8 @@ def check_ns3_thickened_cubes_arb():
             "4/5 phase factor: center 32/5, packets above 24/5; aligned phases give zero")
 
 
-def check_ns4_galerkin_chiral_surplus_vs_tao_twin():
-    """NS4: Live 3D Galerkin trajectory conservation vs. helicity-breaking averaged twin."""
+def check_ns4_galerkin_helical_budgets():
+    """Compare the Galerkin helical budgets with an energy-preserving cubic perturbation."""
     import numpy as np
 
     N = 12
@@ -405,7 +404,7 @@ def main() -> int:
         check_ns1_exact_lamb_helical(),
         check_ns2_waleffe_exact_pythagorean_triad(),
         check_ns3_thickened_cubes_arb(),
-        check_ns4_galerkin_chiral_surplus_vs_tao_twin(),
+        check_ns4_galerkin_helical_budgets(),
         check_ns5_all_exponent_vandermonde_and_excursion(),
     ]
     for report in results:
