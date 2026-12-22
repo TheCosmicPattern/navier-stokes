@@ -258,7 +258,7 @@ In particular this is not merely the globally small Fourier-critical data of a s
 
 **An arbitrary-size fixed exact background.** A further packet can be a finite Beltrami eigenfield V₀, with curl V₀=±μV₀, not restricted by X_−1 smallness. Its exact cutoff solution is either zero or exp(−νμ²t)V₀ on every cutoff, since all its frequencies have radius μ and B(V,V)=0. Put b=X_0(V₀). In (10) add b²/(2νμ²) to B_0, b/(νμ) to B_1, and add the cross budget 2b Σ_j a_j/[N_j(ν−a_j)] to both R and B_0. For any fixed b, μ, and m, first choose Q large, then choose N_* large: both cross budgets tend to zero, while B_0 remains bounded independently of N_*. Choose a positive ρ small enough that (8) closes. This is a fixed critical Fourier-norm neighborhood, independent of N_*, around fully nonlinear packets plus a background of arbitrary fixed magnitude. The background is retained as its exact scene, not treated as a small perturbation.
 
-**What this adds to the earlier closure.** Amplitude now grows as N rather than √N, and the reference retains arbitrary numbers of simultaneously interacting packets. The cross-return is paid by scale separation, not by denying the higher relations. The Fourier bound (5) is the torus counterpart of Lei–Lin's established small-data method ([CPAM 64 (2011), 1297–1304](https://doi.org/10.1002/cpa.20361)); large-data superposition and nonlinear smallness also have substantial precedent in Chemin–Gallagher ([2006](https://arxiv.org/abs/math/0508374), [2009](https://www.sciencedirect.com/science/article/pii/S0294144908000140)). The contribution here is the explicit multi-cutoff return (8)–(11) into the signed helical balance, including the prefactor independent of the dilation, not a claim of priority for these methods. For arbitrary data, a partition into such sufficiently separated and individually controlled packets has not been shown to exist. Merging all packets into a single block with uncontrolled X_−1 would merely reintroduce the original arbitrary-data problem.
+**Comparison with the single-packet closure (Section 2).** Amplitude grows as N rather than √N, and the reference retains arbitrary numbers of simultaneously interacting packets. The cross-return is paid by scale separation, not by denying the higher relations. The Fourier bound (5) is the torus counterpart of Lei–Lin's established small-data method ([CPAM 64 (2011), 1297–1304](https://doi.org/10.1002/cpa.20361)); large-data superposition and nonlinear smallness also have substantial precedent in Chemin–Gallagher ([2006](https://arxiv.org/abs/math/0508374), [2009](https://www.sciencedirect.com/science/article/pii/S0294144908000140)). The contribution here is the explicit multi-cutoff return (8)–(11) into the signed helical balance, including the prefactor independent of the dilation, not a claim of priority for these methods. For arbitrary data, a partition into such sufficiently separated and individually controlled packets has not been shown to exist. Merging all packets into a single block with uncontrolled X_−1 would merely reintroduce the original arbitrary-data problem.
 
 ## 4. Unconditional late-time closure, for every initial datum
 
@@ -491,21 +491,21 @@ These estimate the actual trajectory over all thresholds at once. In particular 
 
 ### Unweighted signed-flux distribution and the cost of a high-enstrophy excursion
 
-The native chiral relation sharpens the preceding unweighted fractional-flux estimate. In $\Pi=-2\int(\Lambda u_+\times\Lambda u_-)\cdot u$, use $L^6$ for $u$, $L^2$ for one gradient and $L^3$ for the other. With $K=C_6 C_S$ as above, each choice gives
+The native chiral relation yields an unweighted fractional-flux estimate. In $\Pi=-2\int(\Lambda u_+\times\Lambda u_-)\cdot u$, use $L^6$ for $u$, $L^2$ for one gradient and $L^3$ for the other. With $K=C_6 C_S$ as above, each choice gives
 $$|\Pi|\le2K\sqrt Z\,\sqrt{Z_+D_-},\qquad
 |\Pi|\le2K\sqrt Z\,\sqrt{Z_-D_+}.$$
 Here $Z_\pm=\|\Lambda u_\pm\|_2^2$ and $D_\pm=\|\Lambda^{3/2}u_\pm\|_2^2$ are the quantities of the *same* velocity. Multiplying the two inequalities and using $4Z_+Z_-\le Z^2$, $4D_+D_-\le D^2$ yields
 $$|\Pi|\le K Z\sqrt D.$$
-Neither chirality is privileged or assumed small. Denote the already established unweighted $\int\sqrt D$ bound by $J_*$. Cauchy–Schwarz with the original kinetic expenditure now gives the stronger unweighted estimate
+Neither chirality is privileged or assumed small. Denote the unweighted $\int\sqrt D$ bound above by $J_*$. Cauchy–Schwarz with the original kinetic expenditure gives
 $$\int_0^\infty\sqrt{|\Pi|}\,dt
 \le \sqrt K\int_0^\infty\sqrt Z\,D^{1/4}dt
 \le \sqrt{K L_0 J_*}. \tag{17}$$
-This replaces the earlier $4/9$ power estimate by $1/2$. In particular the time spent at $|\Pi|>P$ is at most $\sqrt{K L_0 J_*/P}$. The full signed chiral balances also give
+In particular the time spent at $|\Pi|>P$ is at most $\sqrt{K L_0 J_*/P}$. The full signed chiral balances also give
 $$\int_0^\infty\sqrt{|A_\pm'|}\,dt
 \le\sqrt\nu J_*+\frac{1}{\sqrt2}\sqrt{K L_0 J_*}.$$
 Both estimates hold uniformly on the original Galerkin trajectories. The time derivative is the actual signed derivative, not a separately assembled set of absolute mode contributions. A square-root integral does not control total variation. The signed high/high production has the same fractional integrability: subtract the low-mode complement bounded by $8C_K E_0\sqrt Z$; the exponentially weighted kinetic identity bounds $\int Z^{1/4}$, since Hölder gives $\int Z^{1/4}\le(2L_0)^{1/4}(3/\nu)^{3/4}$.
 
-The stronger product $Z\sqrt D$ at the scalar test $Z=n^2,Y=n^6,D=n^4$ on duration $n^{-2}$ now has square-root integral exactly one; higher powers of this product need not be bounded by those scalar budgets. This is an arithmetic test of the estimates, not a family of fluid solutions. The unweighted full signed return requires a further relation.
+At the scalar test $Z=n^2,Y=n^6,D=n^4$ on duration $n^{-2}$, the product $Z\sqrt D$ has square-root integral exactly one; higher powers of this product need not be bounded by those scalar budgets. This is an arithmetic test of the estimates, not a family of fluid solutions. The unweighted full signed return requires a further relation.
 
 **The native energy cost of a return.** On any interval on which Z>0, divide Z'≤c Z³ by Z², and use E'=-νZ:
 

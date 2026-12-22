@@ -200,8 +200,8 @@ def check_covers():
                       [Q(1, 2)] + [Q(1, 4)]*4, [1, 1])
     assert paid == Q(1, 2) < Q(4, 6)
     assert check_dual([1, 1], [(0, 0, 1)], [1], 0, [Q(2, 5), Q(1, 5)], [1]) == Q(1, 5)
-    # An unused third mode can have zero weight. Omitting that coordinate
-    # used to pass with the same numerical cost.
+    # An unused third mode can have zero weight; omitting that coordinate
+    # must be rejected even though the numerical cost matches.
     witness = [Q(2, 5), Q(1, 5), 0]
     assert check_dual([1]*3, [(0, 0, 1)], [1], 0, witness, [1]) == Q(1, 5)
     try:
