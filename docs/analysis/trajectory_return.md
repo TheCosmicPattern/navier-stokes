@@ -553,6 +553,18 @@ Here the last inequality is the attained $Z'\le c Z^3$, not a further trajectory
 
 For intervals with the same endpoint enstrophy, the endpoint term in the attained dissipation inequality vanishes for *every* level set, not merely after summing. This gives $\rho\le(c/\nu)r^2\mu$. The simultaneous transfer relation then yields $d\sigma/d\mu\le K_\Pi\sqrt{c/\nu}\,r^{5/4}$ almost everywhere (use the Cauchy–Schwarz inequality on each measurable set, or condition on the occupied value). The strengthened simultaneous product yields in addition $d\sigma/d\mu\le K(c/\nu)^{1/4}r$ almost everywhere: restrict to a shrinking level interval, use $\rho\le(c/\nu)r^2\mu$ and the weighted Hölder bound, then differentiate measures on the real line. Equivalently apply conditional Hölder at the occupied value. This lowers the power of the flux cost from $5/4$ to $1$ for the actual returning intervals. The analogous dissipation density for $D$ is bounded by $\sqrt{c/\nu}\,r$. These statements include multiple returning time intervals by adding their actual measures. They refine the local expenditure and return relation without replacing a signed primitive by a count or inferring control of an unbounded higher moment.
 
+### When different intervals pay one another’s endpoint terms
+
+Keep finitely many original intervals $[s_i,t_i]$ with positive weights $w_i$. Write $\bar\mu,\bar\rho,\bar\sigma$ for the corresponding weighted sums. The boundary contribution on $B$ is exactly $\int_B b(r)\,dr$ with
+
+$$
+b(r)=\sum_i w_i\big(\mathbf1_{Z(s_i)>r}-\mathbf1_{Z(t_i)>r}\big).
+$$
+
+It is nonpositive for every Borel selection precisely when the weighted terminal levels dominate the initial levels at every threshold. Sufficiency follows by integration. For necessity use the positive set of this finite right-continuous step function. Thus every return estimate above obtained by dropping this term holds also under this one-sided collective condition. In particular $\nu\bar\rho\le c r^2\bar\mu$ as measures and $d\bar\sigma/d\bar\mu\le K(c/\nu)^{1/4}r$ almost everywhere by the same Hölder argument on the weighted disjoint union.
+
+For equally weighted levels $4\to1$ and $1\to5$ the first interval alone incurs a positive term. Together only the negative contribution from 4 to 5 remains. This is endpoint arithmetic, with no assertion that a chosen list is attained by a solution. Equal total endpoint sums alone fail, as $1\to2$ and $3\to2$ show above level two. On one trajectory the actual time weight is $\sum_i w_i\mathbf1_{[s_i,t_i]}$. A bound of one almost everywhere on it allows charging the union to a single kinetic budget. Otherwise retain multiplicity. This is the [incidence cancellation law](https://github.com/TheCosmicPattern/relational-distinction/blob/main/NOTATION.md#where-a-carry-cancels) applied to every threshold. It does not supply the missing uniform higher moment.
+
 ## 7. What is closed, and what cannot honestly be inferred
 
 - The signed primitive is **uniformly bounded** on all passing finite trajectories, and globally on both explicitly constructed large-data classes; the full multi-reference return also controls arbitrarily many separated full nonlinear packets with critical amplification independent of dilation. The actual finite-space residual, cross interactions, time derivative, and initial tail enter independently of the resolution being certified.
