@@ -311,6 +311,18 @@ for every nonzero integer relation supported where $w_k>0$. Indeed the absolute 
 
 **An exact nonlinear-solution witness.** On the zero-advection shear scene take $u=(2\cos z-2\sin 2z,0,0)$ and the alternative $\tilde u=(2\cos z+2\cos 2z,0,0)$. Both evolve by heat, have identical energy and helicity at every time, and equal chiral dissipation at every time. At time zero their coefficients at positive frequencies 1 and 2 are respectively $(1,i)$ and $(1,1)$ along the first coordinate. For $\tilde u$ reflection about the origin costs zero. For $u$, writing $x=\cos(2a_z)$, (R) gives $D(v_a)=1-x+16x^2$, whose attained least value is $63/64$ at $x=1/32$. At time $t$ the expression becomes $A(1-x)+2Bx^2$ with $A=e^{-2\nu t}$ and $B=8e^{-8\nu t}$: the least cost is $A-A^2/(8B)$ if $A\le4B$ and $2B$ otherwise. It is strictly positive at every finite time. Both fields are smooth for all time. Thus the nonzero phase excess discerns compatibility, not singularity. [The exact replay](../../explore/verification/verify_trajectory_return.py) checks the coefficient identity and the attained two-shell minimum. Formula (R) evaluates the reflected entry of the [original-data signed transfer cover](../../OPEN_STATEMENTS.md) on its actual phase scene, rather than inferring that entry from chiral energies.
 
+**Which centres attain it?** Put $p=e^{2ia_z}$ and $x=\Re p$. Completing the square gives
+
+$$A(1-x)+2Bx^2=A-\frac{A^2}{8B}+2B\left(x-\frac{A}{4B}\right)^2.$$
+
+Thus $x_*=\min(1,A/(4B))$. Before $t_*=\log(32)/(6\nu)$ two phases $p=x_*\pm i\sqrt{1-x_*^2}$ minimize the cost. They meet at $1$ and stay there. This determines the last coordinate of a centre modulo $\pi$ for each phase and leaves the two transverse coordinates free. At time zero the lower bound from the relation $(2,-1)$ is $16/33$. The exact minimum $63/64$ requires imaginary part $\pm\sqrt{1023}/32$. No phase with both coordinates rational attains it. Rational phases approach it along the unit circle.
+
+A rational calculation can certify the minimum without supplying a rational optimizer. In the [two-path rotation comparison](https://github.com/TheCosmicPattern/notes/blob/f3786728803c8cddb3ef20624138751041f6b829/tex/E3_Cographic_Holonomy_SLAM_Letter.tex#L107-L129), both paths contribute to the linear term. Match the two coefficients separately:
+
+$$\frac A{16}\,8\bigl(wx^2+2(1-x)\bigr)=A(1-x)+2Bx^2\quad\text{when }w=4B/A.$$
+
+The rotation problem uses $0\le x\le1$. Negative $x$ cannot minimize the shear cost since changing its sign lowers the linear term. At time zero the shared weight is 32. The rotation cost $63/4$ returns $63/64$ after scaling. Counting only one path when choosing the weight would give 16 and return $31/32$. The two signs of the minimizing phase transfer while distinct. The free transverse coordinates and the evolution equation belong to the fluid problem.
+
 ### Let the energy readings discern how many shells are occupied
 
 The same shear permits countably many shells with summable nonnegative energies. Write $E(t)=\sum_j e_j e^{-\lambda_j t}$, where $\lambda_j=2\nu m_j^2$ and only genuinely occupied shells have $e_j>0$. At any $n$ distinct nonnegative times $t_i$, form the simultaneous readings $G_{ij}=E(t_i+t_j)$. Then
@@ -533,7 +545,7 @@ These are measures of the same original Galerkin trajectory; $\nu\mu([0,\infty))
 
 $$\nu\rho(B)\le c\int_B r^2\,d\mu(r)+\int_{Z(t)}^{Z(s)}\mathbf1_B(r)\,dr.$$
 
-The endpoint integral is signed and must not be dropped from a partial interval without considering its sign. By Cauchy–Schwarz and the preceding flux bound,
+The endpoint integral is signed. On a partial interval check its sign before dropping it. Put $K_\Pi=C_S^3(2E_0)^{1/4}$. The estimate preceding (14) gives $|\Pi|\le K_\Pi Z^{3/4}\sqrt Y$. Cauchy–Schwarz on the selected times therefore gives
 
 $$\sigma(B)^2\le K_\Pi^2\left(\int_B \sqrt r\,d\mu(r)\right)\rho(B).$$
 

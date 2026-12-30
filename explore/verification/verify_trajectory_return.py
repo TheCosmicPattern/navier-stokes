@@ -469,6 +469,13 @@ def reflection_phase_readings():
         bound = A-A*F(A, 8*B) if A <= 4*B else 2*B
         check(A*(1-x)+2*B*x*x >= bound ==
               A*(1-x0)+2*B*x0*x0, "attained two-frequency phase cost")
+        if x >= 0:
+            # Both two-edge paths pay for the rotation. The shared link
+            # pays once. Reversing that incidence changes the minimizing phase.
+            w = F(4*B, A)
+            links = 4 * 4 * (1-x) + w * 8*x*x
+            check(A*links/16 == A*(1-x)+2*B*x*x and min(1, 1/w) == x0,
+                  "shared rotation weight from the actual four outside edges")
     # For a real or purely imaginary shear coefficient z, the cross term
     # in |z - exp(-2ik·a) conj(z)|² depends only on cos(2k·a).
     fields = (((1, 0), (0, 1)), ((1, 0), (1, 0)))
@@ -479,6 +486,20 @@ def reflection_phase_readings():
         cost = sum(m**3 * (n2(z) - mul(z, z)[0] * cosine)
                    for m, (z, cosine) in enumerate(zip(field, cosines), 1))
         check(cost == minimum, "attained reflection cost from the stated shear coefficients")
+    # At time zero x = 1/32 fixes the real part of the phase. Its other
+    # coordinate has square 1023/1024, so neither minimizer is rational.
+    from math import isqrt
+    check(isqrt(1023)**2 < 1023 and 2/(4 + F(1, 8)) == F(16, 33) < F(63, 64),
+          "relation bound and irrational minimizing phases")
+    for t in (F(0), F(1, 10**120), F(1, 2), F(1)):
+        x, y = (1-t*t)/(1+t*t), 2*t/(1+t*t)
+        for sign in (1, -1):
+            p = (x, sign*y)
+            check(n2(p) == 1, "unit phase")
+            # Both modes must use the same centre. The second sees its square.
+            cost = n2(add(p, (-1, 0)))/2 + 4*n2(add(mul(p, p), (1, 0)))
+            check(cost - F(63, 64) == 16*(x-F(1,32))**2 > 0,
+                  "a rational phase was credited with the real minimum")
 
 
 def main():

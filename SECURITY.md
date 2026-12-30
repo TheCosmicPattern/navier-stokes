@@ -1,3 +1,5 @@
-# Security Policy
+# Reporting a problem
 
-Verification scripts in `explore/verification/` execute deterministic local mathematics only (no network access, no shell evaluation, no external write side effects). Report any reproducibility or integrity issue via GitHub Issues.
+For security concerns, [contact the maintainers privately](https://github.com/TheCosmicPattern/.github/blob/main/SECURITY.md). If no private channel is listed, request one without publishing the details.
+
+For a [mathematical discrepancy](FOR_REVIEWERS.md) include the initial field, cutoff and time. Identify whether the run used a manuscript companion or one of the repository analyses. The full build may fetch the pinned Lean library and document packages.

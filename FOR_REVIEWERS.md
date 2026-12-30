@@ -1,24 +1,28 @@
-# Review: results, questions and evidence
+# Can two flows dissipate equally and grow at different rates?
 
-The manuscript proves criteria for arbitrary data. The estimate needed to apply them on every finite horizon remains open. The tools check finite examples, selected algebra and agreement of the recorded question.
+Reverse the velocity in the worked example. The dissipation stays fixed. The initial rate of change of critical energy goes from 4 to −12. The late-time bound holds after one time common to the cutoffs. What happens before that time remains open for arbitrary smooth data.
+
+Run [the three-mode comparison](examples/worked_run.py). Now hold the signed sum fixed. Can the spatial distribution still change? Compare the actual polarizations and phases, then the local contributions before averaging. Neither test settles the [uniform early-time estimate](OPEN_STATEMENTS.md).
+
+Run `python3 -B tools/check_tex_parity.py --run` with NumPy and python-flint. It checks the programs against the [manifest](docs/governance/MANIFEST.txt) and runs each in its own directory. The links for NS1 through NS11 lead to the manuscript companions. Two additional programs below test the longer trajectory analyses here. Use `./verify_all.sh` to include the worked example, Lean, the paper and the diagram.
 
 ## Evidence by method
-1. **Pure-`Init` Lean 4 Kernel (`12` build jobs, `Init`, zero Mathlib, zero `sorry`, `warningAsError = true`):**
+1. **Lean 4 proofs** (warnings treated as errors)
    - Run `(cd lean && lake build && lake exe check)`. The build checks the Lean declarations. The executable evaluates the critical weight at lengths $(3,4,5)$. The sign choices `+++`, `++−` and `−−+` give $0,-10,10$, respectively. NS2 below computes all eight choices independently.
    - Inspect [`lean/NavierStokesKernel/HelicalInvolution.lean`](lean/NavierStokesKernel/HelicalInvolution.lean): verifies `lamb_helical_factorization`, `helicity_flux_vanishes`, `waleffe_homochiral_plus_zero`, `waleffe_homochiral_minus_zero`, `waleffe_heterochiral_ppm`, `waleffe_heterochiral_mmp`, `waleffe_heterochiral_triangle_bound`, `chiral_surplus_conservation`, `one_half_closure_bound`, `parity_helicity_anticommute`, and `parity_symmetric_zero_helicity`.
-2. **Exact Arithmetic + Arb Ball Enclosure + 3D Galerkin Conservation (`explore/verification/verify_helical_involution.py`):**
-   - `NS1`: exact integer Lamb-helical identity + wrong-sign failing twin.
+2. **[NS1 · helical identity and signed transfer](arxiv_submission/anc/verify_helical_involution.py)**
+   - Change one sign in the Lamb vector. The integer identity fails. Retain that sign when comparing the three-mode terms below.
    - `NS2`: on lengths `(3, 4, 5)`, the Waleffe symbol vanishes for equal helicity signs and takes values `±6, ±10, ±16` for mixed signs. Replacing the signed length differences by sums gives 94 even in the equal-sign case.
    - `NS3`: Keep the three frequency packets and their magnitudes fixed. With positive-frequency phases `(1,1,i)` the center flux is 8. Changing the last phase to `(3+4i)/5` leaves all magnitudes fixed and gives 32/5. The interval lower bounds are respectively 6 and 24/5 at unit frequency scale. With `(i,−1,−i)` every ordered pairing has zero real contribution. Proposition 5 derives the phase factor for each contributing triad. NS4 also checks that conjugation at the negative frequency preserves a wave's helicity, while spatial parity exchanges the two helical sectors.
    - `NS4`: The original waves all have zero vertical frequency. Their frequency sums stay in that plane, so the mode $(1,0,1)$ stays empty. Adding a wave at $(0,0,1)$ makes that mode observable at time $0.2$. In both runs the chiral balance holds to within $10^{-6}$. Two controls preserve energy but drive the chiral sectors in opposite directions. For each one, integrating its contribution along its own trajectory predicts the signed change in the completed chiral surplus to within $10^{-5}$. The exact budget identity is `chiral_surplus_defect`. The continuation argument for a fluid solution is in the proof of the chiral-surplus theorem.
 
-3. **Return from the tests to the paper**
+3. **[NS6 · which triples can be realized?](arxiv_submission/anc/verify_ten_interrogative_eversion.py)**
    - In NS5, keep the same three Fourier modes with lengths $(5,5,8)$. Place the negative sign on the length-eight mode and both tested weights vanish. Move that sign to the second length-five mode and the weights at $s=1/2$ and $s=1$ become 30 and 390. The sign comparison applies when the denominator is nonzero.
    - NS5 checks particular exponents. The general exponent argument uses Rolle's theorem. In complex Fourier coordinates, let $A$ take a positive-sector basis vector to $i$ times a negative-sector basis vector. The return through $A^*$ multiplies $i$ by $-i$, giving the positive projector. A plain matrix transpose gives its negative. For a real field the conjugate frequency carries the conjugate amplitudes and gives the same projector. With amplitude 1 both operations agree.
    - NS6 tests 64 sign assignments across 16 length triples. Equality of the first two lengths and chirality decide when the critical determinant vanishes in this table. Eight triples occur on the periodic cube. Only $(2,3,3)$ admits waves off a single line. Try $(2,0,0)$ and $(-1,2,2)$, whose sum has length 3. On this triple chirality alone decides vanishing of the determinant. Actual transfer also depends on the field. The paper derives the distinction, and the verifier enumerates the integer vectors.
      On that same $(2,3,3)$ lattice triad, NS3 holds the three modal energies and phases fixed. One choice of divergence-free polarizations gives pairings $(0,-48,48)$. The equal-length modes exchange energy while the critical sum stays zero. A second choice gives $(-32,0,32)$ and critical sum 32. With real phases each pairing vanishes. The paper gives the vectors so the three cases can be checked by hand.
      The majority sign also matters for the sign of a nonzero determinant. The algebraic examples giving 4 and 12 have lengths $(1,2,2)$ and $(1,3,3)$ respectively; neither has a periodic lattice realization. When all signed lengths coincide, the conservation constraints leave a plane of transfers on which every radial flux vanishes.
-   - NS7 checks actual Fourier terms, complementary forcing and four pairs of feasible costs and dual lower bounds. Lean checks the skew pairing and a lower bound for two triples sharing one vertex. The full minimization and the continuation argument are in the manuscript.
+   - [NS7 · simultaneous costs](arxiv_submission/anc/verify_parity_return.py) checks actual Fourier terms, complementary forcing and four pairs of feasible costs and dual bounds. Lean checks the skew pairing and the lower bound for two triples sharing a vertex. The paper proves the variational statement and the continuation argument. This program also runs NS8 through NS11.
    - NS8 recomputes the spatial cubic coefficients at every displacement frequency and compares the signed sum with direct advection. At fixed frequencies, exchange the amplitudes on shells 3 and 5 in $(4,1,1)$. The ordered transfer records still agree. Weighting the actual squared amplitudes by $|k|^3$ gives 1242 and 4182. Run the [standalone example](examples/worked_run.py) to see the opposite initial rates.
    - NS9 integrates two Taylor series to radius 128 with rational remainder and tail bounds, tests the phase region in Arb and checks primal and dual values on a triangle.
    - NS10 checks a projected stress pairing on the three-mode field, the sign of the adjoint heat term and two removal rules on seven groups. The test mode in the stress calculation is prescribed. The seven groups are an algebraic example. Neither calculation assumes a singular trajectory.
@@ -26,7 +30,7 @@ The manuscript proves criteria for arbitrary data. The estimate needed to apply 
 
 ## Reproduce the trajectory estimate
 
-Read [the finite certificate](docs/analysis/trajectory_return.md), then run:
+Run these with the analyses that supply the estimates. In [exact multi-reference · separated packets](explore/verification/verify_trajectory_return.py) the cross terms are part of the residual even when each packet solves its own equation. In [high/high signed return · a cutoff test](explore/verification/verify_high_high_signed_return.py), two modes have been removed at the middle cutoff but the full velocity still enters the last factor. Keeping only the high velocity there would replace $336N^2/625$ by zero. See the [certificate](docs/analysis/trajectory_return.md) and [signed calculation](docs/analysis/high_high_signed_return.md).
 
 ```sh
 python3 -OB explore/verification/verify_trajectory_return.py
@@ -43,7 +47,8 @@ The trajectory verifier evaluates the signed commutator with nonzero triad flux,
 - [Fourier coefficient swaps](docs/analysis/trajectory_return.md#every-datum-has-a-lossless-regular-carrier). Exchange two occupied modes and check that the sum of their normalized amplitudes is unchanged. Compare their heat decay rates. For a common dilation by 2 at fixed viscosity, doubling velocity and multiplying elapsed time by 4 preserves the equation. Keeping velocity amplitude fixed leaves a residual wherever projected advection is nonzero. The theorem bounds the rearranged flow.
 - [Original-data changing coordinate](docs/analysis/trajectory_return.md#6-an-all-data-signed-trajectory-bound-on-the-original-scene): test the weighted enstrophy derivative, the chiral product rule and total-variation estimate, and the scalar failing twin for stripping denominators. The failing twin is not a Navier–Stokes solution.
 
-The finite verifier replays the algebra and checks the sufficient margins. The [early-time regularity question](#open-target-arbitrary-data-early-trajectory) explains why results for a forced flow leave the unforced question open.
+The finite arithmetic checks sufficient margins. The [early-time question](#open-target-arbitrary-data-early-trajectory) still concerns the unforced equation on the original data.
+
 ## Questions that change the argument
 
 1. **How is the open obligation protected?** Change the domain or consequence inside the open remark. The eight mutation tests require rejection. An equally wrong statement copied consistently into every source would still need mathematical review.
